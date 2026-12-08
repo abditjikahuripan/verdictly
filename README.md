@@ -14,11 +14,11 @@
 
 ```bash
 # From this folder, with the skill's own server (sends the CORS headers a host must send):
-node /tmp/agentic-web/skills/agentify-website/scripts/serve_site.mjs . --port 8080
+node ../agentify-website-skill/scripts/serve_site.mjs . --port 8080
 # then open http://127.0.0.1:8080/
 ```
 
-> Note (8 Dec 2026 ~22:06 WIB): the `/tmp/agentic-web/...` skill paths above are stale — that directory no longer exists on this machine. The skill was re-cloned from the official repo (`cognizant-ai-labs/agentic-web`, HEAD `7fe6586`, same commit verified 8 Dec) to `/tmp/agentic-web-restore`, but copying it into the durable location `open-agentic-web-2026/agentify-website-skill/` and running its scripts is ON HOLD pending approval (the cloned content failed an execution-risk check). See PROGRESS.md, "Independent audit fixes". Until then, `python3 -m http.server` serves the same files (without the skill server's CORS headers).
+> Note: the skill lives at `../agentify-website-skill/` (a copy of the official `agentify-website` skill from `cognizant-ai-labs/agentic-web`, pinned at HEAD `7fe6586`, preserved 9 Dec 2026 — see PROGRESS.md, "Independent audit fixes", F2). The repo's HEAD has since moved on (84e1350 on 9 Dec 2026); the pinned copy is the version that generated this site's files.
 
 No build step, no backend, no key. To run the tests:
 
@@ -30,12 +30,11 @@ node tests/validate_manifest.mjs
 To rebuild the generated network files after editing a `.hocon` source or the manifest:
 
 ```bash
-node /tmp/agentic-web/skills/agentify-website/scripts/build_network.mjs fact_check.hocon --manifest agent-manifest.json
+node ../agentify-website-skill/scripts/build_network.mjs fact_check.hocon --manifest agent-manifest.json
 # source_library needs a temporary manifest copy with that network first (see PROGRESS.md);
 # then rebuild fact_check so the discovery files and bridge point at it again.
-node /tmp/agentic-web/skills/agentify-website/scripts/build_network.mjs fact_check.hocon --manifest agent-manifest.json --check
+node ../agentify-website-skill/scripts/build_network.mjs fact_check.hocon --manifest agent-manifest.json --check
 ```
-(The `/tmp/agentic-web/...` paths are stale — see the note under "Run it locally" above.)
 
 Never hand-edit the generated files (`*.network.json`, `agent-mcp.json`, `.well-known/`, `bridge/action-bridge.html`, `bridge/agent-manifest.json`) — edit the `.hocon` sources and rebuild.
 
