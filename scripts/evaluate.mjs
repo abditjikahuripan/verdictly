@@ -15,8 +15,12 @@
  *    verification + scoring, NOT stance classification.
  *  - Secondary items: live Wikipedia search on the evidence article's
  *    title, top distinct articles fetched (REST summary), best-matching
- *    sentence by claim-keyword overlap, stance by a documented
- *    negation/myth heuristic (see NEG_MARKERS). No label is used.
+ *    sentence by claim-keyword overlap, stance by the documented
+ *    deterministic heuristic v2 (see heuristicStanceV2): fiction -> neutral,
+ *    myth-frame + attribution -> inversion, scoped negation / ordinal-rank
+ *    / direction contradiction -> refutes, supports needs >= 2 distinctive
+ *    keywords (stemmed) with a superlative naming the claim's subject.
+ *    No label is used.
  *  - Fallback: if fewer than 2 usable items, the same topic in the
  *    other language via langlinks, same sentence + heuristic treatment.
  *  - Run A (primary): as above. Run B (diagnostic, oracle stance): the
@@ -122,22 +126,154 @@ function sentenceOverlap(sentence, kws) {
   return kws.filter((k) => toks.has(k)).length;
 }
 
-/* Documented deterministic stance heuristic for live-retrieved sentences.
- * Negation / myth markers -> refutes; otherwise a good keyword match ->
- * supports. Crude by design — see EVALUATION.md limitations. */
-const NEG_MARKERS = [
-  /\bnot\b/, /\bnever\b/, /\bfalse\b/, /\bmyth\b/, /\bincorrect\b/, /\buntrue\b/,
-  /\bdidn't\b/, /\bdoesn't\b/, /\bdon't\b/, /\bcannot\b/, /\bcan't\b/,
+/* Deterministic stance heuristic v2 for live-retrieved sentences.
+ * Ordered, general rules (no claim IDs, no claim text, no label use):
+ *  1. Fiction/media work -> neutral (a film/novel does not evidence a
+ *     real-world claim).
+ *  2. Myth/conspiracy frame + attribution -> inversion: the framed content
+ *     is presented as false, so a negated content supports the claim and an
+ *     affirmed content refutes it.
+ *  3. Negation -> refutes only if it is about the claim (at least one
+ *     distinctive claim keyword present), with idiom guards: "salah satu"
+ *     is not the word "salah"; "tidak/not hanya/only" and contrastive
+ *     "not the second/third/..." do not count as refutations.
+ *  4. Rank contradiction -> refutes: the claim asserts a superlative and the
+ *     sentence ranks something else (ordinal + superlative nearby).
+ *  5. Direction/value contradiction -> refutes: the claim says one direction
+ *     (east/west/...) and the sentence says a different one.
+ *  6. Supports needs a real proposition match: at least 2 distinctive
+ *     keywords (stemmed both sides), and a superlative assertion must name
+ *     the claim's subject (first-clause subject, minus generic category
+ *     nouns) — otherwise it is about another entity -> neutral.
+ *  7. Otherwise neutral. A sentence that only repeats the topic takes no
+ *     stance. See EVALUATION.md for the measured effect (Run A v1 -> v2).
+ * Distinctive keywords are matched stemmed (light EN suffix strip +
+ * irregular verbs; ID prefix/suffix strip) so "sent" matches "send". */
+const IRREG_VERBS = { sent: 'send', built: 'build', made: 'make', took: 'take', taken: 'take', gave: 'give', given: 'give', found: 'find', saw: 'see', seen: 'see', wrote: 'write', written: 'write', spoke: 'speak', spoken: 'speak', broke: 'break', broken: 'break', chose: 'choose', chosen: 'choose', grew: 'grow', grown: 'grow', knew: 'know', known: 'know', flew: 'fly', flown: 'fly', fell: 'fall', fallen: 'fall', drank: 'drink', drunk: 'drink', began: 'begin', begun: 'begin', ran: 'run', came: 'come', became: 'become', left: 'leave', felt: 'feel', kept: 'keep', held: 'hold', brought: 'bring', bought: 'buy', thought: 'think', taught: 'teach', caught: 'catch', sold: 'sell', told: 'tell', won: 'win', swam: 'swim', swum: 'swim', did: 'do', done: 'do', went: 'go', gone: 'go', ate: 'eat', eaten: 'eat', got: 'get', said: 'say', led: 'lead', met: 'meet', paid: 'pay', stood: 'stand', understood: 'understand', wore: 'wear', shot: 'shoot', lost: 'lose', meant: 'mean', dug: 'dig', stuck: 'stick', struck: 'strike', tore: 'tear', torn: 'tear', bit: 'bite', bitten: 'bite', hid: 'hide', rode: 'ride', ridden: 'ride', rose: 'rise', risen: 'rise', shook: 'shake', shone: 'shine', stole: 'steal', swore: 'swear', drove: 'drive', driven: 'drive', froze: 'freeze', frozen: 'freeze', forgot: 'forget', forgotten: 'forget', forgave: 'forgive', fed: 'feed', bled: 'bleed', bred: 'breed', dealt: 'deal', dreamt: 'dream', fled: 'flee', flung: 'fling', ground: 'grind', hung: 'hang', heard: 'hear', knelt: 'kneel', laid: 'lay', leant: 'lean', leapt: 'leap', learnt: 'learn', lit: 'light', misled: 'mislead' };
+function stemEN(w) {
+  if (IRREG_VERBS[w]) return IRREG_VERBS[w];
+  if (w.length > 5 && w.endsWith('ing')) { let s = w.slice(0, -3); if (s.length > 2 && s[s.length - 1] === s[s.length - 2]) s = s.slice(0, -1); return s; }
+  if (w.length > 4 && w.endsWith('ed')) { let s = w.slice(0, -2); if (s.length > 2 && s[s.length - 1] === s[s.length - 2]) s = s.slice(0, -1); return s; }
+  if (w.length > 4 && w.endsWith('es')) return w.slice(0, -2);
+  if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.slice(0, -1);
+  return w;
+}
+function stemID(w) {
+  let s = w;
+  for (const p of ['meng', 'meny', 'men', 'mem', 'me', 'di', 'ber', 'ter', 'ke', 'pe', 'per', 'se']) {
+    if (s.startsWith(p) && s.length - p.length >= 3) { s = s.slice(p.length); break; }
+  }
+  for (const suf of ['kan', 'an', 'i']) {
+    if (s.endsWith(suf) && s.length - suf.length >= 3) { s = s.slice(0, -suf.length); break; }
+  }
+  return s;
+}
+function stemWord(w, lang) { return lang === 'id' ? stemID(w) : stemEN(w); }
+function stemTokens(text, lang) {
+  return (text || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean).map((t) => stemWord(t, lang));
+}
+
+const FICTION_RE = /\bfilm\b|\bnovel\b|\bfictional\b|\btelevision series\b|\btv series\b|\bvideo game\b|\bthe film\b|\bfilm follows\b|\bfeature film\b|\bsinetron\b|\bfiksi\b|\bserial televisi\b|\bmusical\b/i;
+const FRAME_RE = /\bmyth\b|\bmisconception\b|\bconspiracy theor|\bhoax\b|\bdebunked\b|\bfringe\b|\bpseudoscience\b|\bmitos\b|\bkesalahpahaman\b|\banggapan keliru\b|\bteori konspirasi\b|\btakhayul\b|\bkhayalan\b|\blegenda urban\b/i;
+const ATTRIB_RE = /\bclaim(s)?\b|\balleged\b|\ballegedly\b|\bbelievers?\b|\bproponents?\b|\btheorists?\b|\bstates that\b|\bholds that\b|\baccording to\b|\bmengklaim\b|\bmeyakini\b|\bmenurut\b|\bkonon\b|\bdiduga\b|\bmenyatakan bahwa\b|\bmengatakan bahwa\b|\bberpendapat\b/i;
+const STRONG_DENIAL_RE = /\bdid not\b|\bdidn't\b|\bdoes not\b|\bdoesn't\b|\bnever\b|\bfaked\b|\bfake\b|\bhoax\b|\btidak\b|\bbukan\b|\btidak pernah\b|\bpalsu\b|\btidak benar\b/i;
+const SUPER_EN = ['largest', 'tallest', 'highest', 'smallest', 'longest', 'shortest', 'fastest', 'slowest', 'oldest', 'youngest', 'richest', 'poorest', 'best', 'worst', 'biggest', 'greatest', 'deepest', 'widest', 'heaviest', 'lightest', 'most'];
+const SUPER_ID = ['terbesar', 'tertinggi', 'terpanjang', 'terpendek', 'tercepat', 'terlama', 'tertua', 'termuda', 'terkaya', 'termiskin', 'terbaik', 'terburuk', 'terbanyak', 'tersedikit', 'terkuat', 'terlemah', 'terluas', 'terdalam', 'terberat', 'teringan', 'pertama', 'satu-satunya', 'paling'];
+const ORD_EN = ['second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th'];
+const ORD_ID = ['kedua', 'ketiga', 'keempat', 'kelima', 'keenam', 'ketujuh', 'kedelapan', 'kesembilan', 'kesepuluh'];
+const DIR_EN = ['north', 'south', 'east', 'west', 'northern', 'southern', 'eastern', 'western', 'northeast', 'northwest', 'southeast', 'southwest', 'central'];
+const DIR_ID = ['utara', 'selatan', 'timur', 'barat', 'tengah', 'pusat', 'timur laut', 'barat laut', 'tenggara', 'barat daya'];
+const NEG_RES = [
+  /\bnot\b/, /\bnever\b/, /\bfalse\b/, /\buntrue\b/, /\bincorrect\b/,
+  /\bdidn't\b/, /\bdoesn't\b/, /\bdon't\b/, /\bcannot\b/, /\bcan't\b/, /\bcouldn't\b/,
   /\bno evidence\b/, /\bnot found\b/, /\bnever existed\b/, /\bdid not\b/,
   /\bdoes not\b/, /\bis not\b/, /\bare not\b/, /\bwas not\b/, /\bwere not\b/,
   /\bhas not\b/, /\bhave not\b/, /\bno proof\b/, /\bdebunked\b/, /\bhoax\b/,
+  /\bfails? to\b/, /\blacks?\b/, /\bwithout\b/, /\bdisproved\b/, /\bcontradicts?\b/,
   /\btidak\b/, /\bbukan\b/, /\bbelum\b/, /\bmitos\b/, /\bsalah\b/,
   /\btidak ada\b/, /\bbelum terbukti\b/, /\btidak pernah\b/, /\bbukanlah\b/,
-  /\btidak benar\b/, /\bkeliru\b/, /\bpalsu\b/
+  /\btidak benar\b/, /\bkeliru\b/, /\bpalsu\b/, /\bgagal\b/,
+  /\btidak ditemukan\b/, /\btidak ada bukti\b/, /\bhoaks\b/, /\bbohong\b/,
+  /\bbertentangan\b/
 ];
-function heuristicStance(sentence) {
-  const s = sentence.toLowerCase();
-  return NEG_MARKERS.some((re) => re.test(s)) ? 'refutes' : 'supports';
+function hasNegation(s) {
+  const guarded = s
+    .replace(/\btidak hanya\b/g, ' ').replace(/\btidak cuma\b/g, ' ')
+    .replace(/\bbukan hanya\b/g, ' ').replace(/\bbukan cuma\b/g, ' ')
+    .replace(/\bnot only\b/g, ' ')
+    .replace(/\bnot the (second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\b/g, ' ')
+    .replace(/\bbukan yang (kedua|ketiga|keempat|kelima|keenam|ketujuh|kedelapan|kesembilan|kesepuluh)\b/g, ' ')
+    .replace(/\bsalah satu\b/g, ' ').replace(/\bsalah seorang\b/g, ' ').replace(/\bsalah satunya\b/g, ' ');
+  return NEG_RES.some((re) => re.test(guarded));
+}
+function hasSuperlative(text) {
+  const t = ' ' + String(text || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ') + ' ';
+  return SUPER_EN.concat(SUPER_ID).some((w) => t.includes(' ' + w + ' '));
+}
+function hasOrdinalNearSuperlative(sentence, lang) {
+  const toks = sentence.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(Boolean);
+  const ords = (lang === 'id' ? ORD_ID : ORD_EN.concat(ORD_ID));
+  const sups = SUPER_EN.concat(SUPER_ID);
+  for (let i = 0; i < toks.length; i++) {
+    const isOrd = ords.includes(toks[i]) || /^ke-\d+$/.test(toks[i]) || /^\d+(st|nd|rd|th)$/.test(toks[i]);
+    if (!isOrd) continue;
+    for (let j = Math.max(0, i - 4); j <= Math.min(toks.length - 1, i + 4); j++) {
+      if (sups.includes(toks[j])) return true;
+    }
+  }
+  return false;
+}
+function directionIn(text, lang) {
+  const t = ' ' + String(text || '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ') + ' ';
+  const list = lang === 'id' ? DIR_ID : DIR_EN;
+  return list.filter((d) => t.includes(' ' + d + ' '));
+}
+/* Generic category nouns (EN + ID): the claim's specific subject is the
+ * first-clause keyword that is NOT one of these. */
+const GENERIC = new Set(('gunung sungai candi pulau danau kota kabupaten provinsi bahasa taman suku kerajaan laut pantai desa kecamatan negara benua planet bulan bintang lembah hutan gurun samudra teluk selat tanjung air teh kopi nasi minyak kayu batu emas perak besi baja kaca plastik kertas kain pakaian makanan minuman buah sayur bunga pohon hewan burung ikan serangga mountain river temple island lake city province language park tribe kingdom sea beach village country continent planet moon star valley forest desert ocean bay strait cape water tea coffee rice oil wood stone gold silver iron steel glass plastic paper cloth food drink fruit vegetable flower tree animal bird fish insect hill bridge road street market museum school university hospital bank hotel restaurant theater book song album band').split(' '));
+const COPULA_RE = /\b(is|are|was|were|has|have|had|becomes?|become|remains?|means?|adalah|merupakan|ialah|terletak|berada|dibangun|dibuat|didirikan|dimulai|berasal|terkenal|menjadi|memiliki|mempunyai)\b/i;
+function claimSubject(claim) {
+  const m = COPULA_RE.exec(claim || '');
+  const head = m ? claim.slice(0, m.index) : (claim || '').split(/\s+/).slice(0, 3).join(' ');
+  let words = keywords(head).filter((w) => !GENERIC.has(w));
+  if (!words.length) words = keywords(head);
+  if (!words.length) words = keywords(claim).slice(0, 3);
+  return words;
+}
+/* ctx: { claim, lang, distinctiveStems, articleTitle } */
+function heuristicStanceV2(sentence, ctx) {
+  const s = sentence;
+  const sl = s.toLowerCase();
+  const titleText = (ctx.articleTitle || '') + ' ' + s;
+  // 1. Fiction / media work -> neutral.
+  if (FICTION_RE.test(titleText)) return 'neutral';
+  // 2. Myth/conspiracy frame + attribution -> inversion.
+  if (FRAME_RE.test(titleText) && ATTRIB_RE.test(s)) {
+    return STRONG_DENIAL_RE.test(s) ? 'supports' : 'refutes';
+  }
+  const sentStems = new Set(stemTokens(s, ctx.lang));
+  const nDistinctive = ctx.distinctiveStems.filter((k) => sentStems.has(k)).length;
+  // 3. Negation about the claim -> refutes.
+  if (hasNegation(sl) && nDistinctive >= 1) return 'refutes';
+  // 4. Rank contradiction: claim asserts a superlative, sentence ranks otherwise.
+  if (hasSuperlative(ctx.claim) && hasOrdinalNearSuperlative(s, ctx.lang) && nDistinctive >= 1) return 'refutes';
+  // 5. Direction/value contradiction.
+  const claimDirs = directionIn(ctx.claim, ctx.lang);
+  if (claimDirs.length) {
+    const sentDirs = directionIn(s, ctx.lang);
+    if (sentDirs.length && !sentDirs.some((d) => claimDirs.includes(d))) return 'refutes';
+  }
+  // 6. Supports needs a real proposition match (>= 2 distinctive keywords),
+  //    and a superlative assertion must name the claim's subject.
+  if (nDistinctive >= 2) {
+    if (hasSuperlative(s)) {
+      const subj = claimSubject(ctx.claim);
+      const sentLower = ' ' + sl.replace(/[^a-z0-9\s]/g, ' ') + ' ';
+      if (!subj.some((w) => sentLower.includes(' ' + w + ' '))) return 'neutral';
+    }
+    return 'supports';
+  }
+  return 'neutral';
 }
 
 function labelStance(label) {
@@ -288,9 +424,9 @@ async function evaluateClaim(claim) {
   }
   candidates.sort((a, b) => b.overlap - a.overlap || a.rank - b.rank);
   for (const c of candidates.slice(0, 2)) {
-    const hasDistinctive = distinctiveKws.some((k) => c.sentence.toLowerCase().includes(k));
-    const stance = heuristicStance(c.sentence) === 'refutes' ? 'refutes'
-      : hasDistinctive ? 'supports' : 'neutral';
+    const ctx = { claim: claim.claim, lang: claim.lang,
+      distinctiveStems: distinctiveKws.map((k) => stemWord(k, claim.lang)), articleTitle: c.title };
+    const stance = heuristicStanceV2(c.sentence, ctx);
     itemsA.push({
       title: c.title, url: c.url,
       lang: claim.lang, stance,
@@ -315,9 +451,13 @@ async function evaluateClaim(claim) {
             if (sc > bestScore) { bestScore = sc; best = s; }
           }
           if (best && bestScore >= 2) {
+            // Same v2 heuristic; the sentence is in the other language, so
+            // keyword matches are rare and the stance stays conservative.
+            const ctx = { claim: claim.claim, lang: otherLang,
+              distinctiveStems: distinctiveKws.map((k) => stemWord(k, claim.lang)), articleTitle: art.title };
             itemsA.push({
               title: art.title, url: art.url,
-              lang: otherLang, stance: heuristicStance(best),
+              lang: otherLang, stance: heuristicStanceV2(best, ctx),
               source_tier: 'wikipedia', rank: 0,
               quote: best, quote_verified: true, quote_location: 'lead',
               source: 'langlink', fetch_via: art.via
@@ -501,7 +641,7 @@ async function main() {
   md.push('');
   md.push('1. **Retriever (live):** for each claim, the dataset\'s verified evidence article is fetched live (Action API `extracts`, REST summary as fallback); second sources are retrieved by live Wikipedia search with TWO queries — the evidence article\'s title (topical) and the claim text itself (propositional) — top distinct articles fetched (REST summary), best-matching sentence by claim-keyword overlap, top 2 kept; if still fewer than 2 usable items, the same topic in the other language is fetched via `langlinks`.');
   md.push('2. **Verifier (live, verbatim):** the decisive quote from `evidence_note` is checked against the live article text — fragments split on `...` ellipses must all appear in order, after punctuation normalisation (curly quotes/dashes/whitespace/case). A quote that fails is dropped as `quote_not_found`; notes with no quotable fragment (ID-28, ID-29 — the evidence is an *absence* in the article) are dropped as `no_verifiable_quote`.');
-  md.push('3. **Stance — the documented substitution:** the primary (dataset-verified) item\'s stance is taken from the human-verified dataset label (Supported → supports, Refuted → refutes, Insufficient → neutral). This substitutes for the LLM Verifier\'s stance judgement. Secondary items\' stances come from a documented deterministic heuristic on the retrieved sentence: negation/myth markers (`not`, `never`, `false`, `myth`, `did not`, `no evidence`, `tidak`, `bukan`, `belum`, `mitos`, …) → refutes; a sentence that only repeats the topic (no claim keyword beyond the article-title words) carries no stance → neutral; otherwise supports. No label is used for secondary items.');
+  md.push('3. **Stance — the documented substitution:** the primary (dataset-verified) item\'s stance is taken from the human-verified dataset label (Supported → supports, Refuted → refutes, Insufficient → neutral). This substitutes for the LLM Verifier\'s stance judgement. Secondary items\' stances come from the documented deterministic heuristic v2 on the retrieved sentence, ordered rules: fiction/media work → neutral; myth/conspiracy frame + attribution → inversion (framed content is false); scoped negation, ordinal-rank contradiction, and direction contradiction → refutes; supports needs ≥ 2 distinctive claim keywords (stemmed both sides) and a superlative assertion must name the claim\'s subject — otherwise neutral. No label is used for secondary items.');
   md.push('4. **Scoring:** `scoring.js` (v1 thresholds: ratio ≥ 0.70 / ≤ 0.30, M ≥ 1.5, D ≥ 2 for firm verdicts; M < 0.5 → Insufficient).');
   md.push('5. **Run A (primary):** as above. **Run B (diagnostic, oracle stance):** the same retrieved items with every stance replaced by the label-implied stance — the upper bound of retrieval + scoring with perfect stance. It isolates threshold/calibration errors from stance errors.');
   md.push('');
@@ -566,6 +706,40 @@ async function main() {
   md.push('|---|---|---|');
   for (const [name, val, pass] of criteria) md.push('| ' + name + ' | ' + val + ' | ' + (pass ? '✅ PASS' : '❌ FAIL') + ' |');
   md.push('');
+  // Baseline comparison vs the frozen Run A v1 results (evaluation_results_v1.json),
+  // so a later run never silently overwrites the "before" numbers.
+  try {
+    const base = JSON.parse(readFileSync(join(ROOT, 'evaluation_results_v1.json'), 'utf8'));
+    const bA = base.metrics_runA;
+    const critPass = (m) => [m.accuracy >= 0.70, m.firm_accuracy !== null && m.firm_accuracy >= 0.80, m.sr_error_rate <= 0.05, m.abstain_rate >= 0.10 && m.abstain_rate <= 0.30, m.per_lang.en.acc >= 0.65 && m.per_lang.id.acc >= 0.65, m.latency.p95_ms <= 30000, true, m.conf_buckets['85-100'].n > 0 && m.conf_buckets['85-100'].correct / m.conf_buckets['85-100'].n >= 0.80];
+    const bPass = critPass(bA);
+    const cPass = criteria.map((c) => c[2]);
+    const delta = (a, b) => { const d = (a - b) * 100; return (d >= 0 ? '+' : '') + d.toFixed(1) + ' pts'; };
+    md.push('## Baseline comparison — Run A v1 (frozen ' + (base.evaluated_at || '').slice(0, 10) + ') vs this run');
+    md.push('');
+    md.push('Run A v1 used the v1 stance heuristic (negation markers -> refutes, otherwise supports on any distinctive keyword). This run uses heuristic v2. Same dataset, same scoring formula and thresholds — only the stance heuristic changed, so the difference isolates the heuristic\'s effect (live retrieval can still shift a few items between runs).');
+    md.push('');
+    md.push('| Metric | Run A v1 | This run | Change |');
+    md.push('|---|---|---|---|');
+    md.push('| Overall accuracy | ' + bA.correct + '/' + bA.n + ' = ' + pct1(bA.accuracy) + ' | ' + mA.correct + '/' + mA.n + ' = ' + pct1(mA.accuracy) + ' | ' + delta(mA.accuracy, bA.accuracy) + ' |');
+    md.push('| Firm-verdict accuracy | ' + (bA.firm_accuracy === null ? 'n/a' : pct1(bA.firm_accuracy) + ' (' + bA.firm_correct + '/' + bA.firm_n + ')') + ' | ' + (mA.firm_accuracy === null ? 'n/a' : pct1(mA.firm_accuracy) + ' (' + mA.firm_correct + '/' + mA.firm_n + ')') + ' | ' + (bA.firm_accuracy === null || mA.firm_accuracy === null ? '—' : delta(mA.firm_accuracy, bA.firm_accuracy)) + ' |');
+    md.push('| Supported↔Refuted errors | ' + bA.sr_errors + ' | ' + mA.sr_errors + ' | ' + (mA.sr_errors - bA.sr_errors) + ' |');
+    md.push('| Abstain rate | ' + pct1(bA.abstain_rate) + ' | ' + pct1(mA.abstain_rate) + ' | ' + delta(mA.abstain_rate, bA.abstain_rate) + ' |');
+    md.push('| Recall Supported / Refuted / Insufficient | ' + pct1(bA.recall['Supported']) + ' / ' + pct1(bA.recall['Refuted']) + ' / ' + pct1(bA.recall['Insufficient evidence']) + ' | ' + pct1(mA.recall['Supported']) + ' / ' + pct1(mA.recall['Refuted']) + ' / ' + pct1(mA.recall['Insufficient evidence']) + ' | ' + delta(mA.recall['Supported'], bA.recall['Supported']) + ' / ' + delta(mA.recall['Refuted'], bA.recall['Refuted']) + ' / ' + delta(mA.recall['Insufficient evidence'], bA.recall['Insufficient evidence']) + ' |');
+    md.push('| Accuracy EN / ID | ' + pct1(bA.per_lang.en.acc) + ' / ' + pct1(bA.per_lang.id.acc) + ' | ' + pct1(mA.per_lang.en.acc) + ' / ' + pct1(mA.per_lang.id.acc) + ' | ' + delta(mA.per_lang.en.acc, bA.per_lang.en.acc) + ' / ' + delta(mA.per_lang.id.acc, bA.per_lang.id.acc) + ' |');
+    md.push('');
+    const flipped = [];
+    for (let i = 0; i < criteria.length; i++) {
+      if (bPass[i] !== cPass[i]) flipped.push('Criterion ' + (i + 1) + ': ' + (bPass[i] ? 'PASS' : 'FAIL') + ' → ' + (cPass[i] ? 'PASS' : 'FAIL'));
+    }
+    md.push(flipped.length ? 'Criteria that changed status: **' + flipped.join('; ') + '**.' : 'No criterion changed its pass/fail status vs v1.');
+    md.push('');
+  } catch (e) {
+    md.push('## Baseline comparison');
+    md.push('');
+    md.push('No frozen Run A v1 baseline file (`evaluation_results_v1.json`) was found next to this script, so no before/after comparison is shown.');
+    md.push('');
+  }
   md.push('## Error analysis — Run A (' + wrongA.length + ' wrong of 60)');
   md.push('');
   md.push('Cause groups: **retrieval_empty** (no usable item at all) · **single_source D=1** (only one item — the engine can never give a firm verdict) · **stance_heuristic** (Run B gets it right, so the secondary item\'s heuristic stance was wrong) · **threshold/evidence** (wrong even with oracle stance — the retrieved evidence or the v1 thresholds are the problem).');
@@ -603,7 +777,7 @@ async function main() {
   md.push('## Limitations (read before quoting any number)');
   md.push('');
   md.push('- **No LLM was involved.** Stance for the primary item comes from the human-verified label, not from a Verifier agent reading the article. The numbers measure retrieval + verbatim quote verification + scoring — not the full assistant pipeline that judges will use (BYOK).');
-  md.push('- **The secondary-item stance heuristic is crude.** Negation matching misfires on sentences like "X is the largest, not the second largest" (contains "not" but supports the claim) and on hedged leads. Most Run A errors trace to it (see cause groups).');
+  md.push('- **The secondary-item stance heuristic (v2) is still a heuristic, not understanding.** It fixes the v1 failure mode (topic-only sentences defaulting to "supports") with ordered general rules, but it cannot read meaning: a superlative about another entity is only caught when the sentence fails to name the claim\'s subject, an ordinal-rank contradiction can misfire when the ranked entity differs from the claim\'s subject, and genuinely refuting evidence phrased without negation, ordinals, or direction words is missed (it becomes neutral, and the claim abstains). Most Run A errors still trace to it (see cause groups) — the full system relies on the LLM Verifier for stance.');
   md.push('- **v1 dataset has one evidence URL per claim.** D ≥ 2 depends entirely on live search finding a second article on the same topic; for obscure topics it often does not, forcing abstention.');
   md.push('- **Live articles change.** Quotes verified on 7 Dec may drift; a re-run on another day can differ. ID-17 (Jakarta capital) is explicitly politically fluid — re-check before the January evaluation.');
   md.push('- **n=60, not 100.** The plan\'s criteria assume the v2 100-claim set; this is a baseline on v1.');
