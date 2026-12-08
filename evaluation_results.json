@@ -1,38 +1,38 @@
 {
-  "evaluated_at": "2026-12-08T14:30:32.505Z",
+  "evaluated_at": "2026-12-08T14:47:23.885Z",
   "dataset": "1.0.0",
   "dataset_claims": 60,
   "engine": "deterministic v1 (pre-calibration, thresholds unchanged)",
-  "method": "live Wikipedia retrieval (Action API extracts + REST summary + two search queries + langlinks); Run A: primary stance from human-verified label (documented substitution for the LLM Verifier), secondary stance by documented negation heuristic (topic-only sentences neutral); Run B: oracle stance (all items label-implied)",
+  "method": "live Wikipedia retrieval (Action API extracts + REST summary + three search queries incl. keyword query + top-3 sentence selection + langlinks as regular secondary source); Run A: primary stance from human-verified label (documented substitution for the LLM Verifier), secondary stance by documented negation heuristic (topic-only sentences neutral); Run B: oracle stance (all items label-implied)",
   "metrics_runA": {
     "n": 60,
     "matrix": {
       "Supported": {
-        "Supported": 21,
+        "Supported": 23,
         "Refuted": 0,
-        "Insufficient evidence": 3
+        "Insufficient evidence": 1
       },
       "Refuted": {
         "Supported": 0,
-        "Refuted": 2,
-        "Insufficient evidence": 22
+        "Refuted": 4,
+        "Insufficient evidence": 20
       },
       "Insufficient evidence": {
-        "Supported": 1,
+        "Supported": 2,
         "Refuted": 0,
-        "Insufficient evidence": 11
+        "Insufficient evidence": 10
       }
     },
     "matrix_en": {
       "Supported": {
-        "Supported": 12,
+        "Supported": 11,
         "Refuted": 0,
-        "Insufficient evidence": 0
+        "Insufficient evidence": 1
       },
       "Refuted": {
         "Supported": 0,
-        "Refuted": 0,
-        "Insufficient evidence": 12
+        "Refuted": 1,
+        "Insufficient evidence": 11
       },
       "Insufficient evidence": {
         "Supported": 0,
@@ -42,30 +42,30 @@
     },
     "matrix_id": {
       "Supported": {
-        "Supported": 9,
+        "Supported": 12,
         "Refuted": 0,
-        "Insufficient evidence": 3
+        "Insufficient evidence": 0
       },
       "Refuted": {
         "Supported": 0,
-        "Refuted": 2,
-        "Insufficient evidence": 10
+        "Refuted": 3,
+        "Insufficient evidence": 9
       },
       "Insufficient evidence": {
-        "Supported": 1,
+        "Supported": 2,
         "Refuted": 0,
-        "Insufficient evidence": 5
+        "Insufficient evidence": 4
       }
     },
-    "correct": 34,
-    "firm_n": 24,
-    "firm_correct": 23,
+    "correct": 37,
+    "firm_n": 29,
+    "firm_correct": 27,
     "sr_errors": 0,
-    "abstain": 36,
+    "abstain": 31,
     "abstain_by_true": {
-      "Supported": 3,
-      "Refuted": 22,
-      "Insufficient evidence": 11
+      "Supported": 1,
+      "Refuted": 20,
+      "Insufficient evidence": 10
     },
     "per_lang": {
       "en": {
@@ -76,165 +76,165 @@
       },
       "id": {
         "n": 30,
-        "correct": 16,
-        "acc": 0.5333333333333333,
-        "abstain": 18
+        "correct": 19,
+        "acc": 0.6333333333333333,
+        "abstain": 13
       }
     },
     "conf_buckets": {
       "50-69": {
-        "n": 0,
-        "correct": 0
+        "n": 1,
+        "correct": 1
       },
       "70-84": {
-        "n": 13,
-        "correct": 12
+        "n": 11,
+        "correct": 10
       },
       "85-100": {
-        "n": 11,
-        "correct": 11
+        "n": 17,
+        "correct": 16
       }
     },
     "latencies": [
-      4908,
-      5003,
-      5010,
-      5299,
-      5333,
-      5638,
-      5646,
-      5719,
-      5857,
-      5877,
-      6208,
-      6259,
-      6328,
-      6523,
-      6616,
-      6679,
-      6902,
-      6978,
-      7002,
-      7015,
-      7051,
-      7172,
-      7308,
-      7389,
-      7504,
-      7511,
-      7512,
-      7538,
-      7615,
-      7702,
-      7749,
-      7800,
-      7813,
-      8006,
-      8095,
-      8099,
-      8208,
-      8210,
-      8265,
-      8314,
-      8406,
-      8418,
-      8518,
-      8597,
-      8621,
-      8793,
+      3404,
+      6539,
+      6925,
+      6949,
+      7125,
+      7201,
+      7240,
+      7305,
+      7501,
+      7505,
+      7606,
+      7705,
+      7808,
+      7816,
+      7952,
+      8124,
+      8221,
+      8305,
+      8350,
+      8480,
+      8650,
+      8825,
       8858,
-      8974,
-      9079,
-      9094,
-      9317,
-      9505,
-      9631,
-      9652,
-      9708,
-      9824,
-      10030,
-      10233,
-      10912,
-      12291
+      9104,
+      9197,
+      9237,
+      9296,
+      9607,
+      9655,
+      10003,
+      10118,
+      10331,
+      10606,
+      10746,
+      10815,
+      10823,
+      10921,
+      11119,
+      11134,
+      11325,
+      11432,
+      11595,
+      11613,
+      11713,
+      11713,
+      11875,
+      12018,
+      12028,
+      12252,
+      12299,
+      12604,
+      12734,
+      12866,
+      12903,
+      12955,
+      13003,
+      13400,
+      13709,
+      13714,
+      14017
     ],
     "items_used": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
       3,
+      4,
+      4,
+      4,
+      4,
+      4,
       3,
+      2,
       3,
+      4,
+      4,
+      4,
+      4,
       3,
       3,
       1,
-      3,
-      3,
-      3,
-      3,
+      4,
+      4,
+      4,
       2,
-      3,
-      3,
-      3,
-      3,
-      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
       2,
+      4,
+      2,
+      4,
       3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
       3,
-      3,
-      3,
-      3,
+      4,
+      4,
       3,
       1,
-      2,
-      3,
-      3,
-      2,
-      3,
-      3,
-      2,
-      1,
-      3,
-      2,
-      3,
-      1,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      2,
-      3,
-      1,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      2,
-      3,
-      3,
-      2,
-      0,
-      3
+      4
     ],
-    "zero_items": 1,
-    "one_item": 5,
+    "zero_items": 0,
+    "one_item": 2,
     "latency": {
-      "mean_ms": 7735,
-      "p50_ms": 7749,
-      "p95_ms": 10233,
-      "max_ms": 12291
+      "mean_ms": 9981,
+      "p50_ms": 10118,
+      "p95_ms": 13709,
+      "max_ms": 14017
     },
-    "accuracy": 0.5666666666666667,
-    "firm_accuracy": 0.9583333333333334,
-    "abstain_rate": 0.6,
+    "accuracy": 0.6166666666666667,
+    "firm_accuracy": 0.9310344827586207,
+    "abstain_rate": 0.5166666666666667,
     "sr_error_rate": 0,
     "recall": {
-      "Supported": 0.875,
-      "Refuted": 0.08333333333333333,
-      "Insufficient evidence": 0.9166666666666666
+      "Supported": 0.9583333333333334,
+      "Refuted": 0.16666666666666666,
+      "Insufficient evidence": 0.8333333333333334
     }
   },
   "metrics_runB": {
@@ -247,8 +247,8 @@
       },
       "Refuted": {
         "Supported": 0,
-        "Refuted": 20,
-        "Insufficient evidence": 4
+        "Refuted": 23,
+        "Insufficient evidence": 1
       },
       "Insufficient evidence": {
         "Supported": 0,
@@ -257,23 +257,6 @@
       }
     },
     "matrix_en": {
-      "Supported": {
-        "Supported": 12,
-        "Refuted": 0,
-        "Insufficient evidence": 0
-      },
-      "Refuted": {
-        "Supported": 0,
-        "Refuted": 9,
-        "Insufficient evidence": 3
-      },
-      "Insufficient evidence": {
-        "Supported": 0,
-        "Refuted": 0,
-        "Insufficient evidence": 6
-      }
-    },
-    "matrix_id": {
       "Supported": {
         "Supported": 12,
         "Refuted": 0,
@@ -290,28 +273,45 @@
         "Insufficient evidence": 6
       }
     },
-    "correct": 56,
-    "firm_n": 44,
-    "firm_correct": 44,
+    "matrix_id": {
+      "Supported": {
+        "Supported": 12,
+        "Refuted": 0,
+        "Insufficient evidence": 0
+      },
+      "Refuted": {
+        "Supported": 0,
+        "Refuted": 12,
+        "Insufficient evidence": 0
+      },
+      "Insufficient evidence": {
+        "Supported": 0,
+        "Refuted": 0,
+        "Insufficient evidence": 6
+      }
+    },
+    "correct": 59,
+    "firm_n": 47,
+    "firm_correct": 47,
     "sr_errors": 0,
-    "abstain": 16,
+    "abstain": 13,
     "abstain_by_true": {
       "Supported": 0,
-      "Refuted": 4,
+      "Refuted": 1,
       "Insufficient evidence": 12
     },
     "per_lang": {
       "en": {
         "n": 30,
-        "correct": 27,
-        "acc": 0.9,
-        "abstain": 9
-      },
-      "id": {
-        "n": 30,
         "correct": 29,
         "acc": 0.9666666666666667,
         "abstain": 7
+      },
+      "id": {
+        "n": 30,
+        "correct": 30,
+        "acc": 1,
+        "abstain": 6
       }
     },
     "conf_buckets": {
@@ -320,153 +320,153 @@
         "correct": 0
       },
       "70-84": {
-        "n": 6,
-        "correct": 6
+        "n": 3,
+        "correct": 3
       },
       "85-100": {
-        "n": 38,
-        "correct": 38
+        "n": 44,
+        "correct": 44
       }
     },
     "latencies": [
-      4908,
-      5003,
-      5010,
-      5299,
-      5333,
-      5638,
-      5646,
-      5719,
-      5857,
-      5877,
-      6208,
-      6259,
-      6328,
-      6523,
-      6616,
-      6679,
-      6902,
-      6978,
-      7002,
-      7015,
-      7051,
-      7172,
-      7308,
-      7389,
-      7504,
-      7511,
-      7512,
-      7538,
-      7615,
-      7702,
-      7749,
-      7800,
-      7813,
-      8006,
-      8095,
-      8099,
-      8208,
-      8210,
-      8265,
-      8314,
-      8406,
-      8418,
-      8518,
-      8597,
-      8621,
-      8793,
+      3404,
+      6539,
+      6925,
+      6949,
+      7125,
+      7201,
+      7240,
+      7305,
+      7501,
+      7505,
+      7606,
+      7705,
+      7808,
+      7816,
+      7952,
+      8124,
+      8221,
+      8305,
+      8350,
+      8480,
+      8650,
+      8825,
       8858,
-      8974,
-      9079,
-      9094,
-      9317,
-      9505,
-      9631,
-      9652,
-      9708,
-      9824,
-      10030,
-      10233,
-      10912,
-      12291
+      9104,
+      9197,
+      9237,
+      9296,
+      9607,
+      9655,
+      10003,
+      10118,
+      10331,
+      10606,
+      10746,
+      10815,
+      10823,
+      10921,
+      11119,
+      11134,
+      11325,
+      11432,
+      11595,
+      11613,
+      11713,
+      11713,
+      11875,
+      12018,
+      12028,
+      12252,
+      12299,
+      12604,
+      12734,
+      12866,
+      12903,
+      12955,
+      13003,
+      13400,
+      13709,
+      13714,
+      14017
     ],
     "items_used": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
       3,
+      4,
+      4,
+      4,
+      4,
+      4,
       3,
+      2,
       3,
+      4,
+      4,
+      4,
+      4,
       3,
       3,
       1,
-      3,
-      3,
-      3,
-      3,
+      4,
+      4,
+      4,
       2,
-      3,
-      3,
-      3,
-      3,
-      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
       2,
+      4,
+      2,
+      4,
       3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
       3,
-      3,
-      3,
-      3,
+      4,
+      4,
       3,
       1,
-      2,
-      3,
-      3,
-      2,
-      3,
-      3,
-      2,
-      1,
-      3,
-      2,
-      3,
-      1,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      2,
-      3,
-      1,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      3,
-      2,
-      3,
-      3,
-      2,
-      0,
-      3
+      4
     ],
-    "zero_items": 1,
-    "one_item": 5,
+    "zero_items": 0,
+    "one_item": 2,
     "latency": {
-      "mean_ms": 7735,
-      "p50_ms": 7749,
-      "p95_ms": 10233,
-      "max_ms": 12291
+      "mean_ms": 9981,
+      "p50_ms": 10118,
+      "p95_ms": 13709,
+      "max_ms": 14017
     },
-    "accuracy": 0.9333333333333333,
+    "accuracy": 0.9833333333333333,
     "firm_accuracy": 1,
-    "abstain_rate": 0.26666666666666666,
+    "abstain_rate": 0.21666666666666667,
     "sr_error_rate": 0,
     "recall": {
       "Supported": 1,
-      "Refuted": 0.8333333333333334,
+      "Refuted": 0.9583333333333334,
       "Insufficient evidence": 1
     }
   },
@@ -476,11 +476,11 @@
     "primary_fetch_failed": 0,
     "primary_quote_not_found": 4,
     "primary_verified": 54,
-    "claims_with_secondary_item": 54,
-    "claims_zero_items": 1,
-    "claims_one_item": 5,
+    "claims_with_secondary_item": 59,
+    "claims_zero_items": 0,
+    "claims_one_item": 2,
     "items_dropped_quote_not_found": 6,
-    "total_candidates": 387
+    "total_candidates": 590
   },
   "results": [
     {
@@ -509,7 +509,7 @@
           "lang": "en",
           "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 4,
+          "rank": 1,
           "quote": "The Ming Great Wall, built by the Ming dynasty (1368–1644), forms the most visible parts of the Great Wall of China today.",
           "quote_verified": true,
           "quote_location": "lead",
@@ -528,39 +528,57 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Tembok Besar Tiongkok",
+          "url": "https://id.wikipedia.org/wiki/Tembok_Besar_Tiongkok",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Tembok Besar Tiongkok adalah serangkaian benteng di Tiongkok.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
-      "dropped_items": [],
+      "dropped_items": [
+        {
+          "title": "Environmental history of China",
+          "reason": "no_matching_sentence"
+        }
+      ],
       "primary_fetch_ok": true,
       "primary_fetch_via": "action-extracts",
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.5,
+          "S": 3.74,
           "R": 0,
           "N": 0,
-          "M": 2.5,
+          "M": 3.74,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.5,
+          "S": 3.74,
           "R": 0,
           "N": 0,
-          "M": 2.5,
+          "M": 3.74,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 12291
+      "latency_ms": 11595
     },
     {
       "id": "EN-02",
@@ -607,6 +625,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Tembok Besar Tiongkok",
+          "url": "https://id.wikipedia.org/wiki/Tembok_Besar_Tiongkok",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Tembok Besar Tiongkok adalah serangkaian benteng di Tiongkok.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -621,6 +652,10 @@
         {
           "title": "Crux",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Limiting magnitude",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -630,29 +665,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 1,
           "N": 1.5,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "M": 2,
+          "ratio": 0.5,
+          "distinct_sources": 2
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.5,
+          "R": 3.5,
           "N": 0,
-          "M": 2.5,
+          "M": 3.5,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 6616
+      "latency_ms": 10003
     },
     {
       "id": "EN-03",
@@ -699,9 +734,26 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Apollo 11",
+          "url": "https://id.wikipedia.org/wiki/Apollo_11",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Apollo 11 adalah misi luar angkasa Amerika Serikat yang mendaratkan manusia pertama di Bulan.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
+        {
+          "title": "Moon",
+          "reason": "no_matching_sentence"
+        },
         {
           "title": "Moon",
           "reason": "no_matching_sentence"
@@ -716,7 +768,7 @@
         "scores": {
           "S": 2.56,
           "R": 0,
-          "N": 0,
+          "N": 1,
           "M": 2.56,
           "ratio": 1,
           "distinct_sources": 3
@@ -725,18 +777,18 @@
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 93,
+        "confidence": 100,
         "scores": {
-          "S": 2.56,
+          "S": 3.56,
           "R": 0,
           "N": 0,
-          "M": 2.56,
+          "M": 3.56,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7538
+      "latency_ms": 8858
     },
     {
       "id": "EN-04",
@@ -783,11 +835,44 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Teori konspirasi pendaratan Bulan",
+          "url": "https://id.wikipedia.org/wiki/Teori_konspirasi_pendaratan_Bulan",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Teori konspirasi pendaratan Bulan atau sering disebut teori hoaks bulan terbaik merupakan sebuah teori yang menyatakan bahwa manusia tidak pernah mendarat di bulan.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
         {
+          "title": "Reptilian conspiracy theory",
+          "reason": "no_matching_sentence"
+        },
+        {
           "title": "Apollo 11",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Major film studios",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Cinema of the United States",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Classical Hollywood cinema",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "20th Century Studios",
           "reason": "no_matching_sentence"
         }
       ],
@@ -798,29 +883,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 1,
           "N": 1.64,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "M": 2,
+          "ratio": 0.5,
+          "distinct_sources": 2
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 94,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.64,
+          "R": 3.64,
           "N": 0,
-          "M": 2.64,
+          "M": 3.64,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7512
+      "latency_ms": 12252
     },
     {
       "id": "EN-05",
@@ -867,6 +952,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Titik didih",
+          "url": "https://id.wikipedia.org/wiki/Titik_didih",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Titik didih adalah suhu ketika tekanan uap sebuah zat cair sama dengan tekanan eksternal yang dialami oleh cairan.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -893,6 +991,22 @@
         {
           "title": "Fahrenheit",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Celsius",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Anders Celsius",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Fahrenheit",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Boiling water reactor",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -900,31 +1014,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.5,
+          "S": 3.5,
           "R": 0,
           "N": 0,
-          "M": 2.5,
+          "M": 3.5,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.5,
+          "S": 3.5,
           "R": 0,
           "N": 0,
-          "M": 2.5,
+          "M": 3.5,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 9708
+      "latency_ms": 12018
     },
     {
       "id": "EN-06",
@@ -944,6 +1058,19 @@
           "quote_verified": true,
           "quote_location": "dataset-verified",
           "source": "dataset",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Human",
+          "url": "https://en.wikipedia.org/wiki/Human",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Humans are the most abundant and widespread species of primates, characterized by bipedalism, minimal body hair, and large, complex brains enabling the development of advanced technology, culture, and language.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
           "fetch_via": "rest-summary"
         }
       ],
@@ -967,6 +1094,22 @@
         {
           "title": "Timeline of aging research",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Boltzmann brain",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Cyborg",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Attack of the Humans",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Human brain",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -976,29 +1119,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 0.87,
           "R": 1,
           "N": 0,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "M": 1.87,
+          "ratio": 0.47,
+          "distinct_sources": 2
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
-        "verdict": "Insufficient evidence",
-        "confidence": null,
+        "verdict": "Refuted",
+        "confidence": 81,
         "scores": {
           "S": 0,
-          "R": 1,
+          "R": 1.87,
           "N": 0,
-          "M": 1,
+          "M": 1.87,
           "ratio": 0,
-          "distinct_sources": 1
+          "distinct_sources": 2
         },
         "contested": false
       },
-      "latency_ms": 8418
+      "latency_ms": 10606
     },
     {
       "id": "EN-07",
@@ -1021,29 +1164,42 @@
           "fetch_via": "action-extracts"
         },
         {
-          "title": "Atrium (heart)",
-          "url": "https://en.wikipedia.org/wiki/Atrium_(heart)",
+          "title": "Anatomy of the human heart",
+          "url": "https://en.wikipedia.org/wiki/Anatomy_of_the_human_heart",
           "lang": "en",
-          "stance": "neutral",
+          "stance": "supports",
           "source_tier": "wikipedia",
           "rank": 1,
-          "quote": "The atrium is one of the two upper chambers in the heart that receives blood from the circulatory system.",
+          "quote": "It consists of four chambers, four valves, two main arteries, and the conduction system.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Anatomy of the human heart",
-          "url": "https://en.wikipedia.org/wiki/Anatomy_of_the_human_heart",
+          "title": "Doughty Street Chambers",
+          "url": "https://en.wikipedia.org/wiki/Doughty_Street_Chambers",
           "lang": "en",
           "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 2,
-          "quote": "It consists of four chambers, four valves, two main arteries, and the conduction system.",
+          "rank": 1,
+          "quote": "Doughty Street Chambers is a British set of barristers' chambers situated in Bristol, Manchester and London's Doughty Street, undertaking criminal justice, public law, immigration, employment, human rights and civil liberties work.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Jantung",
+          "url": "https://id.wikipedia.org/wiki/Jantung",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Jantung adalah sebuah rongga, rongga organ berotot yang berfungsi sebagai pemompa darah lewat pembuluh darah oleh kontraksi berirama yang berulang.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -1067,6 +1223,14 @@
         {
           "title": "Heart development",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Fergie Chambers",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Elizabeth Chambers (television personality)",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -1074,31 +1238,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 80,
+        "confidence": 96,
         "scores": {
-          "S": 1.77,
+          "S": 2.74,
           "R": 0,
-          "N": 0.87,
-          "M": 1.77,
-          "ratio": 1,
-          "distinct_sources": 2
-        },
-        "contested": false
-      },
-      "runB": {
-        "verdict": "Supported",
-        "confidence": 94,
-        "scores": {
-          "S": 2.64,
-          "R": 0,
-          "N": 0,
-          "M": 2.64,
+          "N": 1,
+          "M": 2.74,
           "ratio": 1,
           "distinct_sources": 3
         },
         "contested": false
       },
-      "latency_ms": 9505
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 100,
+        "scores": {
+          "S": 3.74,
+          "R": 0,
+          "N": 0,
+          "M": 3.74,
+          "ratio": 1,
+          "distinct_sources": 4
+        },
+        "contested": false
+      },
+      "latency_ms": 11713
     },
     {
       "id": "EN-08",
@@ -1145,6 +1309,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Pilek",
+          "url": "https://id.wikipedia.org/wiki/Pilek",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Pilek, biasa juga dikenal sebagai nasofaringitis, rinofaringitis, koriza akut, atau selesma, merupakan penyakit menular yang disebabkan virus pada sistem pernapasan yang terutama menyerang hidung.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -1157,11 +1334,11 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Tuna",
+          "title": "Skeletal muscle cramp",
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Skeletal muscle cramp",
+          "title": "Tuna",
           "reason": "no_matching_sentence"
         },
         {
@@ -1170,6 +1347,26 @@
         },
         {
           "title": "False advertising",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Management of tuberculosis",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Skeletal muscle cramp",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Cancer prevention",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Norse settlements in Greenland",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Stool guaiac test",
           "reason": "no_matching_sentence"
         }
       ],
@@ -1182,7 +1379,7 @@
         "scores": {
           "S": 0,
           "R": 1,
-          "N": 1.64,
+          "N": 2.64,
           "M": 1,
           "ratio": 0,
           "distinct_sources": 1
@@ -1191,18 +1388,18 @@
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 94,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.64,
+          "R": 3.64,
           "N": 0,
-          "M": 2.64,
+          "M": 3.64,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 10912
+      "latency_ms": 12734
     },
     {
       "id": "EN-09",
@@ -1249,6 +1446,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Menara Eiffel",
+          "url": "https://id.wikipedia.org/wiki/Menara_Eiffel",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Menara Eiffel adalah menara berstruktur kisi-kisi di Champ de Mars di Paris, Prancis.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [],
@@ -1257,31 +1467,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 93,
+        "confidence": 100,
         "scores": {
-          "S": 2.56,
+          "S": 3.56,
           "R": 0,
           "N": 0,
-          "M": 2.56,
+          "M": 3.56,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 93,
+        "confidence": 100,
         "scores": {
-          "S": 2.56,
+          "S": 3.56,
           "R": 0,
           "N": 0,
-          "M": 2.56,
+          "M": 3.56,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7615
+      "latency_ms": 9237
     },
     {
       "id": "EN-10",
@@ -1328,11 +1538,44 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Albert Einstein",
+          "url": "https://id.wikipedia.org/wiki/Albert_Einstein",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Albert Einstein adalah fisikawan teoretis, ilmuwan, filsuf sains, dan tokoh intelektual dunia kelahiran Jerman.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
         {
           "title": "David Hilbert",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Mathematics",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Mathematics",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Jo Boaler",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Mathematics education in the United States",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Georg Cantor",
           "reason": "no_matching_sentence"
         }
       ],
@@ -1343,29 +1586,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 1,
           "N": 1.87,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "M": 2,
+          "ratio": 0.5,
+          "distinct_sources": 2
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 98,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.87,
+          "R": 3.87,
           "N": 0,
-          "M": 2.87,
+          "M": 3.87,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 10233
+      "latency_ms": 13003
     },
     {
       "id": "EN-11",
@@ -1399,15 +1642,41 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Cultivar group",
+          "url": "https://en.wikipedia.org/wiki/Cultivar_group",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "The ICNCP introduced the term and symbol \"Group\" in 2004, as a replacement for the lengthier and hyphenated \"cultivar-group\", which had previously been the category's name since 1969.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Bitcoin",
+          "url": "https://id.wikipedia.org/wiki/Bitcoin",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Tidak seperti mata uang pada umumnya, bitcoin tidak tergantung dengan memercayai penerbit utama.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
         {
-          "title": "Cryptocurrency",
+          "title": "Bitcoin (film)",
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Bitcoin (film)",
+          "title": "Cryptocurrency",
           "reason": "no_matching_sentence"
         },
         {
@@ -1415,11 +1684,27 @@
           "reason": "no_matching_sentence"
         },
         {
+          "title": "Blockchain",
+          "reason": "no_matching_sentence"
+        },
+        {
           "title": "Cryptocurrency",
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Blockchain",
+          "title": "Introduction",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Group mind (science fiction)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Privacy policy",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Domain Name System",
           "reason": "no_matching_sentence"
         }
       ],
@@ -1428,31 +1713,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 81,
+        "confidence": 71,
         "scores": {
-          "S": 1.87,
-          "R": 0,
+          "S": 2.5,
+          "R": 1,
           "N": 0,
-          "M": 1.87,
-          "ratio": 1,
-          "distinct_sources": 2
+          "M": 3.5,
+          "ratio": 0.71,
+          "distinct_sources": 4
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 81,
+        "confidence": 100,
         "scores": {
-          "S": 1.87,
+          "S": 3.5,
           "R": 0,
           "N": 0,
-          "M": 1.87,
+          "M": 3.5,
           "ratio": 1,
-          "distinct_sources": 2
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7002
+      "latency_ms": 13709
     },
     {
       "id": "EN-12",
@@ -1499,6 +1784,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Standar emas",
+          "url": "https://id.wikipedia.org/wiki/Standar_emas",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Standar emas merupakan istilah yang merujuk pada sistem kebijakan moneter yang tidak menggunakan mata uang melainkan menggunakan emas murni sebagai alat pembayaran yang sah.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -1517,38 +1815,46 @@
         {
           "title": "United States dollar",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "United States dollar",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Zimbabwean dollar (2019–2024)",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
       "primary_fetch_via": "action-extracts",
       "quote_present": true,
       "runA": {
-        "verdict": "Insufficient evidence",
-        "confidence": null,
+        "verdict": "Refuted",
+        "confidence": 83,
         "scores": {
           "S": 0,
-          "R": 1,
+          "R": 2,
           "N": 1.87,
-          "M": 1,
+          "M": 2,
           "ratio": 0,
-          "distinct_sources": 1
+          "distinct_sources": 2
         },
         "contested": false
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 98,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.87,
+          "R": 3.87,
           "N": 0,
-          "M": 2.87,
+          "M": 3.87,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 9652
+      "latency_ms": 11134
     },
     {
       "id": "EN-13",
@@ -1595,6 +1901,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Atlantis",
+          "url": "https://id.wikipedia.org/wiki/Atlantis",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Atlantis, A, atau Atlantika adalah pulau legendaris yang pertama kali disebut oleh Plato dalam buku Timaeus dan Kritias.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -1620,7 +1939,7 @@
         "scores": {
           "S": 0.77,
           "R": 0,
-          "N": 1.77,
+          "N": 2.77,
           "M": 0.77,
           "ratio": 1,
           "distinct_sources": 1
@@ -1633,14 +1952,14 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 2.54,
+          "N": 3.54,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
         },
         "contested": false
       },
-      "latency_ms": 7051
+      "latency_ms": 11875
     },
     {
       "id": "EN-14",
@@ -1681,11 +2000,24 @@
           "lang": "en",
           "stance": "neutral",
           "source_tier": "wikipedia",
-          "rank": 2,
+          "rank": 3,
           "quote": "Despite a disastrous technical failure that causes the loss of all communications with Earth, and a series of further crises, the crew continues its mission to Europa and finds mounting evidence of life on the moon.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Europa (satelit)",
+          "url": "https://id.wikipedia.org/wiki/Europa_(satelit)",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Europa adalah satelit keenam dari planet Jupiter.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -1697,6 +2029,14 @@
         {
           "title": "Exploration of Jupiter",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Extraterrestrial life",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Planetary habitability in the Solar System",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -1706,12 +2046,12 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 0,
-          "N": 2.64,
-          "M": 0,
-          "ratio": null,
-          "distinct_sources": 0
+          "N": 2.56,
+          "M": 1,
+          "ratio": 1,
+          "distinct_sources": 1
         },
         "contested": false
       },
@@ -1721,14 +2061,14 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 2.64,
+          "N": 3.56,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
         },
         "contested": false
       },
-      "latency_ms": 8314
+      "latency_ms": 10921
     },
     {
       "id": "EN-15",
@@ -1775,6 +2115,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Monster Loch Ness",
+          "url": "https://id.wikipedia.org/wiki/Monster_Loch_Ness",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Monster Loch Ness,, atau Nessie, adalah makhluk mitologis dalam cerita rakyat Skotlandia yang dikatakan menghuni danau Loch Ness di Dataran Tinggi Skotlandia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -1794,12 +2147,12 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 0,
           "N": 2.64,
-          "M": 0,
-          "ratio": null,
-          "distinct_sources": 0
+          "M": 1,
+          "ratio": 1,
+          "distinct_sources": 1
         },
         "contested": false
       },
@@ -1809,14 +2162,14 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 2.64,
+          "N": 3.64,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
         },
         "contested": false
       },
-      "latency_ms": 8006
+      "latency_ms": 8825
     },
     {
       "id": "ID-01",
@@ -1839,6 +2192,19 @@
           "fetch_via": "action-extracts"
         },
         {
+          "title": "Candi Gedong Songo",
+          "url": "https://id.wikipedia.org/wiki/Candi_Gedong_Songo",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "Candi Gedong Songo diperkirakan oleh para ahli dibuat semasa dengan Candi Dieng yang dibuat pada kurun waktu abad ke 7 sampai 9 Masehi pada masa Dinasti Sanjaya dari Kerajaan Mataram Lama.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
           "title": "Wangsa Sailendra",
           "url": "https://id.wikipedia.org/wiki/Wangsa_Sailendra",
           "lang": "id",
@@ -1852,16 +2218,16 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Medang",
-          "url": "https://id.wikipedia.org/wiki/Medang",
-          "lang": "id",
-          "stance": "supports",
+          "title": "Borobudur",
+          "url": "https://en.wikipedia.org/wiki/Borobudur",
+          "lang": "en",
+          "stance": "neutral",
           "source_tier": "wikipedia",
-          "rank": 3,
-          "quote": "Kerajaan Medang atau sering disebut juga Kerajaan Mataram Kuno adalah kerajaan agraris sekaligus talasokrasi yang berdiri di Jawa Tengah pada abad ke-8 Masehi didirikan oleh Sanjaya, kemudian berpindah ke Jawa Timur pada abad ke-10 Masehi, pada masa Dyah Balitung dan Dyah Pu Sindok.",
+          "rank": 0,
+          "quote": "Borobudur, also transcribed Barabudur, is a 9th-century Mahayana Buddhist temple in Magelang Regency, near the town of Muntilan, northwest of the city of Yogyakarta, in Central Java, Indonesia.",
           "quote_verified": true,
           "quote_location": "lead",
-          "source": "live-search",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -1885,6 +2251,10 @@
         {
           "title": "Buddhisme",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sriwijaya",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -1892,12 +2262,12 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 93,
+        "confidence": 92,
         "scores": {
-          "S": 2.56,
+          "S": 2.5,
           "R": 0,
-          "N": 0,
-          "M": 2.56,
+          "N": 1,
+          "M": 2.5,
           "ratio": 1,
           "distinct_sources": 3
         },
@@ -1905,18 +2275,18 @@
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 93,
+        "confidence": 100,
         "scores": {
-          "S": 2.56,
+          "S": 3.5,
           "R": 0,
           "N": 0,
-          "M": 2.56,
+          "M": 3.5,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7308
+      "latency_ms": 12866
     },
     {
       "id": "ID-02",
@@ -1939,16 +2309,29 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Candi Penataran",
-          "url": "https://id.wikipedia.org/wiki/Candi_Penataran",
+          "title": "Jawa Timur",
+          "url": "https://id.wikipedia.org/wiki/Jawa_Timur",
           "lang": "id",
           "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 4,
-          "quote": "Candi Penataran atau nama aslinya adalah Candi Palah adalah sebuah gugusan candi bersifat keagamaan Hindu Siwaitis, yang terletak di Desa Penataran, Kecamatan Nglegok, Kabupaten Blitar, Jawa Timur.",
+          "rank": 2,
+          "quote": "Jawa Timur adalah sebuah wilayah provinsi yang terletak di bagian timur Pulau Jawa, Indonesia.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Borobudur",
+          "url": "https://en.wikipedia.org/wiki/Borobudur",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Borobudur, also transcribed Barabudur, is a 9th-century Mahayana Buddhist temple in Magelang Regency, near the town of Muntilan, northwest of the city of Yogyakarta, in Central Java, Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -1973,6 +2356,10 @@
         {
           "title": "Candi Prambanan",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Candi Prambanan",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -1982,29 +2369,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0.63,
+          "S": 0.77,
           "R": 1,
-          "N": 0,
-          "M": 1.63,
-          "ratio": 0.39,
+          "N": 1,
+          "M": 1.77,
+          "ratio": 0.44,
           "distinct_sources": 2
         },
         "contested": false
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 77,
+        "confidence": 96,
         "scores": {
           "S": 0,
-          "R": 1.63,
+          "R": 2.77,
           "N": 0,
-          "M": 1.63,
+          "M": 2.77,
           "ratio": 0,
-          "distinct_sources": 2
+          "distinct_sources": 3
         },
         "contested": false
       },
-      "latency_ms": 5638
+      "latency_ms": 9104
     },
     {
       "id": "ID-03",
@@ -2027,6 +2414,19 @@
           "fetch_via": "action-extracts"
         },
         {
+          "title": "Budaya Indonesia",
+          "url": "https://id.wikipedia.org/wiki/Budaya_Indonesia",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 3,
+          "quote": "Kebudayaan Indonesia adalah seluruh kebudayaan negara, kebudayaan setempat, maupun kebudayaan asing yang telah ada di Indonesia sebelum Indonesia merdeka pada tahun 1945.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
           "title": "Mohammad Hatta",
           "url": "https://id.wikipedia.org/wiki/Mohammad_Hatta",
           "lang": "id",
@@ -2040,16 +2440,16 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Peristiwa Rengasdengklok",
-          "url": "https://id.wikipedia.org/wiki/Peristiwa_Rengasdengklok",
-          "lang": "id",
+          "title": "Proclamation of Indonesian Independence",
+          "url": "https://en.wikipedia.org/wiki/Proclamation_of_Indonesian_Independence",
+          "lang": "en",
           "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 1,
-          "quote": "Peristiwa Rengasdengklok adalah peristiwa dibawanya Soekarno dan Mohammad Hatta oleh sejumlah pemuda dari Jakarta ke Rengasdengklok, Karawang, pada sekitar pukul 04.00 pagi tanggal 16 Agustus 1945.",
+          "rank": 0,
+          "quote": "The Proclamation of Indonesian Independence was read at 10:00 Tokyo Standard Time on Friday, 17 August 1945 in Jakarta.",
           "quote_verified": true,
           "quote_location": "lead",
-          "source": "live-search",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -2059,15 +2459,19 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Naskah Proklamasi",
-          "reason": "no_matching_sentence"
-        },
-        {
           "title": "17 Agustus",
           "reason": "no_matching_sentence"
         },
         {
           "title": "Monumen Nasional",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Presiden Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "17 Agustus",
           "reason": "no_matching_sentence"
         }
       ],
@@ -2076,31 +2480,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.5,
+          "S": 3.32,
           "R": 0,
           "N": 0,
-          "M": 2.5,
+          "M": 3.32,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.5,
+          "S": 3.32,
           "R": 0,
           "N": 0,
-          "M": 2.5,
+          "M": 3.32,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7015
+      "latency_ms": 11119
     },
     {
       "id": "ID-04",
@@ -2147,6 +2551,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Puncak Jaya",
+          "url": "https://en.wikipedia.org/wiki/Puncak_Jaya",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Puncak Jaya or Carstensz Pyramid on the island of New Guinea, with an elevation of 4,884 m (16,024 ft), is the highest mountain peak of an island on Earth, and the highest peak in Indonesia and within Oceania.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -2163,7 +2580,11 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Mulia, Puncak Jaya",
+          "title": "Daftar Bupati Puncak Jaya",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sumatra",
           "reason": "no_matching_sentence"
         }
       ],
@@ -2174,29 +2595,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 1,
+          "S": 2,
           "R": 1.87,
           "N": 0,
-          "M": 2.87,
-          "ratio": 0.35,
-          "distinct_sources": 3
+          "M": 3.87,
+          "ratio": 0.52,
+          "distinct_sources": 4
         },
         "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 98,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.87,
+          "R": 3.87,
           "N": 0,
-          "M": 2.87,
+          "M": 3.87,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7504
+      "latency_ms": 11325
     },
     {
       "id": "ID-05",
@@ -2243,6 +2664,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Indonesian language",
+          "url": "https://en.wikipedia.org/wiki/Indonesian_language",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Indonesian is the official and national language of Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -2253,38 +2687,50 @@
         {
           "title": "Daftar kata serapan dari bahasa Sanskerta dalam bahasa Melayu dan bahasa Indonesia modern",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Suku Melayu",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Melayu",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kabupaten Banyuasin",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
       "primary_fetch_via": "action-extracts",
       "quote_present": true,
       "runA": {
-        "verdict": "Insufficient evidence",
-        "confidence": null,
+        "verdict": "Supported",
+        "confidence": 83,
         "scores": {
-          "S": 1,
+          "S": 2,
           "R": 0,
           "N": 1.77,
-          "M": 1,
+          "M": 2,
           "ratio": 1,
-          "distinct_sources": 1
+          "distinct_sources": 2
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 96,
+        "confidence": 100,
         "scores": {
-          "S": 2.77,
+          "S": 3.77,
           "R": 0,
           "N": 0,
-          "M": 2.77,
+          "M": 3.77,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 6978
+      "latency_ms": 12604
     },
     {
       "id": "ID-06",
@@ -2331,6 +2777,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Komodo dragon",
+          "url": "https://en.wikipedia.org/wiki/Komodo_dragon",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The Komodo dragon, also known as the Komodo monitor, is a large reptile of the monitor lizard family Varanidae that is endemic to the Indonesian islands of Komodo, Rinca, Flores, Gili Dasami, and Gili Motang.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -2345,6 +2804,26 @@
         {
           "title": "Labuan Bajo, Komodo, Manggarai Barat",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pulau Sulabesi",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sarwono Kusumaatmadja",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pulau Sumba",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kepulauan Cayman",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Daftar fam Ambon",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -2354,29 +2833,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 1,
           "N": 1.64,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "M": 2,
+          "ratio": 0.5,
+          "distinct_sources": 2
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 94,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.64,
+          "R": 3.64,
           "N": 0,
-          "M": 2.64,
+          "M": 3.64,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 4908
+      "latency_ms": 10823
     },
     {
       "id": "ID-07",
@@ -2399,6 +2878,19 @@
           "fetch_via": "action-extracts"
         },
         {
+          "title": "Tiongkok (istilah)",
+          "url": "https://id.wikipedia.org/wiki/Tiongkok_(istilah)",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Tiongkok adalah istilah dalam bahasa Indonesia yang digunakan untuk merujuk pada daerah budaya, dan pemukiman turun temurun dari budaya kuno sejak dahulu kala hingga kini, dan merupakan 2 negara secara de facto di Asia Timur bernama Republik Tiongkok dan Republik Rakyat Tiongkok, walaupun secara de jure hanya satu negara, tergantung pengertian sesuai asas Kebijakan Satu Tiongkok.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
           "title": "Nasi goreng (Nusantara)",
           "url": "https://id.wikipedia.org/wiki/Nasi_goreng_(Nusantara)",
           "lang": "id",
@@ -2412,16 +2904,16 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Nasi liwet",
-          "url": "https://id.wikipedia.org/wiki/Nasi_liwet",
-          "lang": "id",
-          "stance": "neutral",
+          "title": "Fried rice",
+          "url": "https://en.wikipedia.org/wiki/Fried_rice",
+          "lang": "en",
+          "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 4,
-          "quote": "Nasi liwet adalah hidangan nasi khas Indonesia yang dimasak dengan santan, kaldu ayam, dan rempah-rempah Nasi kukus biasanya dimasak dalam air, tetapi nasi liwet adalah nasi yang dimasak dengan santan, kaldu ayam, daun salam, dan serai, sehingga memberikan nasi rasa yang kaya, aromatik, dan gurih.",
+          "rank": 0,
+          "quote": "Fried rice is a dish of cooked rice that has been stir-fried in a wok or a frying pan and is usually mixed with other ingredients such as eggs, vegetables, seafood, or meat.",
           "quote_verified": true,
           "quote_location": "lead",
-          "source": "live-search",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -2435,11 +2927,11 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Hidangan Indonesia",
+          "title": "Nasi campur",
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Jawa Timur",
+          "title": "Hidangan Indonesia",
           "reason": "no_matching_sentence"
         },
         {
@@ -2447,7 +2939,23 @@
           "reason": "no_matching_sentence"
         },
         {
+          "title": "Jawa Timur",
+          "reason": "no_matching_sentence"
+        },
+        {
           "title": "Kue",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Hubungan Romawi dengan Tiongkok",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Taiwan",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Garuda Indonesia",
           "reason": "no_matching_sentence"
         }
       ],
@@ -2458,29 +2966,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 2,
           "R": 1,
-          "N": 1.5,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "N": 0.87,
+          "M": 3,
+          "ratio": 0.67,
+          "distinct_sources": 3
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.5,
+          "R": 3.87,
           "N": 0,
-          "M": 2.5,
+          "M": 3.87,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 5646
+      "latency_ms": 12028
     },
     {
       "id": "ID-08",
@@ -2553,6 +3061,14 @@
         {
           "title": "Pertanian dan perkebunan di Indonesia",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kopi",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sejarah kopi",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -2584,7 +3100,7 @@
         },
         "contested": false
       },
-      "latency_ms": 7702
+      "latency_ms": 7952
     },
     {
       "id": "ID-09",
@@ -2605,6 +3121,19 @@
           "quote_location": "dataset-verified",
           "source": "dataset",
           "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Instant noodles",
+          "url": "https://en.wikipedia.org/wiki/Instant_noodles",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Instant noodles, or instant ramen, is a type of food consisting of noodles sold in a precooked and dried block with flavoring powder and/or seasoning oil.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -2621,7 +3150,7 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Jakarana Tama",
+          "title": "Indofood Sukses Makmur",
           "reason": "no_matching_sentence"
         },
         {
@@ -2645,7 +3174,23 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Instant noodles",
+          "title": "Saum",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Prabowo Subianto",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Model mental",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Vagina",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Gizi seimbang",
           "reason": "no_matching_sentence"
         }
       ],
@@ -2656,29 +3201,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 1,
           "N": 0,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "M": 2,
+          "ratio": 0.5,
+          "distinct_sources": 2
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
-        "verdict": "Insufficient evidence",
-        "confidence": null,
+        "verdict": "Refuted",
+        "confidence": 83,
         "scores": {
           "S": 0,
-          "R": 1,
+          "R": 2,
           "N": 0,
-          "M": 1,
+          "M": 2,
           "ratio": 0,
-          "distinct_sources": 1
+          "distinct_sources": 2
         },
         "contested": false
       },
-      "latency_ms": 8265
+      "latency_ms": 14017
     },
     {
       "id": "ID-10",
@@ -2712,6 +3257,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Prambanan",
+          "url": "https://en.wikipedia.org/wiki/Prambanan",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Prambanan is a 9th-century Hindu temple compound in the Special Region of Yogyakarta, in southern Java, Indonesia, dedicated to the Trimūrti, the expression of God as the Creator (Brahma), the Preserver (Vishnu), and the Destroyer (Shiva).",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -2722,6 +3280,10 @@
         },
         {
           "title": "Candi Jabung",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Agama Hindu",
           "reason": "no_matching_sentence"
         }
       ],
@@ -2734,7 +3296,7 @@
         "scores": {
           "S": 1.87,
           "R": 0,
-          "N": 0,
+          "N": 1,
           "M": 1.87,
           "ratio": 1,
           "distinct_sources": 2
@@ -2743,18 +3305,18 @@
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 81,
+        "confidence": 98,
         "scores": {
-          "S": 1.87,
+          "S": 2.87,
           "R": 0,
           "N": 0,
-          "M": 1.87,
+          "M": 2.87,
           "ratio": 1,
-          "distinct_sources": 2
+          "distinct_sources": 3
         },
         "contested": false
       },
-      "latency_ms": 6523
+      "latency_ms": 11613
     },
     {
       "id": "ID-11",
@@ -2790,16 +3352,29 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Danau kawah vulkanik",
-          "url": "https://id.wikipedia.org/wiki/Danau_kawah_vulkanik",
+          "title": "Asia Tenggara",
+          "url": "https://id.wikipedia.org/wiki/Asia_Tenggara",
           "lang": "id",
-          "stance": "neutral",
+          "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 1,
-          "quote": "Danau kawah vulkanik atau Danau kepundan adalah massa air (danau) yang menutupi permukaan suatu kawah gunung api.",
+          "rank": 0,
+          "quote": "Asia Tenggara adalah wilayah yang terletak di bagian tenggara benua Asia.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Lake Toba",
+          "url": "https://en.wikipedia.org/wiki/Lake_Toba",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Lake Toba is a large natural lake in North Sumatra and Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -2811,6 +3386,14 @@
         {
           "title": "Gunung Rinjani",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pulau Lombok",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Letusan Tambora 1815",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -2818,31 +3401,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 81,
+        "confidence": 100,
         "scores": {
-          "S": 1.87,
+          "S": 3.87,
           "R": 0,
-          "N": 0.87,
-          "M": 1.87,
+          "N": 0,
+          "M": 3.87,
           "ratio": 1,
-          "distinct_sources": 2
+          "distinct_sources": 4
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 96,
+        "confidence": 100,
         "scores": {
-          "S": 2.74,
+          "S": 3.87,
           "R": 0,
           "N": 0,
-          "M": 2.74,
+          "M": 3.87,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 5299
+      "latency_ms": 12955
     },
     {
       "id": "ID-12",
@@ -2889,6 +3472,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Rafflesia arnoldii",
+          "url": "https://en.wikipedia.org/wiki/Rafflesia_arnoldii",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Rafflesia arnoldii is a species of flowering plant in the parasitic genus Rafflesia within the family Rafflesiaceae.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -2907,6 +3503,14 @@
         {
           "title": "Taman Nasional Kerinci Seblat",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Daftar tumbuhan terbesar",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Taman Nasional Kerinci Seblat",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -2914,31 +3518,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 81,
+        "confidence": 98,
         "scores": {
-          "S": 1.87,
+          "S": 2.87,
           "R": 0,
           "N": 0.87,
-          "M": 1.87,
-          "ratio": 1,
-          "distinct_sources": 2
-        },
-        "contested": false
-      },
-      "runB": {
-        "verdict": "Supported",
-        "confidence": 96,
-        "scores": {
-          "S": 2.74,
-          "R": 0,
-          "N": 0,
-          "M": 2.74,
+          "M": 2.87,
           "ratio": 1,
           "distinct_sources": 3
         },
         "contested": false
       },
-      "latency_ms": 5719
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 100,
+        "scores": {
+          "S": 3.74,
+          "R": 0,
+          "N": 0,
+          "M": 3.74,
+          "ratio": 1,
+          "distinct_sources": 4
+        },
+        "contested": false
+      },
+      "latency_ms": 9197
     },
     {
       "id": "ID-13",
@@ -2961,16 +3565,42 @@
           "fetch_via": "action-extracts"
         },
         {
+          "title": "Kerajaan Kahuripan",
+          "url": "https://id.wikipedia.org/wiki/Kerajaan_Kahuripan",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Kerajaan Kahuripan adalah sebuah kerajaan yang terletak di kaki Gunung Penanggungan Jawa Timur yang didirikan oleh Airlangga pada tahun 1019 M.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
           "title": "Suku Bugis",
           "url": "https://id.wikipedia.org/wiki/Suku_Bugis",
           "lang": "id",
           "stance": "neutral",
           "source_tier": "wikipedia",
-          "rank": 4,
+          "rank": 3,
           "quote": "Sulawesi Selatan terletak di bagian barat daya pulau Sulawesi, pulau terbesar ketiga di Indonesia.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Atlantis",
+          "url": "https://en.wikipedia.org/wiki/Atlantis",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Atlantis is a fictional island mentioned in Plato's works Timaeus and Critias as part of an allegory on the hubris of nations.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -2984,11 +3614,11 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Pesawat Ulang Alik Atlantis",
+          "title": "The New Atlantis",
           "reason": "no_matching_sentence"
         },
         {
-          "title": "The New Atlantis",
+          "title": "Pesawat Ulang Alik Atlantis",
           "reason": "no_matching_sentence"
         },
         {
@@ -3002,6 +3632,14 @@
         {
           "title": "Teori bentuk",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Prabu Siliwangi",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Daftar kerajaan yang pernah ada di Nusantara",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -3011,12 +3649,12 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 0,
-          "N": 1.63,
-          "M": 0,
-          "ratio": null,
-          "distinct_sources": 0
+          "N": 2.69,
+          "M": 1,
+          "ratio": 1,
+          "distinct_sources": 1
         },
         "contested": false
       },
@@ -3026,14 +3664,14 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 1.63,
+          "N": 3.69,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
         },
         "contested": false
       },
-      "latency_ms": 7749
+      "latency_ms": 12903
     },
     {
       "id": "ID-14",
@@ -3069,16 +3707,29 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Vaksin demam berdarah",
-          "url": "https://id.wikipedia.org/wiki/Vaksin_demam_berdarah",
+          "title": "Air kelapa",
+          "url": "https://id.wikipedia.org/wiki/Air_kelapa",
           "lang": "id",
-          "stance": "neutral",
+          "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 2,
-          "quote": "Vaksin demam berdarah adalah vaksin yang digunakan untuk mengendalikan perkembangan virus demam berdarah.",
+          "rank": 0,
+          "quote": "Air kelapa adalah cairan berwarna bening yang tersimpan di dalam buah kelapa.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Dengue fever",
+          "url": "https://en.wikipedia.org/wiki/Dengue_fever",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Dengue fever is a mosquito-borne disease caused by dengue virus.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -3098,21 +3749,33 @@
         {
           "title": "Pandemi Covid-19 di Maros",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Dawet",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Tumbuhan dan hewan terdomestikasi di Austronesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Awar-awar",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
       "primary_fetch_via": "action-extracts",
       "quote_present": true,
       "runA": {
-        "verdict": "Insufficient evidence",
-        "confidence": null,
+        "verdict": "Supported",
+        "confidence": 100,
         "scores": {
-          "S": 1,
+          "S": 3,
           "R": 0,
-          "N": 1.77,
-          "M": 1,
+          "N": 1,
+          "M": 3,
           "ratio": 1,
-          "distinct_sources": 1
+          "distinct_sources": 3
         },
         "contested": false
       },
@@ -3122,14 +3785,14 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 2.77,
+          "N": 4,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
         },
         "contested": false
       },
-      "latency_ms": 6208
+      "latency_ms": 12299
     },
     {
       "id": "ID-15",
@@ -3196,7 +3859,23 @@
           "reason": "no_matching_sentence"
         },
         {
+          "title": "Papua Pegunungan",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Suku Eipo",
+          "reason": "no_matching_sentence"
+        },
+        {
           "title": "Frans Kaisiepo",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kepulauan Raja Ampat",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Unjuk rasa Agustus 2026 di Indonesia",
           "reason": "no_matching_sentence"
         }
       ],
@@ -3229,7 +3908,7 @@
         },
         "contested": false
       },
-      "latency_ms": 7511
+      "latency_ms": 10331
     },
     {
       "id": "EN-16",
@@ -3263,6 +3942,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Mesin analitik",
+          "url": "https://id.wikipedia.org/wiki/Mesin_analitik",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Mesin analitik adalah rancangan komputer digital mekanis komputer tujuan umum yang diusulkan oleh matematikawan dan pelopor komputer asal Inggris Charles Babbage.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -3282,6 +3974,18 @@
         {
           "title": "Mathematics, science, technology, and engineering of the Victorian era",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "1830s",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Charles Darwin",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "History of computer science",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -3289,31 +3993,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 80,
+        "confidence": 96,
         "scores": {
-          "S": 1.77,
+          "S": 2.77,
           "R": 0,
           "N": 0,
-          "M": 1.77,
+          "M": 2.77,
           "ratio": 1,
-          "distinct_sources": 2
+          "distinct_sources": 3
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 80,
+        "confidence": 96,
         "scores": {
-          "S": 1.77,
+          "S": 2.77,
           "R": 0,
           "N": 0,
-          "M": 1.77,
+          "M": 2.77,
           "ratio": 1,
-          "distinct_sources": 2
+          "distinct_sources": 3
         },
         "contested": false
       },
-      "latency_ms": 9079
+      "latency_ms": 7606
     },
     {
       "id": "EN-17",
@@ -3362,7 +4066,19 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "James Cook",
+          "title": "Natural rubber",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sentinelese",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Bikini Atoll",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Rohingya genocide",
           "reason": "no_matching_sentence"
         },
         {
@@ -3399,7 +4115,7 @@
         },
         "contested": false
       },
-      "latency_ms": 8974
+      "latency_ms": 6539
     },
     {
       "id": "EN-18",
@@ -3446,6 +4162,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Hutan hujan Amazon",
+          "url": "https://id.wikipedia.org/wiki/Hutan_hujan_Amazon",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Hutan Amazon adalah hutan hujan di Amazon, Amerika Selatan.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -3460,6 +4189,22 @@
         {
           "title": "Amazon basin",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "High-altitude breathing apparatus",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "World Ocean Atlas",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Ten-percent-of-the-brain myth",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Air–fuel ratio",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -3469,29 +4214,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 1,
           "N": 1.64,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "M": 2,
+          "ratio": 0.5,
+          "distinct_sources": 2
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 94,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.64,
+          "R": 3.64,
           "N": 0,
-          "M": 2.64,
+          "M": 3.64,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 5857
+      "latency_ms": 7816
     },
     {
       "id": "EN-19",
@@ -3514,6 +4259,19 @@
           "fetch_via": "action-extracts"
         },
         {
+          "title": "Short-term memory",
+          "url": "https://en.wikipedia.org/wiki/Short-term_memory",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The duration of short-term memory is estimated to be on the order of seconds.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
           "title": "Goldfish Memory",
           "url": "https://en.wikipedia.org/wiki/Goldfish_Memory",
           "lang": "en",
@@ -3524,6 +4282,19 @@
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Ikan mas hias",
+          "url": "https://id.wikipedia.org/wiki/Ikan_mas_hias",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Ikan mas hias adalah ikan air tawar dari familia Cyprinidae dan ordo Cypriniformes.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -3547,6 +4318,14 @@
         {
           "title": "Muscle memory",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Static random-access memory",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Bäckström (Swedish TV series)",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -3556,29 +4335,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 2,
           "R": 1,
           "N": 0.87,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "M": 3,
+          "ratio": 0.67,
+          "distinct_sources": 3
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 81,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 1.87,
+          "R": 3.87,
           "N": 0,
-          "M": 1.87,
+          "M": 3.87,
           "ratio": 0,
-          "distinct_sources": 2
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 6328
+      "latency_ms": 8305
     },
     {
       "id": "EN-20",
@@ -3625,11 +4404,28 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Patung Liberty",
+          "url": "https://id.wikipedia.org/wiki/Patung_Liberty",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Patung Liberty adalah patung neoklasik berukuran kolosal yang menggambarkan seorang perempuan berjubah dan bermahkota di Pulau Liberty, bagian dari Kota New York, di Pelabuhan New York.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
         {
           "title": "David Copperfield (illusionist)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Gift",
           "reason": "no_matching_sentence"
         }
       ],
@@ -3638,31 +4434,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.54,
+          "S": 3.54,
           "R": 0,
           "N": 0,
-          "M": 2.54,
+          "M": 3.54,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.54,
+          "S": 3.54,
           "R": 0,
           "N": 0,
-          "M": 2.54,
+          "M": 3.54,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 8099
+      "latency_ms": 7505
     },
     {
       "id": "EN-21",
@@ -3683,6 +4479,19 @@
           "quote_location": "dataset-verified",
           "source": "dataset",
           "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Petir",
+          "url": "https://id.wikipedia.org/wiki/Petir",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Petir, kilat, atau halilintar adalah gejala alam yang biasanya muncul pada musim hujan saat langit memunculkan kilatan cahaya sesaat yang menyilaukan.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -3715,7 +4524,23 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Petir",
+          "title": "2026 Iran war",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Timeline of the 2026 Iran war",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "United States strikes on alleged drug traffickers during Operation Southern Spear",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "SPECTRE",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "The Empire Strikes Back",
           "reason": "no_matching_sentence"
         }
       ],
@@ -3728,7 +4553,7 @@
         "scores": {
           "S": 0,
           "R": 1,
-          "N": 0,
+          "N": 1,
           "M": 1,
           "ratio": 0,
           "distinct_sources": 1
@@ -3736,19 +4561,19 @@
         "contested": false
       },
       "runB": {
-        "verdict": "Insufficient evidence",
-        "confidence": null,
+        "verdict": "Refuted",
+        "confidence": 83,
         "scores": {
           "S": 0,
-          "R": 1,
+          "R": 2,
           "N": 0,
-          "M": 1,
+          "M": 2,
           "ratio": 0,
-          "distinct_sources": 1
+          "distinct_sources": 2
         },
         "contested": false
       },
-      "latency_ms": 9824
+      "latency_ms": 8124
     },
     {
       "id": "EN-22",
@@ -3784,16 +4609,29 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Solar cycle",
-          "url": "https://en.wikipedia.org/wiki/Solar_cycle",
+          "title": "Solar energy",
+          "url": "https://en.wikipedia.org/wiki/Solar_energy",
           "lang": "en",
-          "stance": "neutral",
+          "stance": "supports",
           "source_tier": "wikipedia",
           "rank": 1,
-          "quote": "The Solar cycle, also known as the solar magnetic activity cycle, sunspot cycle, or Schwabe cycle, is a periodic 11-year change in the Sun's activity measured in terms of variations in the number of observed sunspots on the Sun's surface.",
+          "quote": "Passive solar techniques include designing a building for better daylighting, selecting materials with favorable thermal mass or light-dispersing properties, and organizing spaces that naturally circulate air.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Matahari",
+          "url": "https://id.wikipedia.org/wiki/Matahari",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Matahari adalah bintang di pusat Tata Surya.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -3803,15 +4641,19 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Sun dog",
-          "reason": "no_matching_sentence"
-        },
-        {
           "title": "Sun Microsystems",
           "reason": "no_matching_sentence"
         },
         {
+          "title": "Wall–Sun–Sun prime",
+          "reason": "no_matching_sentence"
+        },
+        {
           "title": "Abundance of the chemical elements",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Moon",
           "reason": "no_matching_sentence"
         }
       ],
@@ -3820,31 +4662,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 83,
-        "scores": {
-          "S": 2,
-          "R": 0,
-          "N": 0.87,
-          "M": 2,
-          "ratio": 1,
-          "distinct_sources": 2
-        },
-        "contested": false
-      },
-      "runB": {
-        "verdict": "Supported",
         "confidence": 98,
         "scores": {
           "S": 2.87,
           "R": 0,
-          "N": 0,
+          "N": 1,
           "M": 2.87,
           "ratio": 1,
           "distinct_sources": 3
         },
         "contested": false
       },
-      "latency_ms": 8793
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 100,
+        "scores": {
+          "S": 3.87,
+          "R": 0,
+          "N": 0,
+          "M": 3.87,
+          "ratio": 1,
+          "distinct_sources": 4
+        },
+        "contested": false
+      },
+      "latency_ms": 7705
     },
     {
       "id": "EN-23",
@@ -3891,6 +4733,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Surel",
+          "url": "https://id.wikipedia.org/wiki/Surel",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Surat elektronik atau pos elektronik, biasanya disingkat surel atau pos-el adalah sarana kirim mengirim surat melalui jalur jaringan komputer, misalnya internet.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -3917,6 +4772,26 @@
         {
           "title": "At sign",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Bangladesh Liberation War",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Zodiac Killer",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sikes Senter",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "India–Pakistan war of 1971",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Rick Sentes",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -3928,7 +4803,7 @@
         "scores": {
           "S": 1.77,
           "R": 0,
-          "N": 0.77,
+          "N": 1.77,
           "M": 1.77,
           "ratio": 1,
           "distinct_sources": 2
@@ -3937,18 +4812,18 @@
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.54,
+          "S": 3.54,
           "R": 0,
           "N": 0,
-          "M": 2.54,
+          "M": 3.54,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 8095
+      "latency_ms": 8221
     },
     {
       "id": "EN-24",
@@ -3989,11 +4864,24 @@
           "lang": "en",
           "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 1,
+          "rank": 2,
           "quote": "The Sahara Desert, as defined by the World Wide Fund for Nature (WWF), includes the hyper-arid center of the Sahara, between latitudes 18° N and 30° N.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Gurun",
+          "url": "https://id.wikipedia.org/wiki/Gurun",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Gurun adalah sebuah bentang alam tempat terjadinya sedikit presipitasi sehingga kondisi kehidupan di sana menciptakan bioma dan ekosistem yang unik.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -4007,7 +4895,11 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Thar Desert",
+          "title": "Crimson Desert",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sahara India Pariwar",
           "reason": "no_matching_sentence"
         }
       ],
@@ -4018,29 +4910,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 1.5,
+          "S": 1.4,
           "R": 1,
-          "N": 0,
-          "M": 2.5,
-          "ratio": 0.6,
+          "N": 1,
+          "M": 2.4,
+          "ratio": 0.58,
           "distinct_sources": 3
         },
         "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.5,
+          "R": 3.4,
           "N": 0,
-          "M": 2.5,
+          "M": 3.4,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 8210
+      "latency_ms": 7808
     },
     {
       "id": "EN-25",
@@ -4087,6 +4979,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Venus",
+          "url": "https://id.wikipedia.org/wiki/Venus",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Venus tidak memiliki satelit alami dan dinamai dari dewi cinta dan kecantikan dalam mitologi Romawi.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -4095,11 +5000,15 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "A.S. Vénus",
+          "title": "The Birth of Venus",
           "reason": "no_matching_sentence"
         },
         {
           "title": "Venus flytrap",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Lists of astronomical objects",
           "reason": "no_matching_sentence"
         }
       ],
@@ -4107,32 +5016,32 @@
       "primary_fetch_via": "action-extracts",
       "quote_present": true,
       "runA": {
-        "verdict": "Supported",
-        "confidence": 81,
+        "verdict": "Insufficient evidence",
+        "confidence": null,
         "scores": {
           "S": 1.87,
-          "R": 0,
+          "R": 1,
           "N": 1,
-          "M": 1.87,
-          "ratio": 1,
-          "distinct_sources": 2
+          "M": 2.87,
+          "ratio": 0.65,
+          "distinct_sources": 3
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 98,
+        "confidence": 100,
         "scores": {
-          "S": 2.87,
+          "S": 3.87,
           "R": 0,
           "N": 0,
-          "M": 2.87,
+          "M": 3.87,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 6902
+      "latency_ms": 6925
     },
     {
       "id": "EN-26",
@@ -4179,6 +5088,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Roald Amundsen",
+          "url": "https://id.wikipedia.org/wiki/Roald_Amundsen",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Roald Engelbregt Gravning Amundsen adalah seorang Penjelajah Wilayah kutub berkebangsaan Norwegia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -4189,6 +5111,14 @@
         {
           "title": "South",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pole of inaccessibility",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "North Pole",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -4196,31 +5126,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.5,
+          "S": 3.5,
           "R": 0,
           "N": 0,
-          "M": 2.5,
+          "M": 3.5,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
-          "S": 2.5,
+          "S": 3.5,
           "R": 0,
           "N": 0,
-          "M": 2.5,
+          "M": 3.5,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 8208
+      "latency_ms": 7501
     },
     {
       "id": "EN-27",
@@ -4267,6 +5197,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Air minum",
+          "url": "https://id.wikipedia.org/wiki/Air_minum",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Air minum adalah air yang digunakan untuk konsumsi manusia dan aman diminum.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -4285,6 +5228,18 @@
         {
           "title": "John Harvey Kellogg",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Fluid balance",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Health of Adolf Hitler",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Human nutrition",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -4294,29 +5249,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 1,
           "N": 1.5,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "M": 2,
+          "ratio": 0.5,
+          "distinct_sources": 2
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 92,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.5,
+          "R": 3.5,
           "N": 0,
-          "M": 2.5,
+          "M": 3.5,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 8406
+      "latency_ms": 7240
     },
     {
       "id": "EN-28",
@@ -4339,13 +5294,13 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "55 Cancri Af",
-          "url": "https://en.wikipedia.org/wiki/55_Cancri_Af",
+          "title": "55 Cancri Ad",
+          "url": "https://en.wikipedia.org/wiki/55_Cancri_Ad",
           "lang": "en",
           "stance": "neutral",
           "source_tier": "wikipedia",
           "rank": 4,
-          "quote": "55 Cancri Af is the fourth-known planet from the star 55 Cancri A and the first planet to have been given the designation of \"f\".",
+          "quote": "55 Cancri Ad, formally named Lipperhey, is an extrasolar planet in a long-period orbit around the Sun-like star 55 Cancri A.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
@@ -4381,6 +5336,26 @@
         {
           "title": "2016 in science",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pulsar planet",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Saturn",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Diamond",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Giant planet",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Vulcan (hypothetical planet)",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -4412,7 +5387,7 @@
         },
         "contested": false
       },
-      "latency_ms": 9317
+      "latency_ms": 7201
     },
     {
       "id": "EN-29",
@@ -4435,6 +5410,19 @@
           "fetch_via": "action-extracts"
         },
         {
+          "title": "Lost and found",
+          "url": "https://en.wikipedia.org/wiki/Lost_and_found",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "A lost and found or lost property, or lost articles is an office in a public building or area where people can go to retrieve lost articles that may have been found by others.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
           "title": "The Road to El Dorado",
           "url": "https://en.wikipedia.org/wiki/The_Road_to_El_Dorado",
           "lang": "en",
@@ -4448,16 +5436,16 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "El Dorado County, California",
-          "url": "https://en.wikipedia.org/wiki/El_Dorado_County%2C_California",
-          "lang": "en",
-          "stance": "neutral",
+          "title": "El Dorado",
+          "url": "https://id.wikipedia.org/wiki/El_Dorado",
+          "lang": "id",
+          "stance": "refutes",
           "source_tier": "wikipedia",
-          "rank": 2,
-          "quote": "El Dorado County, officially the County of El Dorado, is a county located in the U.S. state of California, named after the mythical city of El Dorado.",
+          "rank": 0,
+          "quote": "El Dorado adalah sebuah kota emas mitos yang diduga berada di suatu tempat di Amerika Selatan.",
           "quote_verified": true,
           "quote_location": "lead",
-          "source": "live-search",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -4469,6 +5457,10 @@
         {
           "title": "El Dorado International Airport",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "La Ciudad Blanca",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -4478,14 +5470,14 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
-          "R": 0,
-          "N": 2.64,
-          "M": 0,
-          "ratio": null,
-          "distinct_sources": 0
+          "S": 1,
+          "R": 1,
+          "N": 1.87,
+          "M": 2,
+          "ratio": 0.5,
+          "distinct_sources": 2
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Insufficient evidence",
@@ -4493,14 +5485,14 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 2.64,
+          "N": 3.87,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
         },
         "contested": false
       },
-      "latency_ms": 8518
+      "latency_ms": 6949
     },
     {
       "id": "EN-30",
@@ -4521,6 +5513,19 @@
           "quote_location": "dataset-verified",
           "source": "dataset",
           "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Bigfoot",
+          "url": "https://id.wikipedia.org/wiki/Bigfoot",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Bigfoot adalah nama bagi makhluk misterius mirip kera yang menghuni hutan-hutan di kawasan Barat Daya Pasifik, Amerika Utara.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -4551,10 +5556,6 @@
         {
           "title": "Bigfoot in popular culture",
           "reason": "no_matching_sentence"
-        },
-        {
-          "title": "Bigfoot",
-          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -4566,7 +5567,7 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 1,
+          "N": 2,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
@@ -4579,14 +5580,14 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 1,
+          "N": 2,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
         },
         "contested": false
       },
-      "latency_ms": 8597
+      "latency_ms": 3404
     },
     {
       "id": "ID-16",
@@ -4609,12 +5610,25 @@
           "fetch_via": "action-extracts"
         },
         {
+          "title": "Candi",
+          "url": "https://id.wikipedia.org/wiki/Candi",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Candi adalah istilah dalam Bahasa Indonesia yang merujuk kepada sebuah bangunan keagamaan tempat ibadah peninggalan purbakala yang berasal dari peradaban Hindu-Buddha.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
           "title": "Candi Prambanan",
           "url": "https://id.wikipedia.org/wiki/Candi_Prambanan",
           "lang": "id",
           "stance": "neutral",
           "source_tier": "wikipedia",
-          "rank": 0,
+          "rank": 1,
           "quote": "Candi Prambanan adalah bangunan candi bercorak agama Hindu terbesar di Indonesia yang dibangun pada abad ke-9 Masehi.",
           "quote_verified": true,
           "quote_location": "lead",
@@ -4622,16 +5636,16 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Candi",
-          "url": "https://id.wikipedia.org/wiki/Candi",
-          "lang": "id",
-          "stance": "supports",
+          "title": "Borobudur",
+          "url": "https://en.wikipedia.org/wiki/Borobudur",
+          "lang": "en",
+          "stance": "neutral",
           "source_tier": "wikipedia",
-          "rank": 1,
-          "quote": "Candi adalah istilah dalam Bahasa Indonesia yang merujuk kepada sebuah bangunan keagamaan tempat ibadah peninggalan purbakala yang berasal dari peradaban Hindu-Buddha.",
+          "rank": 0,
+          "quote": "Borobudur, also transcribed Barabudur, is a 9th-century Mahayana Buddhist temple in Magelang Regency, near the town of Muntilan, northwest of the city of Yogyakarta, in Central Java, Indonesia.",
           "quote_verified": true,
           "quote_location": "lead",
-          "source": "live-search",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -4649,7 +5663,11 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Candi Sukuh",
+          "title": "Candi Penataran",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Buddhisme",
           "reason": "no_matching_sentence"
         }
       ],
@@ -4658,12 +5676,12 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 81,
+        "confidence": 83,
         "scores": {
-          "S": 1.87,
+          "S": 2,
           "R": 0,
-          "N": 1,
-          "M": 1.87,
+          "N": 1.87,
+          "M": 2,
           "ratio": 1,
           "distinct_sources": 2
         },
@@ -4671,18 +5689,18 @@
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 98,
+        "confidence": 100,
         "scores": {
-          "S": 2.87,
+          "S": 3.87,
           "R": 0,
           "N": 0,
-          "M": 2.87,
+          "M": 3.87,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 6259
+      "latency_ms": 8650
     },
     {
       "id": "ID-17",
@@ -4761,7 +5779,7 @@
         },
         "contested": false
       },
-      "latency_ms": 9094
+      "latency_ms": 8480
     },
     {
       "id": "ID-18",
@@ -4784,6 +5802,19 @@
           "fetch_via": "action-extracts"
         },
         {
+          "title": "Bahasa Makedonia",
+          "url": "https://id.wikipedia.org/wiki/Bahasa_Makedonia",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Bahasa Makedonia (македонски), juga dikenal sebagai bahasa Makedonia Utara atau bahasa Slavia Makedonia, adalah suatu bahasa Slavia Selatan yang memiliki penutur sekitar 2 juta jiwa di Makedonia Utara, Yunani, dan Albania.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
           "title": "Bahasa Jawa Banyumas",
           "url": "https://id.wikipedia.org/wiki/Bahasa_Jawa_Banyumas",
           "lang": "id",
@@ -4797,22 +5828,30 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Bahasa Jawa Serang",
-          "url": "https://id.wikipedia.org/wiki/Bahasa_Jawa_Serang",
-          "lang": "id",
-          "stance": "neutral",
+          "title": "Javanese language",
+          "url": "https://en.wikipedia.org/wiki/Javanese_language",
+          "lang": "en",
+          "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 3,
-          "quote": "Bahasa Jawa Serang adalah dialek bahasa Jawa modern yang dituturkan oleh masyarakat Jawa Banten, yakni kelompok masyarakat yang hubungannya paling erat dengan Kesultanan Banten.",
+          "rank": 0,
+          "quote": "Javanese is an Austronesian language spoken primarily by the Javanese people from the central and eastern parts of the island of Java, Indonesia.",
           "quote_verified": true,
           "quote_location": "lead",
-          "source": "live-search",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
         {
           "title": "Bahasa Cirebon",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Bahasa Cirebon",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Jawa Barat",
           "reason": "no_matching_sentence"
         }
       ],
@@ -4821,31 +5860,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 80,
+        "confidence": 100,
         "scores": {
-          "S": 1.77,
+          "S": 3.64,
           "R": 0,
-          "N": 0.69,
-          "M": 1.77,
+          "N": 0,
+          "M": 3.64,
           "ratio": 1,
-          "distinct_sources": 2
+          "distinct_sources": 4
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 91,
+        "confidence": 100,
         "scores": {
-          "S": 2.46,
+          "S": 3.64,
           "R": 0,
           "N": 0,
-          "M": 2.46,
+          "M": 3.64,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 5003
+      "latency_ms": 11713
     },
     {
       "id": "ID-19",
@@ -4892,6 +5931,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Mount Bromo",
+          "url": "https://en.wikipedia.org/wiki/Mount_Bromo",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The Bromo, or Mount Bromo, is an active somma volcano, a Hindu pilgrimage site, and part of the Tengger mountains, in East Java, Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -4904,32 +5956,32 @@
       "primary_fetch_via": "action-extracts",
       "quote_present": true,
       "runA": {
-        "verdict": "Insufficient evidence",
-        "confidence": null,
+        "verdict": "Supported",
+        "confidence": 83,
         "scores": {
-          "S": 1,
+          "S": 2,
           "R": 0,
           "N": 1.87,
-          "M": 1,
+          "M": 2,
           "ratio": 1,
-          "distinct_sources": 1
+          "distinct_sources": 2
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 98,
+        "confidence": 100,
         "scores": {
-          "S": 2.87,
+          "S": 3.87,
           "R": 0,
           "N": 0,
-          "M": 2.87,
+          "M": 3.87,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7813
+      "latency_ms": 9296
     },
     {
       "id": "ID-20",
@@ -4965,16 +6017,29 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Pulau Nias",
-          "url": "https://id.wikipedia.org/wiki/Pulau_Nias",
+          "title": "Jalan Tol Trans-Sumatra",
+          "url": "https://id.wikipedia.org/wiki/Jalan_Tol_Trans-Sumatra",
           "lang": "id",
           "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 2,
-          "quote": "Pulau Nias adalah sebutan untuk pulau dan kepulauan yang terletak di sebelah barat Pulau Sumatra, Indonesia, dan secara administratif berada dalam wilayah Provinsi Sumatera Utara.",
+          "rank": 1,
+          "quote": "Jalan Tol Trans-Sumatra adalah jaringan jalan tol sepanjang 2.818 km di Indonesia yang direncanakan menghubungkan kota-kota di pulau Sumatra, dari Lampung hingga Aceh.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Borneo",
+          "url": "https://en.wikipedia.org/wiki/Borneo",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Borneo is the third-largest island in the world, with an area of 748,168 km2 (288,869 sq mi), and population of 23,053,723.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -4984,31 +6049,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Refuted",
-        "confidence": 71,
+        "confidence": 69,
         "scores": {
-          "S": 0.77,
+          "S": 0.87,
           "R": 2,
-          "N": 0,
-          "M": 2.77,
-          "ratio": 0.28,
+          "N": 1,
+          "M": 2.87,
+          "ratio": 0.3,
           "distinct_sources": 3
         },
-        "contested": false
+        "contested": true
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 96,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.77,
+          "R": 3.87,
           "N": 0,
-          "M": 2.77,
+          "M": 3.87,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 9631
+      "latency_ms": 9607
     },
     {
       "id": "ID-21",
@@ -5047,13 +6112,26 @@
           "title": "Batik Air Malaysia",
           "url": "https://id.wikipedia.org/wiki/Batik_Air_Malaysia",
           "lang": "id",
-          "stance": "neutral",
+          "stance": "supports",
           "source_tier": "wikipedia",
           "rank": 2,
-          "quote": "Batik Air Malaysia adalah maskapai penerbangan layanan penuh yang berbasis di Malaysia.",
+          "quote": "Nama 'Malindo' berasal dari nama negara masing-masing: Malaysia dan Indonesia.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Batik",
+          "url": "https://en.wikipedia.org/wiki/Batik",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Batik is a dyeing technique using wax resist.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -5077,6 +6155,26 @@
         {
           "title": "Malaysia",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Malaysia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Taanusiya Chetty",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Konfrontasi Indonesia–Malaysia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "KLP48",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Era FM",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -5086,29 +6184,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 0.77,
           "R": 1,
-          "N": 1.77,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "N": 2,
+          "M": 1.77,
+          "ratio": 0.44,
+          "distinct_sources": 2
         },
         "contested": false
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 96,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.77,
+          "R": 3.77,
           "N": 0,
-          "M": 2.77,
+          "M": 3.77,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7800
+      "latency_ms": 13714
     },
     {
       "id": "ID-22",
@@ -5155,39 +6253,77 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Kapuas River",
+          "url": "https://en.wikipedia.org/wiki/Kapuas_River",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The Kapuas River is a river in the Indonesian part of Borneo island, at the geographic center of Maritime Southeast Asia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
-      "dropped_items": [],
+      "dropped_items": [
+        {
+          "title": "Daftar sungai di Sumatra",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sejarah Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Daftar acara televisi terpanjang di Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pornografi di Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Garuda Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Indonesia",
+          "reason": "no_matching_sentence"
+        }
+      ],
       "primary_fetch_ok": true,
       "primary_fetch_via": "action-extracts",
       "quote_present": true,
       "runA": {
-        "verdict": "Insufficient evidence",
-        "confidence": null,
+        "verdict": "Supported",
+        "confidence": 83,
         "scores": {
-          "S": 1,
+          "S": 2,
           "R": 0,
           "N": 1.64,
-          "M": 1,
+          "M": 2,
           "ratio": 1,
-          "distinct_sources": 1
+          "distinct_sources": 2
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 94,
+        "confidence": 100,
         "scores": {
-          "S": 2.64,
+          "S": 3.64,
           "R": 0,
           "N": 0,
-          "M": 2.64,
+          "M": 3.64,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 6679
+      "latency_ms": 10815
     },
     {
       "id": "ID-23",
@@ -5234,6 +6370,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Orangutan",
+          "url": "https://en.wikipedia.org/wiki/Orangutan",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "In 1996, they were divided into two species: the Bornean orangutan and the Sumatran orangutan ; a third species, the Tapanuli orangutan, was identified definitively in 2017.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -5256,6 +6405,18 @@
         {
           "title": "Panut Hadisiswoyo",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Orang utan kalimantan",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Hashim Djojohadikusumo",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Panut Hadisiswoyo",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -5267,7 +6428,7 @@
         "scores": {
           "S": 1.64,
           "R": 1,
-          "N": 0,
+          "N": 1,
           "M": 2.64,
           "ratio": 0.62,
           "distinct_sources": 3
@@ -5276,18 +6437,18 @@
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 94,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.64,
+          "R": 3.64,
           "N": 0,
-          "M": 2.64,
+          "M": 3.64,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7172
+      "latency_ms": 8350
     },
     {
       "id": "ID-24",
@@ -5315,7 +6476,7 @@
           "lang": "id",
           "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 1,
+          "rank": 0,
           "quote": "Menurut survei geospasial yang dilakukan antara 2007 dan 2010 oleh Badan Koordinasi Survei dan Pemetaan Nasional (Bakorsurtanal), Indonesia memiliki 13.466 pulau.",
           "quote_verified": true,
           "quote_location": "lead",
@@ -5323,16 +6484,29 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Bahasa Indonesia",
-          "url": "https://id.wikipedia.org/wiki/Bahasa_Indonesia",
+          "title": "Rp100.000",
+          "url": "https://id.wikipedia.org/wiki/Rp100.000",
           "lang": "id",
-          "stance": "supports",
+          "stance": "neutral",
           "source_tier": "wikipedia",
-          "rank": 1,
-          "quote": "Bahasa Indonesia telah sejak lama digunakan sebagai basantara di wilayah kepulauan Indonesia yang rata-rata memiliki kemajemukan linguistika.",
+          "rank": 0,
+          "quote": "Uang kertas seratus ribu rupiah (Rp100.000) adalah salah satu nilai nominal rupiah Indonesia.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Indonesia",
+          "url": "https://en.wikipedia.org/wiki/Indonesia",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Indonesia, officially the Republic of Indonesia, is a country in Southeast Asia and Oceania, between the Indian and Pacific oceans.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -5352,6 +6526,10 @@
         {
           "title": "Budi Arie Setiadi",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "One Piece",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -5359,31 +6537,31 @@
       "quote_present": true,
       "runA": {
         "verdict": "Supported",
-        "confidence": 96,
+        "confidence": 83,
         "scores": {
-          "S": 2.74,
+          "S": 2,
           "R": 0,
-          "N": 0,
-          "M": 2.74,
+          "N": 2,
+          "M": 2,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 2
         },
         "contested": false
       },
       "runB": {
         "verdict": "Supported",
-        "confidence": 96,
+        "confidence": 100,
         "scores": {
-          "S": 2.74,
+          "S": 4,
           "R": 0,
           "N": 0,
-          "M": 2.74,
+          "M": 4,
           "ratio": 1,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 8858
+      "latency_ms": 13400
     },
     {
       "id": "ID-25",
@@ -5417,6 +6595,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Tea",
+          "url": "https://en.wikipedia.org/wiki/Tea",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Tea is an aromatic beverage prepared by infusion of hot or boiling fresh water with fresh or cured leaves of Camellia sinensis, an evergreen shrub native to East Asia that originated in the borderlands of southwestern China, northeast India and northern Myanmar.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -5447,6 +6638,26 @@
         {
           "title": "Mixue Ice Cream & Tea",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pemilihan Wakil Presiden Indonesia 2026",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pornografi di Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Amran Sulaiman",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Daftar spesies punah dan lazarus di Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Indonesia",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -5458,7 +6669,7 @@
         "scores": {
           "S": 0,
           "R": 1,
-          "N": 0.87,
+          "N": 1.87,
           "M": 1,
           "ratio": 0,
           "distinct_sources": 1
@@ -5467,18 +6678,18 @@
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 81,
+        "confidence": 98,
         "scores": {
           "S": 0,
-          "R": 1.87,
+          "R": 2.87,
           "N": 0,
-          "M": 1.87,
+          "M": 2.87,
           "ratio": 0,
-          "distinct_sources": 2
+          "distinct_sources": 3
         },
         "contested": false
       },
-      "latency_ms": 8621
+      "latency_ms": 9655
     },
     {
       "id": "ID-26",
@@ -5514,16 +6725,29 @@
           "fetch_via": "rest-summary"
         },
         {
-          "title": "Borobudur, Borobudur, Magelang",
-          "url": "https://id.wikipedia.org/wiki/Borobudur%2C_Borobudur%2C_Magelang",
+          "title": "Candi Penataran",
+          "url": "https://id.wikipedia.org/wiki/Candi_Penataran",
           "lang": "id",
-          "stance": "neutral",
+          "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 2,
-          "quote": "Desa Borobudur merupakan ibukota Kecamatan Borobudur dan terdapat objek wisata unggulan nasional yaitu Candi Borobudur tepatnya berada di sebalah selatan ibu kota Kecamatan Borobudur ± 2 km.",
+          "rank": 3,
+          "quote": "Dari prasasti yang tersimpan di bagian candi diperkirakan candi ini dibangun pada masa Raja Srengga dari Kerajaan Kadiri sekitar tahun 1200 Masehi dan berlanjut digunakan sampai masa pemerintahan Wikramawardhana, Raja Kerajaan Majapahit sekitar tahun 1415.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Borobudur",
+          "url": "https://en.wikipedia.org/wiki/Borobudur",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Borobudur, also transcribed Barabudur, is a 9th-century Mahayana Buddhist temple in Magelang Regency, near the town of Muntilan, northwest of the city of Yogyakarta, in Central Java, Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -5543,6 +6767,14 @@
         {
           "title": "Percandian Batujaya",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Candi",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Percandian Batujaya",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
@@ -5552,29 +6784,29 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 0.69,
           "R": 1,
-          "N": 1.64,
-          "M": 1,
-          "ratio": 0,
-          "distinct_sources": 1
+          "N": 1.87,
+          "M": 1.69,
+          "ratio": 0.41,
+          "distinct_sources": 2
         },
         "contested": false
       },
       "runB": {
         "verdict": "Refuted",
-        "confidence": 94,
+        "confidence": 100,
         "scores": {
           "S": 0,
-          "R": 2.64,
+          "R": 3.56,
           "N": 0,
-          "M": 2.64,
+          "M": 3.56,
           "ratio": 0,
-          "distinct_sources": 3
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 5333
+      "latency_ms": 7125
     },
     {
       "id": "ID-27",
@@ -5602,7 +6834,7 @@
           "lang": "id",
           "stance": "refutes",
           "source_tier": "wikipedia",
-          "rank": 4,
+          "rank": 3,
           "quote": "Gunung Sumbing merupakan gunung tertinggi ketiga di Pulau Jawa setelah Gunung Semeru dan Gunung Slamet.",
           "quote_verified": true,
           "quote_location": "lead",
@@ -5615,11 +6847,24 @@
           "lang": "id",
           "stance": "supports",
           "source_tier": "wikipedia",
-          "rank": 0,
+          "rank": 4,
           "quote": "Gunung Bromo atau dalam bahasa Tengger dieja \"Brama\", juga disebut Kaldera Tengger, adalah sebuah gunung berapi aktif di Jawa Timur, Indonesia.",
           "quote_verified": true,
           "quote_location": "lead",
           "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Semeru",
+          "url": "https://en.wikipedia.org/wiki/Semeru",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Semeru is 3,676 m tall at its peak, making it the third tallest volcano mountain in Indonesia after Kerinci and Rinjani.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
           "fetch_via": "rest-summary"
         }
       ],
@@ -5627,38 +6872,42 @@
         {
           "title": "Kereta api Argo Semeru",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kereta api Anggrek",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": true,
       "primary_fetch_via": "action-extracts",
       "quote_present": true,
       "runA": {
-        "verdict": "Insufficient evidence",
-        "confidence": null,
-        "scores": {
-          "S": 1,
-          "R": 1.63,
-          "N": 0,
-          "M": 2.63,
-          "ratio": 0.38,
-          "distinct_sources": 3
-        },
-        "contested": true
-      },
-      "runB": {
         "verdict": "Refuted",
-        "confidence": 94,
+        "confidence": 81,
         "scores": {
-          "S": 0,
-          "R": 2.63,
+          "S": 0.63,
+          "R": 2.69,
           "N": 0,
-          "M": 2.63,
-          "ratio": 0,
-          "distinct_sources": 3
+          "M": 3.32,
+          "ratio": 0.19,
+          "distinct_sources": 4
         },
         "contested": false
       },
-      "latency_ms": 7389
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 100,
+        "scores": {
+          "S": 0,
+          "R": 3.32,
+          "N": 0,
+          "M": 3.32,
+          "ratio": 0,
+          "distinct_sources": 4
+        },
+        "contested": false
+      },
+      "latency_ms": 7305
     },
     {
       "id": "ID-28",
@@ -5692,6 +6941,19 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Lake Toba",
+          "url": "https://en.wikipedia.org/wiki/Lake_Toba",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Lake Toba is a large natural lake in North Sumatra and Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
@@ -5706,6 +6968,18 @@
         {
           "title": "Daftar tempat wisata di Indonesia",
           "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Komando Armada Republik Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Stasiun Shin-Yokohama",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kota Pekalongan",
+          "reason": "no_matching_sentence"
         }
       ],
       "primary_fetch_ok": false,
@@ -5715,12 +6989,12 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 0,
           "N": 1.87,
-          "M": 0,
-          "ratio": null,
-          "distinct_sources": 0
+          "M": 1,
+          "ratio": 1,
+          "distinct_sources": 1
         },
         "contested": false
       },
@@ -5730,14 +7004,14 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 1.87,
+          "N": 2.87,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
         },
         "contested": false
       },
-      "latency_ms": 5010
+      "latency_ms": 11432
     },
     {
       "id": "ID-29",
@@ -5745,7 +7019,21 @@
       "topic": "kesehatan",
       "claim": "Makan durian bersamaan dengan minum alkohol bisa menyebabkan kematian.",
       "label": "Insufficient evidence",
-      "items": [],
+      "items": [
+        {
+          "title": "Durian",
+          "url": "https://en.wikipedia.org/wiki/Durian",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The durian is the edible fruit of trees in the genus Durio, most often applying to those of Durio zibethinus, the only species available on the international market.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
+        }
+      ],
       "dropped_items": [
         {
           "title": "Durian",
@@ -5776,11 +7064,11 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Arak (minuman keras)",
+          "title": "Gizi dan kehamilan",
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Gizi dan kehamilan",
+          "title": "Arak (minuman keras)",
           "reason": "no_matching_sentence"
         },
         {
@@ -5792,7 +7080,23 @@
           "reason": "no_matching_sentence"
         },
         {
-          "title": "Durian",
+          "title": "Bir pletok",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Serangan jantung",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Penyakit",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Gizi dan kehamilan",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Makanan kucing",
           "reason": "no_matching_sentence"
         }
       ],
@@ -5805,7 +7109,7 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 0,
+          "N": 1,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
@@ -5818,14 +7122,14 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 0,
+          "N": 1,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
         },
         "contested": false
       },
-      "latency_ms": 10030
+      "latency_ms": 10118
     },
     {
       "id": "ID-30",
@@ -5872,11 +7176,44 @@
           "quote_location": "lead",
           "source": "live-search",
           "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Nyai Roro Kidul",
+          "url": "https://en.wikipedia.org/wiki/Nyai_Roro_Kidul",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Nyi Roro Kidul is a supernatural being in Indonesian folklore.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "langlink",
+          "fetch_via": "rest-summary"
         }
       ],
       "dropped_items": [
         {
           "title": "Tari Bedaya Ketawang",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kabupaten Majalengka",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Tari Bedaya Ketawang",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Mary Celeste",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Suku Kutai",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Jambi",
           "reason": "no_matching_sentence"
         }
       ],
@@ -5887,12 +7224,12 @@
         "verdict": "Insufficient evidence",
         "confidence": null,
         "scores": {
-          "S": 0,
+          "S": 1,
           "R": 0,
           "N": 2.64,
-          "M": 0,
-          "ratio": null,
-          "distinct_sources": 0
+          "M": 1,
+          "ratio": 1,
+          "distinct_sources": 1
         },
         "contested": false
       },
@@ -5902,14 +7239,14 @@
         "scores": {
           "S": 0,
           "R": 0,
-          "N": 2.64,
+          "N": 3.64,
           "M": 0,
           "ratio": null,
           "distinct_sources": 0
         },
         "contested": false
       },
-      "latency_ms": 5877
+      "latency_ms": 10746
     }
   ]
 }

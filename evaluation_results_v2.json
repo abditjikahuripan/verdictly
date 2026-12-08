@@ -1,0 +1,5915 @@
+{
+  "evaluated_at": "2026-12-08T14:30:32.505Z",
+  "dataset": "1.0.0",
+  "dataset_claims": 60,
+  "engine": "deterministic v1 (pre-calibration, thresholds unchanged)",
+  "method": "live Wikipedia retrieval (Action API extracts + REST summary + two search queries + langlinks); Run A: primary stance from human-verified label (documented substitution for the LLM Verifier), secondary stance by documented negation heuristic (topic-only sentences neutral); Run B: oracle stance (all items label-implied)",
+  "metrics_runA": {
+    "n": 60,
+    "matrix": {
+      "Supported": {
+        "Supported": 21,
+        "Refuted": 0,
+        "Insufficient evidence": 3
+      },
+      "Refuted": {
+        "Supported": 0,
+        "Refuted": 2,
+        "Insufficient evidence": 22
+      },
+      "Insufficient evidence": {
+        "Supported": 1,
+        "Refuted": 0,
+        "Insufficient evidence": 11
+      }
+    },
+    "matrix_en": {
+      "Supported": {
+        "Supported": 12,
+        "Refuted": 0,
+        "Insufficient evidence": 0
+      },
+      "Refuted": {
+        "Supported": 0,
+        "Refuted": 0,
+        "Insufficient evidence": 12
+      },
+      "Insufficient evidence": {
+        "Supported": 0,
+        "Refuted": 0,
+        "Insufficient evidence": 6
+      }
+    },
+    "matrix_id": {
+      "Supported": {
+        "Supported": 9,
+        "Refuted": 0,
+        "Insufficient evidence": 3
+      },
+      "Refuted": {
+        "Supported": 0,
+        "Refuted": 2,
+        "Insufficient evidence": 10
+      },
+      "Insufficient evidence": {
+        "Supported": 1,
+        "Refuted": 0,
+        "Insufficient evidence": 5
+      }
+    },
+    "correct": 34,
+    "firm_n": 24,
+    "firm_correct": 23,
+    "sr_errors": 0,
+    "abstain": 36,
+    "abstain_by_true": {
+      "Supported": 3,
+      "Refuted": 22,
+      "Insufficient evidence": 11
+    },
+    "per_lang": {
+      "en": {
+        "n": 30,
+        "correct": 18,
+        "acc": 0.6,
+        "abstain": 18
+      },
+      "id": {
+        "n": 30,
+        "correct": 16,
+        "acc": 0.5333333333333333,
+        "abstain": 18
+      }
+    },
+    "conf_buckets": {
+      "50-69": {
+        "n": 0,
+        "correct": 0
+      },
+      "70-84": {
+        "n": 13,
+        "correct": 12
+      },
+      "85-100": {
+        "n": 11,
+        "correct": 11
+      }
+    },
+    "latencies": [
+      4908,
+      5003,
+      5010,
+      5299,
+      5333,
+      5638,
+      5646,
+      5719,
+      5857,
+      5877,
+      6208,
+      6259,
+      6328,
+      6523,
+      6616,
+      6679,
+      6902,
+      6978,
+      7002,
+      7015,
+      7051,
+      7172,
+      7308,
+      7389,
+      7504,
+      7511,
+      7512,
+      7538,
+      7615,
+      7702,
+      7749,
+      7800,
+      7813,
+      8006,
+      8095,
+      8099,
+      8208,
+      8210,
+      8265,
+      8314,
+      8406,
+      8418,
+      8518,
+      8597,
+      8621,
+      8793,
+      8858,
+      8974,
+      9079,
+      9094,
+      9317,
+      9505,
+      9631,
+      9652,
+      9708,
+      9824,
+      10030,
+      10233,
+      10912,
+      12291
+    ],
+    "items_used": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      2,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      1,
+      3,
+      2,
+      3,
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      0,
+      3
+    ],
+    "zero_items": 1,
+    "one_item": 5,
+    "latency": {
+      "mean_ms": 7735,
+      "p50_ms": 7749,
+      "p95_ms": 10233,
+      "max_ms": 12291
+    },
+    "accuracy": 0.5666666666666667,
+    "firm_accuracy": 0.9583333333333334,
+    "abstain_rate": 0.6,
+    "sr_error_rate": 0,
+    "recall": {
+      "Supported": 0.875,
+      "Refuted": 0.08333333333333333,
+      "Insufficient evidence": 0.9166666666666666
+    }
+  },
+  "metrics_runB": {
+    "n": 60,
+    "matrix": {
+      "Supported": {
+        "Supported": 24,
+        "Refuted": 0,
+        "Insufficient evidence": 0
+      },
+      "Refuted": {
+        "Supported": 0,
+        "Refuted": 20,
+        "Insufficient evidence": 4
+      },
+      "Insufficient evidence": {
+        "Supported": 0,
+        "Refuted": 0,
+        "Insufficient evidence": 12
+      }
+    },
+    "matrix_en": {
+      "Supported": {
+        "Supported": 12,
+        "Refuted": 0,
+        "Insufficient evidence": 0
+      },
+      "Refuted": {
+        "Supported": 0,
+        "Refuted": 9,
+        "Insufficient evidence": 3
+      },
+      "Insufficient evidence": {
+        "Supported": 0,
+        "Refuted": 0,
+        "Insufficient evidence": 6
+      }
+    },
+    "matrix_id": {
+      "Supported": {
+        "Supported": 12,
+        "Refuted": 0,
+        "Insufficient evidence": 0
+      },
+      "Refuted": {
+        "Supported": 0,
+        "Refuted": 11,
+        "Insufficient evidence": 1
+      },
+      "Insufficient evidence": {
+        "Supported": 0,
+        "Refuted": 0,
+        "Insufficient evidence": 6
+      }
+    },
+    "correct": 56,
+    "firm_n": 44,
+    "firm_correct": 44,
+    "sr_errors": 0,
+    "abstain": 16,
+    "abstain_by_true": {
+      "Supported": 0,
+      "Refuted": 4,
+      "Insufficient evidence": 12
+    },
+    "per_lang": {
+      "en": {
+        "n": 30,
+        "correct": 27,
+        "acc": 0.9,
+        "abstain": 9
+      },
+      "id": {
+        "n": 30,
+        "correct": 29,
+        "acc": 0.9666666666666667,
+        "abstain": 7
+      }
+    },
+    "conf_buckets": {
+      "50-69": {
+        "n": 0,
+        "correct": 0
+      },
+      "70-84": {
+        "n": 6,
+        "correct": 6
+      },
+      "85-100": {
+        "n": 38,
+        "correct": 38
+      }
+    },
+    "latencies": [
+      4908,
+      5003,
+      5010,
+      5299,
+      5333,
+      5638,
+      5646,
+      5719,
+      5857,
+      5877,
+      6208,
+      6259,
+      6328,
+      6523,
+      6616,
+      6679,
+      6902,
+      6978,
+      7002,
+      7015,
+      7051,
+      7172,
+      7308,
+      7389,
+      7504,
+      7511,
+      7512,
+      7538,
+      7615,
+      7702,
+      7749,
+      7800,
+      7813,
+      8006,
+      8095,
+      8099,
+      8208,
+      8210,
+      8265,
+      8314,
+      8406,
+      8418,
+      8518,
+      8597,
+      8621,
+      8793,
+      8858,
+      8974,
+      9079,
+      9094,
+      9317,
+      9505,
+      9631,
+      9652,
+      9708,
+      9824,
+      10030,
+      10233,
+      10912,
+      12291
+    ],
+    "items_used": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      2,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      1,
+      3,
+      2,
+      3,
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      0,
+      3
+    ],
+    "zero_items": 1,
+    "one_item": 5,
+    "latency": {
+      "mean_ms": 7735,
+      "p50_ms": 7749,
+      "p95_ms": 10233,
+      "max_ms": 12291
+    },
+    "accuracy": 0.9333333333333333,
+    "firm_accuracy": 1,
+    "abstain_rate": 0.26666666666666666,
+    "sr_error_rate": 0,
+    "recall": {
+      "Supported": 1,
+      "Refuted": 0.8333333333333334,
+      "Insufficient evidence": 1
+    }
+  },
+  "retrieval": {
+    "primary_quote_present": 58,
+    "primary_no_quote": 2,
+    "primary_fetch_failed": 0,
+    "primary_quote_not_found": 4,
+    "primary_verified": 54,
+    "claims_with_secondary_item": 54,
+    "claims_zero_items": 1,
+    "claims_one_item": 5,
+    "items_dropped_quote_not_found": 6,
+    "total_candidates": 387
+  },
+  "results": [
+    {
+      "id": "EN-01",
+      "lang": "en",
+      "topic": "history",
+      "claim": "The Great Wall of China was built over several dynasties, with major construction during the Ming dynasty.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Great Wall of China",
+          "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "the best-known sections were built by the Ming dynasty (1368–1644)",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Ming Great Wall",
+          "url": "https://en.wikipedia.org/wiki/Ming_Great_Wall",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "The Ming Great Wall, built by the Ming dynasty (1368–1644), forms the most visible parts of the Great Wall of China today.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "History of the Great Wall of China",
+          "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "The history of the Great Wall of China began when fortifications built by various states during the Spring and Autumn and Warring States periods were connected by the first emperor of China, Qin Shi Huang, to protect his newly founded Qin dynasty against incursions by nomads from Inner Asia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.5,
+          "R": 0,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.5,
+          "R": 0,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 12291
+    },
+    {
+      "id": "EN-02",
+      "lang": "en",
+      "topic": "history",
+      "claim": "The Great Wall of China is visible from space with the naked eye.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Great Wall of China",
+          "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "NASA states that it is barely visible, and only under nearly perfect conditions; it is no more conspicuous than many other human-made objects.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Ming Great Wall",
+          "url": "https://en.wikipedia.org/wiki/Ming_Great_Wall",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "The Ming Great Wall, built by the Ming dynasty (1368–1644), forms the most visible parts of the Great Wall of China today.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "History of the Great Wall of China",
+          "url": "https://en.wikipedia.org/wiki/History_of_the_Great_Wall_of_China",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "The history of the Great Wall of China began when fortifications built by various states during the Spring and Autumn and Warring States periods were connected by the first emperor of China, Qin Shi Huang, to protect his newly founded Qin dynasty against incursions by nomads from Inner Asia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Factoid",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Andromeda (constellation)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Crux",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.5,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 92,
+        "scores": {
+          "S": 0,
+          "R": 2.5,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 6616
+    },
+    {
+      "id": "EN-03",
+      "lang": "en",
+      "topic": "history",
+      "claim": "Apollo 11 landed the first humans on the Moon on 20 July 1969.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Apollo 11",
+          "url": "https://en.wikipedia.org/wiki/Apollo_11",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Apollo 11 (July 16–24, 1969) was the American spaceflight that first landed humans on the Moon",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Apollo program",
+          "url": "https://en.wikipedia.org/wiki/Apollo_program",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "The Apollo program, also known as Project Apollo, was a United States human spaceflight program led by NASA that landed the first humans on the Moon in 1969.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Moon landing conspiracy theories",
+          "url": "https://en.wikipedia.org/wiki/Moon_landing_conspiracy_theories",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 3,
+          "quote": "The most notable claim of these conspiracy theories is that the six crewed landings (1969–1972) were faked and that twelve Apollo astronauts did not actually land on the Moon.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Moon",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 93,
+        "scores": {
+          "S": 2.56,
+          "R": 0,
+          "N": 0,
+          "M": 2.56,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 93,
+        "scores": {
+          "S": 2.56,
+          "R": 0,
+          "N": 0,
+          "M": 2.56,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7538
+    },
+    {
+      "id": "EN-04",
+      "lang": "en",
+      "topic": "history",
+      "claim": "The 1969 Moon landing was filmed in a Hollywood studio.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Moon landing conspiracy theories",
+          "url": "https://en.wikipedia.org/wiki/Moon_landing_conspiracy_theories",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Such views are considered fringe.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Moon landing conspiracy theories in popular culture",
+          "url": "https://en.wikipedia.org/wiki/Moon_landing_conspiracy_theories_in_popular_culture",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Not all references to Moon landing conspiracy theories are in support of them, but the ideas expressed in them have become a popular meme to reference, both in humor and sincerity.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Fly Me to the Moon (2024 film)",
+          "url": "https://en.wikipedia.org/wiki/Fly_Me_to_the_Moon_(2024_film)",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Set against the backdrop of the Apollo 11 mission, the story follows Jones and Davis as she is tasked with creating a false moon landing in case his actual mission fails.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Apollo 11",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.64,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 94,
+        "scores": {
+          "S": 0,
+          "R": 2.64,
+          "N": 0,
+          "M": 2.64,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7512
+    },
+    {
+      "id": "EN-05",
+      "lang": "en",
+      "topic": "science",
+      "claim": "Water boils at 100 degrees Celsius at sea level under standard atmospheric pressure.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Boiling point",
+          "url": "https://en.wikipedia.org/wiki/Boiling_point",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "water boils at 100 °C, rounded from scientific precision of 99.97 °C (211.95 °F), under standard pressure at sea level",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Water vapor",
+          "url": "https://en.wikipedia.org/wiki/Water_vapor",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Under typical atmospheric conditions, water vapor is continuously generated by evaporation and removed by condensation.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Kelvin",
+          "url": "https://en.wikipedia.org/wiki/Kelvin",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "By definition, the units of the Celsius scale and the Kelvin scale have the same magnitude, and any temperature in degrees Celsius can be converted to the Kelvin scale by adding 273.15.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Ice Age: Boiling Point",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Boiling Point (2021 film)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Boiling",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Boiling Point (2023 TV series)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Celsius",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Fahrenheit",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.5,
+          "R": 0,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.5,
+          "R": 0,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 9708
+    },
+    {
+      "id": "EN-06",
+      "lang": "en",
+      "topic": "health",
+      "claim": "Humans use only 10 percent of their brains.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Ten-percent-of-the-brain myth",
+          "url": "https://en.wikipedia.org/wiki/Ten-percent-of-the-brain_myth",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The ten-percent-of-the-brain myth states that humans generally use only one-tenth of their brains.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Lucy (2014 film)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Human potential movement",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Dunbar's number",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Neoteny in humans",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Timeline of aging research",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "rest-summary",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 0,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 0,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "latency_ms": 8418
+    },
+    {
+      "id": "EN-07",
+      "lang": "en",
+      "topic": "health",
+      "claim": "The human heart has four chambers.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Heart",
+          "url": "https://en.wikipedia.org/wiki/Heart",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "In humans, the heart is divided into four chambers: upper left and right atria and lower left and right ventricles.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Atrium (heart)",
+          "url": "https://en.wikipedia.org/wiki/Atrium_(heart)",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "The atrium is one of the two upper chambers in the heart that receives blood from the circulatory system.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Anatomy of the human heart",
+          "url": "https://en.wikipedia.org/wiki/Anatomy_of_the_human_heart",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "It consists of four chambers, four valves, two main arteries, and the conduction system.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Heart (Heart album)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Heart of the Beast",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Heart to Heart",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "AtHeart",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Heart development",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 80,
+        "scores": {
+          "S": 1.77,
+          "R": 0,
+          "N": 0.87,
+          "M": 1.77,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 94,
+        "scores": {
+          "S": 2.64,
+          "R": 0,
+          "N": 0,
+          "M": 2.64,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 9505
+    },
+    {
+      "id": "EN-08",
+      "lang": "en",
+      "topic": "health",
+      "claim": "Taking vitamin C supplements prevents catching the common cold.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Common cold",
+          "url": "https://en.wikipedia.org/wiki/Common_cold",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Vitamin C supplementation does not affect the incidence of the common cold, but may reduce its duration if taken on a regular basis.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Zinc and the common cold",
+          "url": "https://en.wikipedia.org/wiki/Zinc_and_the_common_cold",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Zinc supplements are a group of dietary supplements that are commonly used in an attempt to treat the common cold.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Common Cold Unit",
+          "url": "https://en.wikipedia.org/wiki/Common_Cold_Unit",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "The Common Cold Unit (CCU) or Common Cold Research Unit (CCRU) was a unit of the British Medical Research Council (MRC).",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Vitamin C",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Cat",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Tuna",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Skeletal muscle cramp",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "HIV/AIDS",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "False advertising",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.64,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 94,
+        "scores": {
+          "S": 0,
+          "R": 2.64,
+          "N": 0,
+          "M": 2.64,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 10912
+    },
+    {
+      "id": "EN-09",
+      "lang": "en",
+      "topic": "history",
+      "claim": "The Eiffel Tower was completed in 1889 for the World's Fair in Paris.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Eiffel Tower",
+          "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "designed and built the tower from 1887 to 1889",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Eiffel Tower replicas and derivatives",
+          "url": "https://en.wikipedia.org/wiki/Eiffel_Tower_replicas_and_derivatives",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 3,
+          "quote": "As one of the most iconic and recognizable structures in the world, the Eiffel Tower, completed in 1889, has been the inspiration for the creation of over 50 similar towers around the world.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Gustave Eiffel",
+          "url": "https://en.wikipedia.org/wiki/Gustave_Eiffel",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "He is best known for the Eiffel Tower, designed by his company and built for the 1889 Universal Exposition in Paris, and his contribution to building the Statue of Liberty in New York.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 93,
+        "scores": {
+          "S": 2.56,
+          "R": 0,
+          "N": 0,
+          "M": 2.56,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 93,
+        "scores": {
+          "S": 2.56,
+          "R": 0,
+          "N": 0,
+          "M": 2.56,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7615
+    },
+    {
+      "id": "EN-10",
+      "lang": "en",
+      "topic": "history",
+      "claim": "Albert Einstein failed mathematics at school.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Albert Einstein",
+          "url": "https://en.wikipedia.org/wiki/Albert_Einstein",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Einstein excelled at physics and mathematics from an early age",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Mileva Marić",
+          "url": "https://en.wikipedia.org/wiki/Mileva_Mari%C4%87",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Mileva Marić, sometimes called Mileva Marić-Einstein, was a Serbian student and the first wife of Albert Einstein from 1903 to 1919.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Hans Albert Einstein",
+          "url": "https://en.wikipedia.org/wiki/Hans_Albert_Einstein",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Hans Albert Einstein was a Swiss-American engineer, the second child and first son of physicists Albert Einstein and Mileva Marić.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "David Hilbert",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.87,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 98,
+        "scores": {
+          "S": 0,
+          "R": 2.87,
+          "N": 0,
+          "M": 2.87,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 10233
+    },
+    {
+      "id": "EN-11",
+      "lang": "en",
+      "topic": "technology",
+      "claim": "Bitcoin was introduced in 2009 by an individual or group using the name Satoshi Nakamoto.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Bitcoin",
+          "url": "https://en.wikipedia.org/wiki/Bitcoin",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Use of bitcoin as a currency began in 2009, with the release of its open-source implementation",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "History of bitcoin",
+          "url": "https://en.wikipedia.org/wiki/History_of_bitcoin",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "The history of bitcoin started with its invention and implementation by Satoshi Nakamoto, who integrated many existing ideas from the cryptography community.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Cryptocurrency",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Bitcoin (film)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Proof of work",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Cryptocurrency",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Blockchain",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 81,
+        "scores": {
+          "S": 1.87,
+          "R": 0,
+          "N": 0,
+          "M": 1.87,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 81,
+        "scores": {
+          "S": 1.87,
+          "R": 0,
+          "N": 0,
+          "M": 1.87,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "latency_ms": 7002
+    },
+    {
+      "id": "EN-12",
+      "lang": "en",
+      "topic": "economics",
+      "claim": "The US dollar is still backed by gold.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Gold standard",
+          "url": "https://en.wikipedia.org/wiki/Gold_standard",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Nixon Shock",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Zimbabwe Gold",
+          "url": "https://en.wikipedia.org/wiki/Zimbabwe_Gold",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The Zimbabwe Gold is the official currency of Zimbabwe since 8 April 2024, backed by US$1.6 billion worth of hard assets: foreign currencies, gold, and other precious metals.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Dollar coin (United States)",
+          "url": "https://en.wikipedia.org/wiki/Dollar_coin_(United_States)",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Dollar coins have been minted in the U.S. in silver, gold, and base metal versions.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Gold standard (test)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Gold",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Gold Standard (carbon offset standard)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "United States dollar",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.87,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 98,
+        "scores": {
+          "S": 0,
+          "R": 2.87,
+          "N": 0,
+          "M": 2.87,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 9652
+    },
+    {
+      "id": "EN-13",
+      "lang": "en",
+      "topic": "history",
+      "claim": "The lost city of Atlantis has been found.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "Atlantis",
+          "url": "https://en.wikipedia.org/wiki/Atlantis",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Atlantis ... is a fictional island mentioned in Plato's works Timaeus and Critias as part of an allegory on the hubris of nations.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Atlantis: The Lost Empire",
+          "url": "https://en.wikipedia.org/wiki/Atlantis%3A_The_Lost_Empire",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Set in 1914, the film follows young linguist Milo Thatch (Fox), who gains possession of a sacred book, which he believes will guide him and a crew of mercenaries to the lost city of Atlantis.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Lost City Hydrothermal Field",
+          "url": "https://en.wikipedia.org/wiki/Lost_City_Hydrothermal_Field",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "The Lost City Hydrothermal Field, often referred to simply as Lost City, is an area of marine alkaline hydrothermal vents located on the Atlantis Massif at the intersection between the Mid-Atlantic Ridge and the Atlantis Transform Fault, in the Atlantic Ocean.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Space Shuttle Atlantis",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Stargate Atlantis",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Lost lands",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0.77,
+          "R": 0,
+          "N": 1.77,
+          "M": 0.77,
+          "ratio": 1,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.54,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 7051
+    },
+    {
+      "id": "EN-14",
+      "lang": "en",
+      "topic": "science",
+      "claim": "Life exists in the subsurface ocean of Jupiter's moon Europa.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "Europa (moon)",
+          "url": "https://en.wikipedia.org/wiki/Europa_(moon)",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "So far, there is no evidence that life exists on Europa, but the moon has emerged as one of the most likely locations in the Solar System for potential habitability.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Europa Clipper",
+          "url": "https://en.wikipedia.org/wiki/Europa_Clipper",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Europa Clipper is a mission to send a space probe developed by NASA to study Europa, a Galilean moon of Jupiter.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Europa Report",
+          "url": "https://en.wikipedia.org/wiki/Europa_Report",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Despite a disastrous technical failure that causes the loss of all communications with Earth, and a series of further crises, the crew continues its mission to Europa and finds mounting evidence of life on the moon.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Galilean moons",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Exploration of Jupiter",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.64,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.64,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 8314
+    },
+    {
+      "id": "EN-15",
+      "lang": "en",
+      "topic": "science",
+      "claim": "The Loch Ness Monster exists.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "Loch Ness Monster",
+          "url": "https://en.wikipedia.org/wiki/Loch_Ness_Monster",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "No evidence of any reptilian sequences were found",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Loch Ness",
+          "url": "https://en.wikipedia.org/wiki/Loch_Ness",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Loch Ness is best known for claimed sightings of the cryptozoological Loch Ness Monster, also known affectionately as \"Nessie\".",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Loch Ness Monster (roller coaster)",
+          "url": "https://en.wikipedia.org/wiki/Loch_Ness_Monster_(roller_coaster)",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Loch Ness Monster is a steel roller coaster located at Busch Gardens Williamsburg in Williamsburg, Virginia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Roy Mackal",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Monster",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.64,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.64,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 8006
+    },
+    {
+      "id": "ID-01",
+      "lang": "id",
+      "topic": "sejarah",
+      "claim": "Candi Borobudur dibangun pada abad ke-9 Masehi pada masa Dinasti Syailendra.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Borobudur",
+          "url": "https://id.wikipedia.org/wiki/Borobudur",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "sekitar tahun 800-an Masehi pada masa pemerintahan wangsa Syailendra, dan diperkirakan baru rampung sekitar tahun 825 M",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Wangsa Sailendra",
+          "url": "https://id.wikipedia.org/wiki/Wangsa_Sailendra",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Wangsa Sailendra atau Syailendra (Śailendravamśa) adalah nama wangsa atau dinasti raja-raja yang berkuasa di Kerajaan Medang era Jawa Tengah sejak abad ke-7.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Medang",
+          "url": "https://id.wikipedia.org/wiki/Medang",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 3,
+          "quote": "Kerajaan Medang atau sering disebut juga Kerajaan Mataram Kuno adalah kerajaan agraris sekaligus talasokrasi yang berdiri di Jawa Tengah pada abad ke-8 Masehi didirikan oleh Sanjaya, kemudian berpindah ke Jawa Timur pada abad ke-10 Masehi, pada masa Dyah Balitung dan Dyah Pu Sindok.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Universitas Borobudur",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Prambors",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Puteri Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sriwijaya",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Buddhisme",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 93,
+        "scores": {
+          "S": 2.56,
+          "R": 0,
+          "N": 0,
+          "M": 2.56,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 93,
+        "scores": {
+          "S": 2.56,
+          "R": 0,
+          "N": 0,
+          "M": 2.56,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7308
+    },
+    {
+      "id": "ID-02",
+      "lang": "id",
+      "topic": "sejarah",
+      "claim": "Candi Borobudur terletak di Provinsi Jawa Timur.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Borobudur",
+          "url": "https://id.wikipedia.org/wiki/Borobudur",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Candi Borobudur adalah sebuah candi Buddha yang terletak di Borobudur, Magelang, Jawa Tengah, Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Candi Penataran",
+          "url": "https://id.wikipedia.org/wiki/Candi_Penataran",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "Candi Penataran atau nama aslinya adalah Candi Palah adalah sebuah gugusan candi bersifat keagamaan Hindu Siwaitis, yang terletak di Desa Penataran, Kecamatan Nglegok, Kabupaten Blitar, Jawa Timur.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Borobudur",
+          "reason": "quote_not_found",
+          "detail": "candi borobudur adalah sebuah candi buddha yang terletak di borobudur, magelang,"
+        },
+        {
+          "title": "Universitas Borobudur",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Prambors",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Puteri Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Candi Prambanan",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0.63,
+          "R": 1,
+          "N": 0,
+          "M": 1.63,
+          "ratio": 0.39,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 77,
+        "scores": {
+          "S": 0,
+          "R": 1.63,
+          "N": 0,
+          "M": 1.63,
+          "ratio": 0,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "latency_ms": 5638
+    },
+    {
+      "id": "ID-03",
+      "lang": "id",
+      "topic": "sejarah",
+      "claim": "Indonesia merdeka pada 17 Agustus 1945.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Proklamasi Kemerdekaan Indonesia",
+          "url": "https://id.wikipedia.org/wiki/Proklamasi_Kemerdekaan_Indonesia",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Proklamasi Kemerdekaan Indonesia dibacakan oleh Soekarno dengan didampingi oleh Mohammad Hatta pada pukul 10:00 Waktu Standar Tokyo hari Jumat, 17 Agustus 1945",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Mohammad Hatta",
+          "url": "https://id.wikipedia.org/wiki/Mohammad_Hatta",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "Sebagai Proklamator Kemerdekaan bersama Soekarno, ia memainkan peranan sentral selama Revolusi Nasional Indonesia sekaligus memproklamirkan kemerdekaannya pada 17 Agustus 1945.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Peristiwa Rengasdengklok",
+          "url": "https://id.wikipedia.org/wiki/Peristiwa_Rengasdengklok",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Peristiwa Rengasdengklok adalah peristiwa dibawanya Soekarno dan Mohammad Hatta oleh sejumlah pemuda dari Jakarta ke Rengasdengklok, Karawang, pada sekitar pukul 04.00 pagi tanggal 16 Agustus 1945.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Kebangkitan Nasional Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Naskah Proklamasi",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "17 Agustus",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Monumen Nasional",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.5,
+          "R": 0,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.5,
+          "R": 0,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7015
+    },
+    {
+      "id": "ID-04",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Gunung tertinggi di Indonesia adalah Gunung Kerinci.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Puncak Jaya",
+          "url": "https://id.wikipedia.org/wiki/Puncak_Jaya",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Puncak Jaya atau Piramida Carstensz mempunyai ketinggian 4.884 mdpl",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Gunung Kerinci",
+          "url": "https://id.wikipedia.org/wiki/Gunung_Kerinci",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Gunung Kerinci adalah gunung tertinggi di pulau Sumatra dan gunung berapi tertinggi di Indonesia juga Asia Tenggara.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Gunung Semeru",
+          "url": "https://id.wikipedia.org/wiki/Gunung_Semeru",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Gunung Semeru juga merupakan gunung berapi tertinggi ketiga di Indonesia setelah Gunung Kerinci di Sumatra dan Gunung Rinjani di Nusa Tenggara Barat.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Kabupaten Puncak Jaya",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Dewan Perwakilan Rakyat Kabupaten Puncak Jaya",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kabupaten Puncak",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Mulia, Puncak Jaya",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 1,
+          "R": 1.87,
+          "N": 0,
+          "M": 2.87,
+          "ratio": 0.35,
+          "distinct_sources": 3
+        },
+        "contested": true
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 98,
+        "scores": {
+          "S": 0,
+          "R": 2.87,
+          "N": 0,
+          "M": 2.87,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7504
+    },
+    {
+      "id": "ID-05",
+      "lang": "id",
+      "topic": "bahasa",
+      "claim": "Bahasa Indonesia berasal dari bahasa Melayu.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Bahasa Indonesia",
+          "url": "https://id.wikipedia.org/wiki/Bahasa_Indonesia",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Bahasa Indonesia merupakan varietas yang dibakukan dari bahasa Melayu",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Bahasa Melayu",
+          "url": "https://id.wikipedia.org/wiki/Bahasa_Melayu",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Selain itu, bahasa Melayu tempatan merupakan salah satu bentuk bahasa daerah di Sumatra, Kalimantan, dan sebagai kreol di berbagai daerah di Indonesia dan bahasa Indonesia merupakan salah satu bahasa kerja di Timor Leste.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Perbedaan bahasa Melayu Baku dengan bahasa Indonesia",
+          "url": "https://id.wikipedia.org/wiki/Perbedaan_bahasa_Melayu_Baku_dengan_bahasa_Indonesia",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Bahasa Indonesia dan bahasa baku di Malaysia adalah dua bentuk baku dalam bahasa Melayu modern (pasca-PD2).",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Daftar kata serapan dari bahasa Sanskerta dalam bahasa Melayu dan bahasa Indonesia modern",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 1,
+          "R": 0,
+          "N": 1.77,
+          "M": 1,
+          "ratio": 1,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 96,
+        "scores": {
+          "S": 2.77,
+          "R": 0,
+          "N": 0,
+          "M": 2.77,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 6978
+    },
+    {
+      "id": "ID-06",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Komodo hanya hidup di Pulau Komodo.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Komodo",
+          "url": "https://id.wikipedia.org/wiki/Komodo",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "terdapat di Pulau Komodo, Rinca, Flores, Gili Motang, dan Gili Dasami di Provinsi Nusa Tenggara Timur, Indonesia",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Taman Nasional Komodo",
+          "url": "https://id.wikipedia.org/wiki/Taman_Nasional_Komodo",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Taman ini mencakup tiga pulau besar—Komodo, Padar, dan Rinca—serta 26 pulau yang lebih kecil, dengan total luas 1.733 km2 (669 sq mi), di mana 603 km2 (233 sq mi) di antaranya merupakan daratan.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Pulau Komodo",
+          "url": "https://id.wikipedia.org/wiki/Pulau_Komodo",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Pulau Komodo adalah sebuah pulau yang terletak di Kepulauan Nusa Tenggara, berada di sebelah timur Pulau Sumbawa, yang dipisahkan oleh Selat Sape.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Labuan Bajo, Komodo, Manggarai Barat",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Biawak",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Labuan Bajo, Komodo, Manggarai Barat",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.64,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 94,
+        "scores": {
+          "S": 0,
+          "R": 2.64,
+          "N": 0,
+          "M": 2.64,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 4908
+    },
+    {
+      "id": "ID-07",
+      "lang": "id",
+      "topic": "budaya",
+      "claim": "Nasi goreng berasal dari Tiongkok dan tidak ada hubungannya dengan Indonesia.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Nasi goreng",
+          "url": "https://id.wikipedia.org/wiki/Nasi_goreng",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Di Asia Tenggara, nasi goreng Indonesia, Malaysia, dan Singapura yang berkonstruksi serupa dan khao phat Thai adalah hidangan populer.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Nasi goreng (Nusantara)",
+          "url": "https://id.wikipedia.org/wiki/Nasi_goreng_(Nusantara)",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Nasi goreng adalah hidangan nasi khas Asia Tenggara yang biasanya dibuat dari nasi yang telah dimasak sebelumnya, ditumis dalam sedikit minyak atau margarin, serta dibumbui dengan bahan-bahan seperti kecap manis, bawang merah, bawang putih, terasi halus, asam jawa, dan cabai.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Nasi liwet",
+          "url": "https://id.wikipedia.org/wiki/Nasi_liwet",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "Nasi liwet adalah hidangan nasi khas Indonesia yang dimasak dengan santan, kaldu ayam, dan rempah-rempah Nasi kukus biasanya dimasak dalam air, tetapi nasi liwet adalah nasi yang dimasak dengan santan, kaldu ayam, daun salam, dan serai, sehingga memberikan nasi rasa yang kaya, aromatik, dan gurih.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Nasi uduk",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Nasi",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Hidangan Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Jawa Timur",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kue",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.5,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 92,
+        "scores": {
+          "S": 0,
+          "R": 2.5,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 5646
+    },
+    {
+      "id": "ID-08",
+      "lang": "id",
+      "topic": "ekonomi",
+      "claim": "Indonesia adalah negara penghasil kopi terbesar di dunia.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "List of countries by coffee production",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_by_coffee_production",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "production of green coffee was 11.1 million tonnes, led by Brazil with 30.8% of the total. Other major producers were Vietnam (17.7%) and Indonesia (6.8%)",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Kopi di Indonesia",
+          "url": "https://id.wikipedia.org/wiki/Kopi_di_Indonesia",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Kopi Indonesia, yaitu kopi yang dibudidayakan dan diekspor dari Indonesia, saat ini menempati peringkat keempat terbesar di dunia dari segi hasil produksi sebanyak 648.000 ton, setelah Brazil, Vietnam dan Kolombia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Indonesia",
+          "url": "https://id.wikipedia.org/wiki/Indonesia",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Indonesia memiliki luas wilayah darat sebesar 1.904.569 km², sehingga menjadikannya sebagai negara terluas ke-14 dunia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Rossa",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Madonna",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Deforestasi",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Peraturan Produk Bebas Deforestasi Eropa",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kopi",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pertanian dan perkebunan di Indonesia",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Refuted",
+        "confidence": 96,
+        "scores": {
+          "S": 0,
+          "R": 2.77,
+          "N": 0,
+          "M": 2.77,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 96,
+        "scores": {
+          "S": 0,
+          "R": 2.77,
+          "N": 0,
+          "M": 2.77,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7702
+    },
+    {
+      "id": "ID-09",
+      "lang": "id",
+      "topic": "kesehatan",
+      "claim": "Makan mi instan setiap hari aman dan tidak menimbulkan masalah kesehatan.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Mi instan",
+          "url": "https://id.wikipedia.org/wiki/Mi_instan",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "mi instan juga memiliki beberapa kekurangan. Seperti produk ini sering dianggap makanan kurang sehat, atau bahkan junk food... hanya tinggi di karbohidrat, lemak dan garam, tetapi rendah dalam protein, serat pangan ditambah vitamin dan mineral... dapat dianggap sebagai salah satu penyebab kegemukan dan masalah kardiometabolik",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Indomie",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Mie Sedaap",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sarimi",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Jakarana Tama",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Gempa bumi dan tsunami Samudra Hindia 2004",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Daftar penampilan JKT48 melalui media di Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Penyimpanan makanan",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pupuk",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Jesuit Refugee Service",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Instant noodles",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 0,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 0,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "latency_ms": 8265
+    },
+    {
+      "id": "ID-10",
+      "lang": "id",
+      "topic": "budaya",
+      "claim": "Candi Prambanan adalah candi Hindu terbesar di Indonesia.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Candi Prambanan",
+          "url": "https://id.wikipedia.org/wiki/Candi_Prambanan",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Candi Prambanan adalah bangunan candi bercorak agama Hindu terbesar di Indonesia yang dibangun pada abad ke-9 Masehi.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Candi",
+          "url": "https://id.wikipedia.org/wiki/Candi",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Candi adalah istilah dalam Bahasa Indonesia yang merujuk kepada sebuah bangunan keagamaan tempat ibadah peninggalan purbakala yang berasal dari peradaban Hindu-Buddha.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Candi Prambanan",
+          "reason": "quote_not_found",
+          "detail": "candi prambanan adalah bangunan candi bercorak agama hindu terbesar di indonesia"
+        },
+        {
+          "title": "Candi Jabung",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 81,
+        "scores": {
+          "S": 1.87,
+          "R": 0,
+          "N": 0,
+          "M": 1.87,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 81,
+        "scores": {
+          "S": 1.87,
+          "R": 0,
+          "N": 0,
+          "M": 1.87,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "latency_ms": 6523
+    },
+    {
+      "id": "ID-11",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Danau Toba adalah danau vulkanik terbesar di Asia Tenggara.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Danau Toba",
+          "url": "https://id.wikipedia.org/wiki/Danau_Toba",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Danau Toba adalah danau terbesar di Indonesia dan danau vulkanik terbesar di dunia.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Kabupaten Toba",
+          "url": "https://id.wikipedia.org/wiki/Kabupaten_Toba",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Kabupaten Toba merupakan satu dari tujuh kabupaten yang mengelilingi Danau Toba, yaitu danau terluas di Asia Tenggara.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Danau kawah vulkanik",
+          "url": "https://id.wikipedia.org/wiki/Danau_kawah_vulkanik",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Danau kawah vulkanik atau Danau kepundan adalah massa air (danau) yang menutupi permukaan suatu kawah gunung api.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Danau",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Gunung Rinjani",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 81,
+        "scores": {
+          "S": 1.87,
+          "R": 0,
+          "N": 0.87,
+          "M": 1.87,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 96,
+        "scores": {
+          "S": 2.74,
+          "R": 0,
+          "N": 0,
+          "M": 2.74,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 5299
+    },
+    {
+      "id": "ID-12",
+      "lang": "id",
+      "topic": "sains",
+      "claim": "Rafflesia arnoldii adalah bunga terbesar di dunia.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Padma raksasa",
+          "url": "https://id.wikipedia.org/wiki/Padma_raksasa",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "terkenal karena memiliki bunga berukuran sangat besar, bahkan merupakan bunga terbesar di dunia",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Bunga bangkai raksasa",
+          "url": "https://id.wikipedia.org/wiki/Bunga_bangkai_raksasa",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Bunga ini dikenal sebagai tumbuhan dengan bunga majemuk terbesar di dunia, meskipun catatan menyebutkan bahwa kerabatnya, A. gigas dapat menghasilkan bunga setinggi 5 m.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Rafflesia",
+          "url": "https://id.wikipedia.org/wiki/Rafflesia",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Organ tubuh dari Rafflesia hanya berbentuk bunga yang mekar atau kuncup saja.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Padma",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "JW Marriott Hotel Medan",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Daftar tumbuhan terbesar",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Taman Nasional Kerinci Seblat",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 81,
+        "scores": {
+          "S": 1.87,
+          "R": 0,
+          "N": 0.87,
+          "M": 1.87,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 96,
+        "scores": {
+          "S": 2.74,
+          "R": 0,
+          "N": 0,
+          "M": 2.74,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 5719
+    },
+    {
+      "id": "ID-13",
+      "lang": "id",
+      "topic": "sejarah",
+      "claim": "Kerajaan Atlantis yang hilang terletak di Indonesia.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "Atlantis",
+          "url": "https://id.wikipedia.org/wiki/Atlantis",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Antarktika, Indonesia, di bawah Segitiga Bermuda, dan Laut Karibia telah diusulkan sebagai lokasi Atlantis.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Suku Bugis",
+          "url": "https://id.wikipedia.org/wiki/Suku_Bugis",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "Sulawesi Selatan terletak di bagian barat daya pulau Sulawesi, pulau terbesar ketiga di Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Atlantis: The Lost Empire",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Dorcadion atlantis",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pesawat Ulang Alik Atlantis",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "The New Atlantis",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Daftar tempat wisata di Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kiky Saputri",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Teori bentuk",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 1.63,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 1.63,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 7749
+    },
+    {
+      "id": "ID-14",
+      "lang": "id",
+      "topic": "kesehatan",
+      "claim": "Minum air kelapa muda bisa menyembuhkan demam berdarah.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "Demam berdarah dengue",
+          "url": "https://id.wikipedia.org/wiki/Demam_berdarah_dengue",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Hingga Juli 2024, tidak ada obat antivirus spesifik yang tersedia untuk demam dengue.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Es kelapa muda",
+          "url": "https://id.wikipedia.org/wiki/Es_kelapa_muda",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Es kelapa muda atau es degan adalah minuman segar penyejuk dahaga dan pikiran yang sedang panas yang terbuat dari daging dan air kelapa yang masih muda.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Vaksin demam berdarah",
+          "url": "https://id.wikipedia.org/wiki/Vaksin_demam_berdarah",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Vaksin demam berdarah adalah vaksin yang digunakan untuk mengendalikan perkembangan virus demam berdarah.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Chikungunya",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Turi",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Durian",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pandemi Covid-19 di Maros",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 1,
+          "R": 0,
+          "N": 1.77,
+          "M": 1,
+          "ratio": 1,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.77,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 6208
+    },
+    {
+      "id": "ID-15",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Ada suku di pedalaman Papua yang hingga hari ini belum pernah bertemu orang luar.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "Uncontacted peoples",
+          "url": "https://en.wikipedia.org/wiki/Uncontacted_peoples",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Uncontacted peoples are groups of indigenous peoples living without sustained direct relations with the world community. Generally such peoples are aware of the outside world, and have or had interactions with neighbor...",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Suku Ambon",
+          "url": "https://id.wikipedia.org/wiki/Suku_Ambon",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Suku ini menuturkan Bahasa Melayu Ambon untuk percakapan sehari hari, dan Bahasa Tanah atau bahasa asli dengan berbagai dialek, seperti dialek Hatuhaha, Saparua, Hitu, Laha, Iha, Buano, Ambalau dan lain lain, keduanya termasuk dalam Rumpun Bahasa Austronesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Suku-suku Austronesia",
+          "url": "https://id.wikipedia.org/wiki/Suku-suku_Austronesia",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Mereka meliputi penduduk asli Taiwan; kebanyakan kelompok etnisnya berada di Filipina, Malaysia, Timor Leste, Indonesia, Brunei, Kepulauan Cocos (Keeling), Madagaskar, Mikronesia, dan Polinesia, serta suku Melayu di Singapura, suku bangsa Polinesia dari Selandia Baru dan Hawaii, dan beberapa suku di Pulau Papua dan wilayah Melanesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Suku terpencil",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Penduduk asli di Brasil",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Papua Pegunungan",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Unjuk rasa Agustus 2026 di Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Frans Kaisiepo",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 81,
+        "scores": {
+          "S": 1.87,
+          "R": 0,
+          "N": 1,
+          "M": 1.87,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.87,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 7511
+    },
+    {
+      "id": "EN-16",
+      "lang": "en",
+      "topic": "technology",
+      "claim": "Charles Babbage designed the Analytical Engine in the 1830s.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Analytical engine",
+          "url": "https://en.wikipedia.org/wiki/Analytical_engine",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The analytical engine was a proposed digital mechanical general-purpose computer designed by the English mathematician and computer pioneer Charles Babbage.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Note G",
+          "url": "https://en.wikipedia.org/wiki/Note_G",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Note G is a computer algorithm traditionally attributed to Ada Lovelace that was designed to calculate Bernoulli numbers using the hypothetical analytical engine designed by Charles Babbage.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Analytical engine",
+          "reason": "quote_not_found",
+          "detail": "the analytical engine was a proposed digital mechanical general-purpose computer"
+        },
+        {
+          "title": "History of computer science",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "1830s",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Mathematics, science, technology, and engineering of the Victorian era",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 80,
+        "scores": {
+          "S": 1.77,
+          "R": 0,
+          "N": 0,
+          "M": 1.77,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 80,
+        "scores": {
+          "S": 1.77,
+          "R": 0,
+          "N": 0,
+          "M": 1.77,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "latency_ms": 9079
+    },
+    {
+      "id": "EN-17",
+      "lang": "en",
+      "topic": "science",
+      "claim": "Falling coconuts kill around 150 people each year worldwide.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Death by coconut",
+          "url": "https://en.wikipedia.org/wiki/Death_by_coconut",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Falling coconuts, according to urban legend, kill a few people a year. This legend gained momentum after the 2002 work of a noted expert on shark attacks was characterized as saying that falling coconuts kill 150 people each year worldwide.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Lists of unusual deaths",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Coconut",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Coconut water",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Jason Schwartzman",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Malnutrition",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Druze",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "James Cook",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kematian akibat kelapa",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 0,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 0,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "latency_ms": 8974
+    },
+    {
+      "id": "EN-18",
+      "lang": "en",
+      "topic": "science",
+      "claim": "The Amazon rainforest produces 20 percent of the world's oxygen.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Amazon rainforest",
+          "url": "https://en.wikipedia.org/wiki/Amazon_rainforest",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Though often referenced as producing more than a quarter of the Earth's oxygen, this often stated, but misused statistic actually refers to oxygen turnover. The net contribution of the ecosystem is approximately zero.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Deforestation of the Amazon rainforest",
+          "url": "https://en.wikipedia.org/wiki/Deforestation_of_the_Amazon_rainforest",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "The Amazon rainforest, spanning an area of 3,000,000 km2, is the world's largest rainforest.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "2019 Amazon rainforest wildfires",
+          "url": "https://en.wikipedia.org/wiki/2019_Amazon_rainforest_wildfires",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "The increased rates of fire counts in 2019 led to international concern about the fate of the Amazon rainforest, which is the world's largest terrestrial carbon dioxide sink and plays a significant role in mitigating global warming.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Rainforest",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Rainforest",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Amazon basin",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.64,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 94,
+        "scores": {
+          "S": 0,
+          "R": 2.64,
+          "N": 0,
+          "M": 2.64,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 5857
+    },
+    {
+      "id": "EN-19",
+      "lang": "en",
+      "topic": "science",
+      "claim": "Goldfish have a memory of only three seconds.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Goldfish",
+          "url": "https://en.wikipedia.org/wiki/Goldfish",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Goldfish have a memory span of at least three months and can distinguish between different shapes, colors, and sounds.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Goldfish Memory",
+          "url": "https://en.wikipedia.org/wiki/Goldfish_Memory",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Goldfish Memory is a 2003 Irish feature film about everyday relationships, set and filmed in Dublin.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Common goldfish",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Goldfish (cracker)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Telescope (goldfish)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Hippocampus",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Muscle memory",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 0.87,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 81,
+        "scores": {
+          "S": 0,
+          "R": 1.87,
+          "N": 0,
+          "M": 1.87,
+          "ratio": 0,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "latency_ms": 6328
+    },
+    {
+      "id": "EN-20",
+      "lang": "en",
+      "topic": "history",
+      "claim": "The Statue of Liberty was a gift from France to the United States.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Statue of Liberty",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The copper-clad statue, a gift to the United States from the people of France, was designed by French sculptor Frédéric Auguste Bartholdi, and its metal framework built by Gustave Eiffel.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Liberty (personification)",
+          "url": "https://en.wikipedia.org/wiki/Liberty_(personification)",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "The 1886 Statue of Liberty by Frédéric Auguste Bartholdi is a well-known example in art, a gift from France to the United States.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Statue of Liberty National Monument",
+          "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty_National_Monument",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "The Statue of Liberty National Monument is a United States national monument comprising Liberty Island and Ellis Island in the states of New Jersey and New York.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "David Copperfield (illusionist)",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.54,
+          "R": 0,
+          "N": 0,
+          "M": 2.54,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.54,
+          "R": 0,
+          "N": 0,
+          "M": 2.54,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 8099
+    },
+    {
+      "id": "EN-21",
+      "lang": "en",
+      "topic": "science",
+      "claim": "Lightning never strikes the same place twice.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Lightning",
+          "url": "https://en.wikipedia.org/wiki/Lightning",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Although sometimes used figuratively, the idea that lightning never strikes the same place twice is a common myth. In fact, lightning can, and often does, strike the same place more than once.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Lightning McQueen",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Ball lightning",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Lockheed P-38 Lightning",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Lockheed Martin F-35 Lightning II",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Virtual XI",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Mythology in the Low Countries",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Quick As Lightning",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Petir",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 0,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 0,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "latency_ms": 9824
+    },
+    {
+      "id": "EN-22",
+      "lang": "en",
+      "topic": "science",
+      "claim": "The Sun contains more than 99 percent of the Solar System's mass.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Sun",
+          "url": "https://en.wikipedia.org/wiki/Sun",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "It is the largest and most massive object in the Solar System... The Sun's mass is around 330,000 times that of Earth, making up about 99.86% of the total mass of the Solar System.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Formation and evolution of the Solar System",
+          "url": "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Most of the collapsing mass collected in the center, forming the Sun, while the rest flattened into a protoplanetary disk out of which the planets, moons, asteroids, and other small Solar System bodies formed.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Solar cycle",
+          "url": "https://en.wikipedia.org/wiki/Solar_cycle",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "The Solar cycle, also known as the solar magnetic activity cycle, sunspot cycle, or Schwabe cycle, is a periodic 11-year change in the Sun's activity measured in terms of variations in the number of observed sunspots on the Sun's surface.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Sun Tzu",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sun dog",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sun Microsystems",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Abundance of the chemical elements",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 83,
+        "scores": {
+          "S": 2,
+          "R": 0,
+          "N": 0.87,
+          "M": 2,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 98,
+        "scores": {
+          "S": 2.87,
+          "R": 0,
+          "N": 0,
+          "M": 2.87,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 8793
+    },
+    {
+      "id": "EN-23",
+      "lang": "en",
+      "topic": "technology",
+      "claim": "The first email was sent in 1971.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Email",
+          "url": "https://en.wikipedia.org/wiki/Email",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "In 1971 the first ARPANET network mail was sent, introducing the now-familiar address syntax with the '@' symbol designating the user's system address.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Email spam",
+          "url": "https://en.wikipedia.org/wiki/Email_spam",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Email spam, also referred to as junk email, spam mail, or simply spam, refers to unsolicited messages sent in bulk via email.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Ray Tomlinson",
+          "url": "https://en.wikipedia.org/wiki/Ray_Tomlinson",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Raymond Samuel Tomlinson was an American computer programmer who invented the first email program on the ARPANET system, the precursor to the Internet, in 1971; it was the first system able to send mail between users on different hosts connected to ARPANET.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Email address",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Gmail",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Graymail (email)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "History of email",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "History of email spam",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "At sign",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 80,
+        "scores": {
+          "S": 1.77,
+          "R": 0,
+          "N": 0.77,
+          "M": 1.77,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.54,
+          "R": 0,
+          "N": 0,
+          "M": 2.54,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 8095
+    },
+    {
+      "id": "EN-24",
+      "lang": "en",
+      "topic": "geography",
+      "claim": "The Sahara is the largest desert in the world.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Desert",
+          "url": "https://en.wikipedia.org/wiki/Desert",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Antarctica is the world's largest cold desert (composed of about 98% thick continental ice sheet and 2% barren rock).",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Algerian Desert",
+          "url": "https://en.wikipedia.org/wiki/Algerian_Desert",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "It occupies most of the country's territory, approximately covering 80% of the total land area, and forms one of the largest national portions of the Sahara, the world's largest hot desert.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Sahara Desert (ecoregion)",
+          "url": "https://en.wikipedia.org/wiki/Sahara_Desert_(ecoregion)",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "The Sahara Desert, as defined by the World Wide Fund for Nature (WWF), includes the hyper-arid center of the Sahara, between latitudes 18° N and 30° N.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Mojave Desert",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Gulf War",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Thar Desert",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 1.5,
+          "R": 1,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 0.6,
+          "distinct_sources": 3
+        },
+        "contested": true
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 92,
+        "scores": {
+          "S": 0,
+          "R": 2.5,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 8210
+    },
+    {
+      "id": "EN-25",
+      "lang": "en",
+      "topic": "science",
+      "claim": "Venus is the hottest planet in the Solar System.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Venus",
+          "url": "https://en.wikipedia.org/wiki/Venus",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "At the mean surface level, the atmosphere reaches a temperature of 737 K (464 °C; 867 °F), making it the hottest planet in the solar system...",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Mercury (planet)",
+          "url": "https://en.wikipedia.org/wiki/Mercury_(planet)",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Mercury is the first planet from the Sun and the smallest in the Solar System.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Planet",
+          "url": "https://en.wikipedia.org/wiki/Planet",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "The Solar System has eight planets by the most restrictive definition of the term: the terrestrial planets Mercury, Venus, Earth, and Mars, and the giant planets Jupiter, Saturn, Uranus, and Neptune.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Venus (mythology)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "A.S. Vénus",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Venus flytrap",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 81,
+        "scores": {
+          "S": 1.87,
+          "R": 0,
+          "N": 1,
+          "M": 1.87,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 98,
+        "scores": {
+          "S": 2.87,
+          "R": 0,
+          "N": 0,
+          "M": 2.87,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 6902
+    },
+    {
+      "id": "EN-26",
+      "lang": "en",
+      "topic": "history",
+      "claim": "Roald Amundsen was the first person to reach the South Pole.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Roald Amundsen",
+          "url": "https://en.wikipedia.org/wiki/Roald_Amundsen",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The party of five, led by Amundsen, became the first to reach the South Pole on 14 December 1911.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Comparison of the Amundsen and Scott expeditions",
+          "url": "https://en.wikipedia.org/wiki/Comparison_of_the_Amundsen_and_Scott_expeditions",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "Between December 1911 and January 1912, both Roald Amundsen and Robert Falcon Scott reached the South Pole within five weeks of each other.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Amundsen–Scott South Pole Station",
+          "url": "https://en.wikipedia.org/wiki/Amundsen%E2%80%93Scott_South_Pole_Station",
+          "lang": "en",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "The Amundsen–Scott South Pole Station is a United States scientific research station at the South Pole of the Earth.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "North Pole",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "South",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.5,
+          "R": 0,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 92,
+        "scores": {
+          "S": 2.5,
+          "R": 0,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 8208
+    },
+    {
+      "id": "EN-27",
+      "lang": "en",
+      "topic": "health",
+      "claim": "Drinking eight glasses of water a day is scientifically required for health.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Drinking water",
+          "url": "https://en.wikipedia.org/wiki/Drinking_water",
+          "lang": "en",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "The common advice to drink 8 glasses (1,900 mL or 64 US fl oz) of plain water per day is not scientific; thirst is a better guide for how much water to drink than is a specific, fixed amount.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Safe Drinking Water Act",
+          "url": "https://en.wikipedia.org/wiki/Safe_Drinking_Water_Act",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "Pursuant to the act, the Environmental Protection Agency (EPA) is required to set standards for drinking water quality and oversee all states, localities, and water suppliers that implement the standards.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Drinking",
+          "url": "https://en.wikipedia.org/wiki/Drinking",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Drinking is the act of ingesting water or other liquids into the body through the mouth, proboscis, or elsewhere.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Black water (drink)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Fluid balance",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Water",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "John Harvey Kellogg",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.5,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 92,
+        "scores": {
+          "S": 0,
+          "R": 2.5,
+          "N": 0,
+          "M": 2.5,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 8406
+    },
+    {
+      "id": "EN-28",
+      "lang": "en",
+      "topic": "science",
+      "claim": "The planet 55 Cancri e is made entirely of diamond.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "55 Cancri Ac",
+          "url": "https://en.wikipedia.org/wiki/55_Cancri_Ac",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "55 Cancri Ac, formally named Brahe, is an extrasolar planet in an eccentric orbit around the Sun-like star 55 Cancri A, making one revolution every 44.34 days.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "55 Cancri Af",
+          "url": "https://en.wikipedia.org/wiki/55_Cancri_Af",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "55 Cancri Af is the fourth-known planet from the star 55 Cancri A and the first planet to have been given the designation of \"f\".",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "55 Cancri e",
+          "reason": "quote_not_found",
+          "detail": "roughly a third of the planet's mass would be carbon, much of which may be in th"
+        },
+        {
+          "title": "55 Cancri Ae",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "55 Cancri",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "55 Cancri Ab",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "2024 in science",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "2012 in science",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "2016 in science",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "rest-summary",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 1.4,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 1.4,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 9317
+    },
+    {
+      "id": "EN-29",
+      "lang": "en",
+      "topic": "history",
+      "claim": "The lost city of El Dorado has been found.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "El Dorado",
+          "url": "https://en.wikipedia.org/wiki/El_Dorado",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "is a mythical city of gold supposedly located somewhere in South America.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "The Road to El Dorado",
+          "url": "https://en.wikipedia.org/wiki/The_Road_to_El_Dorado",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Starring the voices of Kevin Kline, Kenneth Branagh, Rosie Perez, Armand Assante, and Edward James Olmos, the film follows a pair of Spanish con artists who, after winning the map to El Dorado, wash ashore in the New World; the map leads the two men to the city of El Dorado, where its inhabitants mistake them for gods.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "El Dorado County, California",
+          "url": "https://en.wikipedia.org/wiki/El_Dorado_County%2C_California",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "El Dorado County, officially the County of El Dorado, is a county located in the U.S. state of California, named after the mythical city of El Dorado.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "El Dorado (1966 film)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "El Dorado International Airport",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.64,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.64,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 8518
+    },
+    {
+      "id": "EN-30",
+      "lang": "en",
+      "topic": "science",
+      "claim": "Bigfoot exists.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "Bigfoot",
+          "url": "https://en.wikipedia.org/wiki/Bigfoot",
+          "lang": "en",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Bigfoot sightings, if not outright fabricated, are likely misidentified sightings of black bears.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Bigfoot (truck)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Capturing Bigfoot",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Patterson–Gimlin film",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Exists (film)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Capturing Bigfoot",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Patterson–Gimlin film",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Bigfoot in popular culture",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Bigfoot",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 1,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 1,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 8597
+    },
+    {
+      "id": "ID-16",
+      "lang": "id",
+      "topic": "budaya",
+      "claim": "Candi Borobudur adalah candi Buddha terbesar di dunia.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Borobudur",
+          "url": "https://id.wikipedia.org/wiki/Borobudur",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Borobudur adalah candi atau kuil Buddha terbesar di dunia, sekaligus salah satu monumen Buddha terbesar di dunia.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Candi Prambanan",
+          "url": "https://id.wikipedia.org/wiki/Candi_Prambanan",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Candi Prambanan adalah bangunan candi bercorak agama Hindu terbesar di Indonesia yang dibangun pada abad ke-9 Masehi.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Candi",
+          "url": "https://id.wikipedia.org/wiki/Candi",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Candi adalah istilah dalam Bahasa Indonesia yang merujuk kepada sebuah bangunan keagamaan tempat ibadah peninggalan purbakala yang berasal dari peradaban Hindu-Buddha.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Universitas Borobudur",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Prambors",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Puteri Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Candi Sukuh",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 81,
+        "scores": {
+          "S": 1.87,
+          "R": 0,
+          "N": 1,
+          "M": 1.87,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 98,
+        "scores": {
+          "S": 2.87,
+          "R": 0,
+          "N": 0,
+          "M": 2.87,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 6259
+    },
+    {
+      "id": "ID-17",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Ibu kota Indonesia masih Jakarta.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Daerah Khusus Ibukota Jakarta",
+          "url": "https://id.wikipedia.org/wiki/Daerah_Khusus_Ibukota_Jakarta",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Jakarta, secara resmi bernama Daerah Khusus Ibukota Jakarta atau DKI Jakarta, sebelumnya dikenal sebagai Batavia, adalah ibu kota Indonesia...",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Ibu kota Indonesia",
+          "url": "https://id.wikipedia.org/wiki/Ibu_kota_Indonesia",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Secara konstitusional, Jakarta ditetapkan sebagai ibu kota Indonesia melalui Undang-Undang Nomor 10 Tahun 1964.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Persija Jakarta",
+          "url": "https://id.wikipedia.org/wiki/Persija_Jakarta",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Persatuan Sepakbola Indonesia Jakarta, diakronimkan Persija (pelafalan dalam bahasa Indonesia: [ˈpersidʒa]), adalah klub sepak bola profesional Indonesia yang berbasis di ibu kota Indonesia, Jakarta.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "rest-summary",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 98,
+        "scores": {
+          "S": 2.87,
+          "R": 0,
+          "N": 0,
+          "M": 2.87,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 98,
+        "scores": {
+          "S": 2.87,
+          "R": 0,
+          "N": 0,
+          "M": 2.87,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 9094
+    },
+    {
+      "id": "ID-18",
+      "lang": "id",
+      "topic": "bahasa",
+      "claim": "Bahasa Jawa dituturkan oleh sekitar 80 juta orang.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Bahasa Jawa",
+          "url": "https://id.wikipedia.org/wiki/Bahasa_Jawa",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Jumlah total penutur bahasa Jawa diperkirakan mencapai sekitar 80 juta pada tahun 2023.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Bahasa Jawa Banyumas",
+          "url": "https://id.wikipedia.org/wiki/Bahasa_Jawa_Banyumas",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Dialek Banyumasan dituturkan di wilayah Jawa Tengah bagian barat daya terutama daerah di sekitar Sungai Serayu, Gunung Slamet ke arah timur hingga Dataran tinggi Dieng. lebih tepatnya di tiga eks-keresidenan yakni seluruh eks-keresidenan Banyumas, sebagian barat eks-keresidenan Kedu, dan sebagian selatan eks-keresidenan Pekalongan.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Bahasa Jawa Serang",
+          "url": "https://id.wikipedia.org/wiki/Bahasa_Jawa_Serang",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 3,
+          "quote": "Bahasa Jawa Serang adalah dialek bahasa Jawa modern yang dituturkan oleh masyarakat Jawa Banten, yakni kelompok masyarakat yang hubungannya paling erat dengan Kesultanan Banten.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Bahasa Cirebon",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 80,
+        "scores": {
+          "S": 1.77,
+          "R": 0,
+          "N": 0.69,
+          "M": 1.77,
+          "ratio": 1,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 91,
+        "scores": {
+          "S": 2.46,
+          "R": 0,
+          "N": 0,
+          "M": 2.46,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 5003
+    },
+    {
+      "id": "ID-19",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Gunung Bromo adalah gunung berapi yang masih aktif.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Gunung Bromo",
+          "url": "https://id.wikipedia.org/wiki/Gunung_Bromo",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Gunung Bromo atau dalam bahasa Tengger dieja \"Brama\", juga disebut Kaldera Tengger, adalah sebuah gunung berapi aktif di Jawa Timur, Indonesia.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Gunung berapi",
+          "url": "https://id.wikipedia.org/wiki/Gunung_berapi",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Gunung berapi, gunung api, atau vulkan secara umum adalah istilah yang dapat didefinisikan sebagai suatu sistem saluran fluida panas yang memanjang dari kedalaman sekitar 10 km di bawah permukaan bumi sampai ke permukaan bumi, termasuk endapan hasil akumulasi material yang dikeluarkan pada saat meletus.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Taman Nasional Bromo Tengger Semeru",
+          "url": "https://id.wikipedia.org/wiki/Taman_Nasional_Bromo_Tengger_Semeru",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Kawasan ini merupakan satu-satunya kawasan konservasi di Indonesia yang memiliki laut pasir, Laut Pasir Tengger, yang di seberangnya terdapat kaldera gunung berapi purba (Tengger) yang darinya muncul empat kerucut vulkanik baru.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Kereta api Anggrek",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 1,
+          "R": 0,
+          "N": 1.87,
+          "M": 1,
+          "ratio": 1,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 98,
+        "scores": {
+          "S": 2.87,
+          "R": 0,
+          "N": 0,
+          "M": 2.87,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7813
+    },
+    {
+      "id": "ID-20",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Pulau Sumatra adalah pulau terbesar di Indonesia.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Kalimantan",
+          "url": "https://id.wikipedia.org/wiki/Kalimantan",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "adalah pulau terbesar ketiga di dunia",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Sumatra",
+          "url": "https://id.wikipedia.org/wiki/Sumatra",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Sumatra adalah pulau keenam terbesar di dunia yang terletak di Indonesia, dengan luas 473.481 km².",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Pulau Nias",
+          "url": "https://id.wikipedia.org/wiki/Pulau_Nias",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Pulau Nias adalah sebutan untuk pulau dan kepulauan yang terletak di sebelah barat Pulau Sumatra, Indonesia, dan secara administratif berada dalam wilayah Provinsi Sumatera Utara.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Refuted",
+        "confidence": 71,
+        "scores": {
+          "S": 0.77,
+          "R": 2,
+          "N": 0,
+          "M": 2.77,
+          "ratio": 0.28,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 96,
+        "scores": {
+          "S": 0,
+          "R": 2.77,
+          "N": 0,
+          "M": 2.77,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 9631
+    },
+    {
+      "id": "ID-21",
+      "lang": "id",
+      "topic": "budaya",
+      "claim": "Batik berasal dari Malaysia.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Batik",
+          "url": "https://id.wikipedia.org/wiki/Batik",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "oleh UNESCO telah ditetapkan sebagai Warisan Kemanusiaan untuk Budaya Lisan dan Nonbendawi (Masterpieces of the Oral and Intangible Heritage of Humanity) sejak 2 Oktober 2009. Sejak saat itu, 2 Oktober ditetapkan sebagai Hari Batik Nasional.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Batik Malaysia",
+          "url": "https://id.wikipedia.org/wiki/Batik_Malaysia",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Batik Malaysia adalah seni tekstil Indonesia versi Malaysia, khususnya di pesisir timur Malaysia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Batik Air Malaysia",
+          "url": "https://id.wikipedia.org/wiki/Batik_Air_Malaysia",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Batik Air Malaysia adalah maskapai penerbangan layanan penuh yang berbasis di Malaysia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Batik Air",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Batik Parang",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Batik Gumelem",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kota Surakarta",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Malaysia",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.77,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 96,
+        "scores": {
+          "S": 0,
+          "R": 2.77,
+          "N": 0,
+          "M": 2.77,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7800
+    },
+    {
+      "id": "ID-22",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Sungai Kapuas adalah sungai terpanjang di Indonesia.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Sungai Kapuas",
+          "url": "https://id.wikipedia.org/wiki/Sungai_Kapuas",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Sungai ini merupakan sungai terpanjang di pulau Kalimantan dan sekaligus menjadi sungai terpanjang di Indonesia dengan panjang mencapai 1.143 km.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Kabupaten Kapuas",
+          "url": "https://id.wikipedia.org/wiki/Kabupaten_Kapuas",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Kabupaten Kapuas adalah sebuah wilayah kabupaten yang terletak di provinsi Kalimantan Tengah, Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Kuala Kapuas (kota)",
+          "url": "https://id.wikipedia.org/wiki/Kuala_Kapuas_(kota)",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Kota ini dilalui oleh Sungai Kapuas yang juga menjadi tulang punggung perekonomian daerah tersebut.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 1,
+          "R": 0,
+          "N": 1.64,
+          "M": 1,
+          "ratio": 1,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 94,
+        "scores": {
+          "S": 2.64,
+          "R": 0,
+          "N": 0,
+          "M": 2.64,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 6679
+    },
+    {
+      "id": "ID-23",
+      "lang": "id",
+      "topic": "sains",
+      "claim": "Orangutan hanya hidup di Indonesia.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Orang utan",
+          "url": "https://id.wikipedia.org/wiki/Orang_utan",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "adalah kera besar yang berasal dari hutan hujan Indonesia dan Malaysia.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Borneo Orangutan Survival",
+          "url": "https://id.wikipedia.org/wiki/Borneo_Orangutan_Survival",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Borneo Orangutan Survival (BOS) Foundation adalah lembaga swadaya masyarakat nirlaba Indonesia yang didirikan oleh Dr.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Masalah lingkungan hidup di Indonesia",
+          "url": "https://id.wikipedia.org/wiki/Masalah_lingkungan_hidup_di_Indonesia",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Masalah lingkungan hidup di Indonesia terkait dengan penduduk yang tinggi di Indonesia dan industrialisasi yang pesat, dan mereka sering memberikan prioritas yang lebih rendah kepada masalah lingkungan hidup karena tingkat kemiskinan yang tinggi, dan tata kelola sumber daya yang rendah.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Orang utan kalimantan",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Orang utan tapanuli",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Suaka orang utan IKN",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Orang utan kalimantan",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Panut Hadisiswoyo",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 1.64,
+          "R": 1,
+          "N": 0,
+          "M": 2.64,
+          "ratio": 0.62,
+          "distinct_sources": 3
+        },
+        "contested": true
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 94,
+        "scores": {
+          "S": 0,
+          "R": 2.64,
+          "N": 0,
+          "M": 2.64,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7172
+    },
+    {
+      "id": "ID-24",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Indonesia memiliki lebih dari 17.000 pulau.",
+      "label": "Supported",
+      "items": [
+        {
+          "title": "Indonesia",
+          "url": "https://id.wikipedia.org/wiki/Indonesia",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "dengan jumlah pulau sebanyak 17.380 pulau (2024).",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Daftar pulau di Indonesia menurut luas wilayah",
+          "url": "https://id.wikipedia.org/wiki/Daftar_pulau_di_Indonesia_menurut_luas_wilayah",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Menurut survei geospasial yang dilakukan antara 2007 dan 2010 oleh Badan Koordinasi Survei dan Pemetaan Nasional (Bakorsurtanal), Indonesia memiliki 13.466 pulau.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Bahasa Indonesia",
+          "url": "https://id.wikipedia.org/wiki/Bahasa_Indonesia",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Bahasa Indonesia telah sejak lama digunakan sebagai basantara di wilayah kepulauan Indonesia yang rata-rata memiliki kemajemukan linguistika.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Persib Bandung",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Garuda Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "D'Academy (musim 8)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Budi Arie Setiadi",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Supported",
+        "confidence": 96,
+        "scores": {
+          "S": 2.74,
+          "R": 0,
+          "N": 0,
+          "M": 2.74,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Supported",
+        "confidence": 96,
+        "scores": {
+          "S": 2.74,
+          "R": 0,
+          "N": 0,
+          "M": 2.74,
+          "ratio": 1,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 8858
+    },
+    {
+      "id": "ID-25",
+      "lang": "id",
+      "topic": "sejarah",
+      "claim": "Teh pertama kali ditemukan di Indonesia.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Teh",
+          "url": "https://id.wikipedia.org/wiki/Teh",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Negeri Tiongkok adalah tempat lahir teh. Di sanalah pohon teh Tiongkok (Camellia sinensis) ditemukan dan berasal, tepatnya di provinsi Yunnan, bagian barat daya Tiongkok.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Teh Botol Sosro",
+          "url": "https://id.wikipedia.org/wiki/Teh_Botol_Sosro",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Teh Botol Sosro sangat populer di Indonesia dan kini juga dijual di berbagai negara di luar Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Teh hijau",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Tanaman teh",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kombucha",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pengolahan teh",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Sejarah Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Teh talua",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Mixue Ice Cream & Tea",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 0.87,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 81,
+        "scores": {
+          "S": 0,
+          "R": 1.87,
+          "N": 0,
+          "M": 1.87,
+          "ratio": 0,
+          "distinct_sources": 2
+        },
+        "contested": false
+      },
+      "latency_ms": 8621
+    },
+    {
+      "id": "ID-26",
+      "lang": "id",
+      "topic": "sejarah",
+      "claim": "Candi Borobudur dibangun pada abad ke-12 Masehi.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Borobudur",
+          "url": "https://id.wikipedia.org/wiki/Borobudur",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Candi dengan banyak stupa ini didirikan oleh para penganut agama Buddha Mahayana sekitar tahun 800-an Masehi pada masa pemerintahan wangsa Syailendra, dan diperkirakan baru rampung sekitar tahun 825 M.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Candi Prambanan",
+          "url": "https://id.wikipedia.org/wiki/Candi_Prambanan",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Candi Prambanan adalah bangunan candi bercorak agama Hindu terbesar di Indonesia yang dibangun pada abad ke-9 Masehi.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Borobudur, Borobudur, Magelang",
+          "url": "https://id.wikipedia.org/wiki/Borobudur%2C_Borobudur%2C_Magelang",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Desa Borobudur merupakan ibukota Kecamatan Borobudur dan terdapat objek wisata unggulan nasional yaitu Candi Borobudur tepatnya berada di sebalah selatan ibu kota Kecamatan Borobudur ± 2 km.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Universitas Borobudur",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Prambors",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Puteri Indonesia",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Percandian Batujaya",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 1,
+          "N": 1.64,
+          "M": 1,
+          "ratio": 0,
+          "distinct_sources": 1
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 94,
+        "scores": {
+          "S": 0,
+          "R": 2.64,
+          "N": 0,
+          "M": 2.64,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 5333
+    },
+    {
+      "id": "ID-27",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Gunung Bromo adalah gunung tertinggi di Pulau Jawa.",
+      "label": "Refuted",
+      "items": [
+        {
+          "title": "Gunung Semeru",
+          "url": "https://id.wikipedia.org/wiki/Gunung_Semeru",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Semeru merupakan gunung tertinggi di Pulau Jawa, dengan puncaknya Mahameru pada ketinggian 3.676 meter dari permukaan laut.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Gunung Sumbing (Jawa Tengah)",
+          "url": "https://id.wikipedia.org/wiki/Gunung_Sumbing_(Jawa_Tengah)",
+          "lang": "id",
+          "stance": "refutes",
+          "source_tier": "wikipedia",
+          "rank": 4,
+          "quote": "Gunung Sumbing merupakan gunung tertinggi ketiga di Pulau Jawa setelah Gunung Semeru dan Gunung Slamet.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Gunung Bromo",
+          "url": "https://id.wikipedia.org/wiki/Gunung_Bromo",
+          "lang": "id",
+          "stance": "supports",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Gunung Bromo atau dalam bahasa Tengger dieja \"Brama\", juga disebut Kaldera Tengger, adalah sebuah gunung berapi aktif di Jawa Timur, Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Kereta api Argo Semeru",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 1,
+          "R": 1.63,
+          "N": 0,
+          "M": 2.63,
+          "ratio": 0.38,
+          "distinct_sources": 3
+        },
+        "contested": true
+      },
+      "runB": {
+        "verdict": "Refuted",
+        "confidence": 94,
+        "scores": {
+          "S": 0,
+          "R": 2.63,
+          "N": 0,
+          "M": 2.63,
+          "ratio": 0,
+          "distinct_sources": 3
+        },
+        "contested": false
+      },
+      "latency_ms": 7389
+    },
+    {
+      "id": "ID-28",
+      "lang": "id",
+      "topic": "geografi",
+      "claim": "Ada kota bawah laut di Danau Toba.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "Danau Toba",
+          "url": "https://id.wikipedia.org/wiki/Danau_Toba",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Danau Toba adalah sebuah danau alami berukuran besar di Sumatera Utara dan Indonesia.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Kabupaten Toba",
+          "url": "https://id.wikipedia.org/wiki/Kabupaten_Toba",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Kabupaten Toba merupakan satu dari tujuh kabupaten yang mengelilingi Danau Toba, yaitu danau terluas di Asia Tenggara.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Danau Toba",
+          "reason": "no_verifiable_quote"
+        },
+        {
+          "title": "Danau",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Daftar tempat wisata di Indonesia",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": false,
+      "primary_fetch_via": null,
+      "quote_present": false,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 1.87,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 1.87,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 5010
+    },
+    {
+      "id": "ID-29",
+      "lang": "id",
+      "topic": "kesehatan",
+      "claim": "Makan durian bersamaan dengan minum alkohol bisa menyebabkan kematian.",
+      "label": "Insufficient evidence",
+      "items": [],
+      "dropped_items": [
+        {
+          "title": "Durian",
+          "reason": "no_verifiable_quote"
+        },
+        {
+          "title": "Durian",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Pengepungan di Bukit Duri",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Tempoyak",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Durian Bawor",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Kota Lubuk Linggau",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Bir pletok",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Arak (minuman keras)",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Gizi dan kehamilan",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Neraka dalam Buddhisme",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Wuthering Heights",
+          "reason": "no_matching_sentence"
+        },
+        {
+          "title": "Durian",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": false,
+      "primary_fetch_via": null,
+      "quote_present": false,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 0,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 0,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 10030
+    },
+    {
+      "id": "ID-30",
+      "lang": "id",
+      "topic": "budaya",
+      "claim": "Nyi Roro Kidul adalah ratu gaib yang benar-benar ada dan menguasai Laut Selatan.",
+      "label": "Insufficient evidence",
+      "items": [
+        {
+          "title": "Nyi Roro Kidul",
+          "url": "https://id.wikipedia.org/wiki/Nyi_Roro_Kidul",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 0,
+          "quote": "Nyi Roro Kidul dikenal dengan berbagai nama yang mencerminkan berbagai kisah berbeda dari asal-usulnya, legenda, mitologi, dan kisah turun-temurun.",
+          "quote_verified": true,
+          "quote_location": "dataset-verified",
+          "source": "dataset",
+          "fetch_via": "action-extracts"
+        },
+        {
+          "title": "Nyi Blorong",
+          "url": "https://id.wikipedia.org/wiki/Nyi_Blorong",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 2,
+          "quote": "Ia merupakan panglima terkuat yang dimiliki oleh Kanjeng Ratu Kidul dan sering dianggap sama dengan Nyi Roro Kidul.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        },
+        {
+          "title": "Nyi Roro Kidul (seri televisi 2019)",
+          "url": "https://id.wikipedia.org/wiki/Nyi_Roro_Kidul_(seri_televisi_2019)",
+          "lang": "id",
+          "stance": "neutral",
+          "source_tier": "wikipedia",
+          "rank": 1,
+          "quote": "Nyi Roro Kidul adalah serial televisi Indonesia produksi MNC Pictures dan Genta Buana Paramita yang ditayangkan perdana pada 4 Maret 2019 pukul 20.20 WIB di MNCTV.",
+          "quote_verified": true,
+          "quote_location": "lead",
+          "source": "live-search",
+          "fetch_via": "rest-summary"
+        }
+      ],
+      "dropped_items": [
+        {
+          "title": "Tari Bedaya Ketawang",
+          "reason": "no_matching_sentence"
+        }
+      ],
+      "primary_fetch_ok": true,
+      "primary_fetch_via": "action-extracts",
+      "quote_present": true,
+      "runA": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.64,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "runB": {
+        "verdict": "Insufficient evidence",
+        "confidence": null,
+        "scores": {
+          "S": 0,
+          "R": 0,
+          "N": 2.64,
+          "M": 0,
+          "ratio": null,
+          "distinct_sources": 0
+        },
+        "contested": false
+      },
+      "latency_ms": 5877
+    }
+  ]
+}

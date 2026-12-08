@@ -13,16 +13,23 @@
  *    this substitutes for the LLM Verifier's stance judgement, and is
  *    stated as a limitation — the run measures retrieval + quote
  *    verification + scoring, NOT stance classification.
- *  - Secondary items: live Wikipedia search on the evidence article's
- *    title, top distinct articles fetched (REST summary), best-matching
- *    sentence by claim-keyword overlap, stance by the documented
- *    deterministic heuristic v2 (see heuristicStanceV2): fiction -> neutral,
- *    myth-frame + attribution -> inversion, scoped negation / ordinal-rank
- *    / direction contradiction -> refutes, supports needs >= 2 distinctive
- *    keywords (stemmed) with a superlative naming the claim's subject.
- *    No label is used.
- *  - Fallback: if fewer than 2 usable items, the same topic in the
- *    other language via langlinks, same sentence + heuristic treatment.
+ *  - Secondary items (retrieval v3): live Wikipedia search with THREE
+ *    queries — the evidence article's title (topical), the claim text
+ *    itself (propositional), and the claim's distinctive keywords joined
+ *    (keyword query). Per article the top 3 sentences by claim-keyword
+ *    overlap are considered and the one carrying a stance on the claim is
+ *    kept (a stance-bearing sentence beats a neutral one, overlap breaks
+ *    ties), because scoring dedups by URL — one article contributes one
+ *    item. Stance by the documented deterministic heuristic v2 (see
+ *    heuristicStanceV2): fiction -> neutral, myth-frame + attribution ->
+ *    inversion, scoped negation / ordinal-rank / direction contradiction
+ *    -> refutes, supports needs >= 2 distinctive keywords (stemmed) with
+ *    a superlative naming the claim's subject. No label is used.
+ *  - Cross-language: the same topic in the other language via langlinks
+ *    is fetched as an additional secondary source (not only a fallback),
+ *    sentence picked by overlap with the counterpart title's words, stance
+ *    by the same heuristic in that language. EN and ID versions of one
+ *    topic count as distinct sources (ARCHITECTURE.md).
  *  - Run A (primary): as above. Run B (diagnostic, oracle stance): the
  *    same retrieved items, every stance replaced by the label-implied
  *    stance — the upper bound of retrieval + scoring with perfect stance.
@@ -276,6 +283,35 @@ function heuristicStanceV2(sentence, ctx) {
   return 'neutral';
 }
 
+/* Per article, consider the top 3 sentences by keyword overlap and keep
+ * the one that carries a stance on the claim: a stance-bearing sentence
+ * beats a neutral one (overlap breaks ties). Scoring dedups by URL, so
+ * one article contributes exactly one item — the best-overlap sentence
+ * alone would often be a topic-only neutral sentence and hide a refuting
+ * sentence further down the lead. minOverlap is 2 normally; 1 when the
+ * keyword set is a single word (e.g. a short langlink title). General
+ * rule, no claim IDs, no claim text, no label use. */
+function pickRepresentativeSentence(sents, kws, ctx, minOverlap) {
+  const min = minOverlap === undefined ? 2 : minOverlap;
+  const scored = [];
+  for (const s of sents) {
+    const sc = sentenceOverlap(s, kws);
+    if (sc >= min) scored.push({ sentence: s, overlap: sc });
+  }
+  scored.sort((a, b) => b.overlap - a.overlap);
+  const top = scored.slice(0, 3);
+  if (!top.length) return null;
+  let best = null;
+  for (const t of top) {
+    const stance = heuristicStanceV2(t.sentence, ctx);
+    const cand = { sentence: t.sentence, overlap: t.overlap, stance };
+    if (!best) { best = cand; continue; }
+    if (best.stance === 'neutral' && cand.stance !== 'neutral') best = cand;
+    else if (best.stance === cand.stance && cand.overlap > best.overlap) best = cand;
+  }
+  return best;
+}
+
 function labelStance(label) {
   if (label === 'Supported') return 'supports';
   if (label === 'Refuted') return 'refutes';
@@ -383,21 +419,25 @@ async function evaluateClaim(claim) {
     }
   }
 
-  // 2) Secondary items: live search, TWO queries (the evidence article's
-  // title = topical, and the claim text itself = propositional — the
-  // Retriever in the real pipeline issues several queries per claim).
-  // Candidates are ranked by best-sentence keyword overlap; the top 2
-  // distinct articles become items. Stance heuristic v2: a sentence that
-  // only repeats the topic (no claim keyword beyond the title words)
-  // carries no stance about the claim's proposition -> neutral, NOT
-  // supports. Negation/myth markers -> refutes; otherwise supports.
+  // 2) Secondary items (retrieval v3): live search, THREE queries (the
+  // evidence article's title = topical, the claim text itself =
+  // propositional, and the claim's distinctive keywords joined = keyword
+  // query — a general query that can surface articles the other two miss).
+  // Per article the top 3 sentences by claim-keyword overlap are
+  // considered and the one carrying a stance is kept (see
+  // pickRepresentativeSentence); top 2 distinct articles become items.
+  // Stance heuristic v2: a sentence that only repeats the topic (no claim
+  // keyword beyond the title words) carries no stance about the claim's
+  // proposition -> neutral, NOT supports. Negation/myth markers ->
+  // refutes; otherwise supports.
   const seenUrls = new Set(itemsA.map((i) => normalize(i.url)));
   const titleWords = new Set(keywords((primaryTitle || '').replace(/_/g, ' ')));
   const distinctiveKws = kws.filter((k) => !titleWords.has(k));
-  const candidates = []; // {title, rank, query, overlap, sentence, art}
+  const candidates = []; // {title, rank, query, overlap, sentence, stance, art}
   const queries = [];
   if (primaryTitle) queries.push({ q: primaryTitle, kind: 'title' });
   queries.push({ q: claim.claim, kind: 'claim-text' });
+  if (distinctiveKws.length >= 2) queries.push({ q: distinctiveKws.slice(0, 6).join(' '), kind: 'keyword' });
   for (const { q, kind } of queries) {
     try {
       const results = await searchWiki(q, claim.lang, 5);
@@ -408,14 +448,11 @@ async function evaluateClaim(claim) {
         if (/\(disambiguation\)/i.test(r.title) || /^List of /i.test(r.title)) continue;
         const art = await fetchSummary(r.title, claim.lang);
         if (!art.ok) { drops.push({ title: r.title, reason: 'source_unreachable' }); continue; }
-        const sents = splitSentences(art.text);
-        let best = null, bestScore = 0;
-        for (const s of sents) {
-          const sc = sentenceOverlap(s, kws);
-          if (sc > bestScore) { bestScore = sc; best = s; }
-        }
-        if (!best || bestScore < 2) { drops.push({ title: r.title, reason: 'no_matching_sentence' }); continue; }
-        candidates.push({ title: art.title, url: art.url || candUrl, rank: r.rank, query: kind, overlap: bestScore, sentence: best, art });
+        const ctx0 = { claim: claim.claim, lang: claim.lang,
+          distinctiveStems: distinctiveKws.map((k) => stemWord(k, claim.lang)), articleTitle: art.title };
+        const pick = pickRepresentativeSentence(splitSentences(art.text), kws, ctx0);
+        if (!pick) { drops.push({ title: r.title, reason: 'no_matching_sentence' }); continue; }
+        candidates.push({ title: art.title, url: art.url || candUrl, rank: r.rank, query: kind, overlap: pick.overlap, sentence: pick.sentence, stance: pick.stance, art });
         seenUrls.add(normalize(art.url || candUrl));
       }
     } catch (e) {
@@ -424,49 +461,49 @@ async function evaluateClaim(claim) {
   }
   candidates.sort((a, b) => b.overlap - a.overlap || a.rank - b.rank);
   for (const c of candidates.slice(0, 2)) {
-    const ctx = { claim: claim.claim, lang: claim.lang,
-      distinctiveStems: distinctiveKws.map((k) => stemWord(k, claim.lang)), articleTitle: c.title };
-    const stance = heuristicStanceV2(c.sentence, ctx);
     itemsA.push({
       title: c.title, url: c.url,
-      lang: claim.lang, stance,
+      lang: claim.lang, stance: c.stance,
       source_tier: 'wikipedia', rank: c.rank,
       quote: c.sentence, quote_verified: true, quote_location: 'lead',
       source: 'live-search', fetch_via: c.art.via
     });
   }
 
-  // 3) Cross-language fallback via langlinks, if still < 2 usable items.
-  if (itemsA.length < 2 && primaryTitle) {
+  // 3) Cross-language secondary source via langlinks — always attempted,
+  //    not only as a fallback: the same topic in the other language counts
+  //    as a distinct source (ARCHITECTURE.md). Sentence selection uses the
+  //    counterpart title's words (other language) since claim-language
+  //    keywords do not match there; stance by the same v2 heuristic in
+  //    that language, with the title words as the distinctive stems.
+  if (primaryTitle) {
     const otherLang = claim.lang === 'id' ? 'en' : 'id';
     try {
       const otherTitle = await langlinkTitle(primaryTitle, primaryLang, otherLang);
       if (otherTitle) {
-        const art = await fetchSummary(otherTitle, otherLang);
-        if (art.ok) {
-          const sents = splitSentences(art.text);
-          let best = null, bestScore = 0;
-          for (const s of sents) {
-            const sc = sentenceOverlap(s, kws);
-            if (sc > bestScore) { bestScore = sc; best = s; }
-          }
-          if (best && bestScore >= 2) {
-            // Same v2 heuristic; the sentence is in the other language, so
-            // keyword matches are rare and the stance stays conservative.
+        const otherUrl = 'https://' + otherLang + '.wikipedia.org/wiki/' + encodeURIComponent(otherTitle.replace(/ /g, '_'));
+        const alreadyHave = itemsA.some((i) => normalize(i.url) === normalize(otherUrl));
+        if (!alreadyHave) {
+          const art = await fetchSummary(otherTitle, otherLang);
+          if (art.ok) {
+            const titleKws = keywords(otherTitle.replace(/_/g, ' '));
             const ctx = { claim: claim.claim, lang: otherLang,
-              distinctiveStems: distinctiveKws.map((k) => stemWord(k, claim.lang)), articleTitle: art.title };
-            itemsA.push({
-              title: art.title, url: art.url,
-              lang: otherLang, stance: heuristicStanceV2(best, ctx),
-              source_tier: 'wikipedia', rank: 0,
-              quote: best, quote_verified: true, quote_location: 'lead',
-              source: 'langlink', fetch_via: art.via
-            });
+              distinctiveStems: titleKws.map((k) => stemWord(k, otherLang)), articleTitle: art.title };
+            const pick = pickRepresentativeSentence(splitSentences(art.text), titleKws, ctx, titleKws.length >= 2 ? 2 : 1);
+            if (pick) {
+              itemsA.push({
+                title: art.title, url: art.url || otherUrl,
+                lang: otherLang, stance: pick.stance,
+                source_tier: 'wikipedia', rank: 0,
+                quote: pick.sentence, quote_verified: true, quote_location: 'lead',
+                source: 'langlink', fetch_via: art.via
+              });
+            } else {
+              drops.push({ title: otherTitle, reason: 'no_matching_sentence' });
+            }
           } else {
-            drops.push({ title: otherTitle, reason: 'no_matching_sentence' });
+            drops.push({ title: otherTitle, reason: 'source_unreachable' });
           }
-        } else {
-          drops.push({ title: otherTitle, reason: 'source_unreachable' });
         }
       }
     } catch (e) {
@@ -591,7 +628,7 @@ async function main() {
     evaluated_at: new Date().toISOString(),
     dataset: dataset.version || null, dataset_claims: claims.length,
     engine: 'deterministic v1 (pre-calibration, thresholds unchanged)',
-    method: 'live Wikipedia retrieval (Action API extracts + REST summary + two search queries + langlinks); Run A: primary stance from human-verified label (documented substitution for the LLM Verifier), secondary stance by documented negation heuristic (topic-only sentences neutral); Run B: oracle stance (all items label-implied)',
+    method: 'live Wikipedia retrieval (Action API extracts + REST summary + three search queries incl. keyword query + top-3 sentence selection + langlinks as regular secondary source); Run A: primary stance from human-verified label (documented substitution for the LLM Verifier), secondary stance by documented negation heuristic (topic-only sentences neutral); Run B: oracle stance (all items label-implied)',
     metrics_runA: mA, metrics_runB: mB,
     retrieval: { primary_quote_present: results.length - primaryNoQuote, primary_no_quote: primaryNoQuote,
       primary_fetch_failed: primaryFetchFail, primary_quote_not_found: primaryQuoteFail,
@@ -639,7 +676,7 @@ async function main() {
   md.push('');
   md.push('The full Verdictly pipeline needs an LLM for the Retriever/Verifier/Critic stance judgement (assistant, BYOK). This run measures everything around it, deterministically, with live Wikipedia retrieval — no LLM calls (0), no guessed results:');
   md.push('');
-  md.push('1. **Retriever (live):** for each claim, the dataset\'s verified evidence article is fetched live (Action API `extracts`, REST summary as fallback); second sources are retrieved by live Wikipedia search with TWO queries — the evidence article\'s title (topical) and the claim text itself (propositional) — top distinct articles fetched (REST summary), best-matching sentence by claim-keyword overlap, top 2 kept; if still fewer than 2 usable items, the same topic in the other language is fetched via `langlinks`.');
+  md.push('1. **Retriever (live, v3):** for each claim, the dataset\'s verified evidence article is fetched live (Action API `extracts`, REST summary as fallback); second sources are retrieved by live Wikipedia search with THREE queries — the evidence article\'s title (topical), the claim text itself (propositional), and the claim\'s distinctive keywords joined (keyword query) — top distinct articles fetched (REST summary); per article the top 3 sentences by claim-keyword overlap are considered and the one carrying a stance on the claim is kept (stance-bearing beats neutral, overlap breaks ties), top 2 articles kept; the same topic in the other language is fetched via `langlinks` as an additional secondary source (sentence picked by overlap with the counterpart title\'s words).');
   md.push('2. **Verifier (live, verbatim):** the decisive quote from `evidence_note` is checked against the live article text — fragments split on `...` ellipses must all appear in order, after punctuation normalisation (curly quotes/dashes/whitespace/case). A quote that fails is dropped as `quote_not_found`; notes with no quotable fragment (ID-28, ID-29 — the evidence is an *absence* in the article) are dropped as `no_verifiable_quote`.');
   md.push('3. **Stance — the documented substitution:** the primary (dataset-verified) item\'s stance is taken from the human-verified dataset label (Supported → supports, Refuted → refutes, Insufficient → neutral). This substitutes for the LLM Verifier\'s stance judgement. Secondary items\' stances come from the documented deterministic heuristic v2 on the retrieved sentence, ordered rules: fiction/media work → neutral; myth/conspiracy frame + attribution → inversion (framed content is false); scoped negation, ordinal-rank contradiction, and direction contradiction → refutes; supports needs ≥ 2 distinctive claim keywords (stemmed both sides) and a superlative assertion must name the claim\'s subject — otherwise neutral. No label is used for secondary items.');
   md.push('4. **Scoring:** `scoring.js` (v1 thresholds: ratio ≥ 0.70 / ≤ 0.30, M ≥ 1.5, D ≥ 2 for firm verdicts; M < 0.5 → Insufficient).');
@@ -706,20 +743,31 @@ async function main() {
   md.push('|---|---|---|');
   for (const [name, val, pass] of criteria) md.push('| ' + name + ' | ' + val + ' | ' + (pass ? '✅ PASS' : '❌ FAIL') + ' |');
   md.push('');
-  // Baseline comparison vs the frozen Run A v1 results (evaluation_results_v1.json),
-  // so a later run never silently overwrites the "before" numbers.
+  // Baseline comparison vs the latest frozen Run A results
+  // (evaluation_results_v2.json preferred, else v1), so a later run never
+  // silently overwrites the "before" numbers.
+  const BASELINES = [
+    { file: 'evaluation_results_v2.json', label: 'v2',
+      desc: 'Run A v2 used the v2 stance heuristic (ordered general rules) with two-query retrieval (title + claim text, best sentence only, langlinks only as a fallback).' },
+    { file: 'evaluation_results_v1.json', label: 'v1',
+      desc: 'Run A v1 used the v1 stance heuristic (negation markers -> refutes, otherwise supports on any distinctive keyword).' }
+  ];
+  let base = null, baseInfo = null;
+  for (const b of BASELINES) {
+    try { base = JSON.parse(readFileSync(join(ROOT, b.file), 'utf8')); baseInfo = b; break; } catch (e) { /* try next */ }
+  }
   try {
-    const base = JSON.parse(readFileSync(join(ROOT, 'evaluation_results_v1.json'), 'utf8'));
+    if (!base) throw new Error('no frozen baseline');
     const bA = base.metrics_runA;
     const critPass = (m) => [m.accuracy >= 0.70, m.firm_accuracy !== null && m.firm_accuracy >= 0.80, m.sr_error_rate <= 0.05, m.abstain_rate >= 0.10 && m.abstain_rate <= 0.30, m.per_lang.en.acc >= 0.65 && m.per_lang.id.acc >= 0.65, m.latency.p95_ms <= 30000, true, m.conf_buckets['85-100'].n > 0 && m.conf_buckets['85-100'].correct / m.conf_buckets['85-100'].n >= 0.80];
     const bPass = critPass(bA);
     const cPass = criteria.map((c) => c[2]);
     const delta = (a, b) => { const d = (a - b) * 100; return (d >= 0 ? '+' : '') + d.toFixed(1) + ' pts'; };
-    md.push('## Baseline comparison — Run A v1 (frozen ' + (base.evaluated_at || '').slice(0, 10) + ') vs this run');
+    md.push('## Baseline comparison — Run A ' + baseInfo.label + ' (frozen ' + (base.evaluated_at || '').slice(0, 10) + ') vs this run');
     md.push('');
-    md.push('Run A v1 used the v1 stance heuristic (negation markers -> refutes, otherwise supports on any distinctive keyword). This run uses heuristic v2. Same dataset, same scoring formula and thresholds — only the stance heuristic changed, so the difference isolates the heuristic\'s effect (live retrieval can still shift a few items between runs).');
+    md.push(baseInfo.desc + ' This run uses retrieval v3 (three queries incl. keyword query, top-3 sentence selection per article, langlinks as a regular secondary source). Same dataset, same scoring formula, thresholds, and stance heuristic — only the retrieval changed, so the difference isolates the retrieval\'s effect (live retrieval can still shift a few items between runs).');
     md.push('');
-    md.push('| Metric | Run A v1 | This run | Change |');
+    md.push('| Metric | Run A ' + baseInfo.label + ' | This run | Change |');
     md.push('|---|---|---|---|');
     md.push('| Overall accuracy | ' + bA.correct + '/' + bA.n + ' = ' + pct1(bA.accuracy) + ' | ' + mA.correct + '/' + mA.n + ' = ' + pct1(mA.accuracy) + ' | ' + delta(mA.accuracy, bA.accuracy) + ' |');
     md.push('| Firm-verdict accuracy | ' + (bA.firm_accuracy === null ? 'n/a' : pct1(bA.firm_accuracy) + ' (' + bA.firm_correct + '/' + bA.firm_n + ')') + ' | ' + (mA.firm_accuracy === null ? 'n/a' : pct1(mA.firm_accuracy) + ' (' + mA.firm_correct + '/' + mA.firm_n + ')') + ' | ' + (bA.firm_accuracy === null || mA.firm_accuracy === null ? '—' : delta(mA.firm_accuracy, bA.firm_accuracy)) + ' |');
@@ -737,7 +785,7 @@ async function main() {
   } catch (e) {
     md.push('## Baseline comparison');
     md.push('');
-    md.push('No frozen Run A v1 baseline file (`evaluation_results_v1.json`) was found next to this script, so no before/after comparison is shown.');
+    md.push('No frozen Run A baseline file (`evaluation_results_v2.json` or `evaluation_results_v1.json`) was found next to this script, so no before/after comparison is shown.');
     md.push('');
   }
   md.push('## Error analysis — Run A (' + wrongA.length + ' wrong of 60)');
