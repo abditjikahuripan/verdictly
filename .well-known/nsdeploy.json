@@ -1,0 +1,27 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "fact_check",
+        "factcheck_front"
+      ],
+      "front_man": "factcheck_front",
+      "network": "fact_check",
+      "url": "fact_check"
+    },
+    {
+      "aliases": [
+        "source_library",
+        "source_library_front"
+      ],
+      "front_man": "source_library_front",
+      "network": "source_library",
+      "url": "source_library"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

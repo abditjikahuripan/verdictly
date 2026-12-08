@@ -7,32 +7,80 @@
 - **Submit deadline:** 11 Jan 2027 23:00 WIB · **Target submit:** 10 Jan 2027
 - **Winners:** ~19 Jan 2027 23:00 WIB
 - **Spec:** Open Agentic Web MVP Profile 0.3 (see `../SPEC_STUDY.md`)
-- **Status:** Phase 2 — base site (deterministic path, no LLM yet). Phase 3 (19–24 Dec) adds the official agentify-website runtime + assistant.
+- **Status:** Phase 3 — agentified (completed 8 Dec 2026, pulled forward from 19–24 Dec). The official agentify-website runtime is in place, the assistant is live on the page, and all validations are green (see below).
+- **Live site:** https://abditjikahuripan.github.io/verdictly/
 
 ## Run it locally
 
 ```bash
-# Any static server works. Example:
-python3 -m http.server 8000
-# then open http://127.0.0.1:8000/
+# From this folder, with the skill's own server (sends the CORS headers a host must send):
+node /tmp/agentic-web/skills/agentify-website/scripts/serve_site.mjs . --port 8080
+# then open http://127.0.0.1:8080/
 ```
 
 No build step, no backend, no key. To run the tests:
 
 ```bash
-node --test tests/scoring.test.mjs tests/e2e.test.mjs
+node --test tests/scoring.test.mjs tests/e2e.test.mjs tests/agentified.test.mjs
 node tests/validate_manifest.mjs
 ```
 
-## What works now (phase 2)
+To rebuild the generated network files after editing a `.hocon` source or the manifest:
 
-- **Deterministic check:** type one of the 6 verified example claims (or its dataset id, e.g. `EN-03`) and the page runs Retriever → Verifier → Critic → Scoring Engine, then shows the verdict, confidence (firm verdicts only), the raw scores (S/R/M/ratio/D), evidence cards with verbatim quotes + source links, folded neutral evidence, and what is still unknown.
-- **Honest refusal:** a claim that is not in the verified example set gets **no verdict** — the page shows what live Wikipedia retrieval found and explains that a live verdict needs the agent network (phase 3). Verdictly never guesses.
+```bash
+node /tmp/agentic-web/skills/agentify-website/scripts/build_network.mjs fact_check.hocon --manifest agent-manifest.json
+# source_library needs a temporary manifest copy with that network first (see PROGRESS.md);
+# then rebuild fact_check so the discovery files and bridge point at it again.
+node /tmp/agentic-web/skills/agentify-website/scripts/build_network.mjs fact_check.hocon --manifest agent-manifest.json --check
+```
+
+Never hand-edit the generated files (`*.network.json`, `agent-mcp.json`, `.well-known/`, `bridge/action-bridge.html`, `bridge/agent-manifest.json`) — edit the `.hocon` sources and rebuild.
+
+## What works now (phase 3, agentified)
+
+- **Assistant on the page ("Ask Verdictly"):** the visitor chats with the `factcheck_front` agent, which delegates retrieval to `retriever`, stance + quote verification to `verifier`, and adversarial challenge to `critic`, then scores the verified evidence with the deterministic engine and presents the verdict with evidence cards. The assistant explains; it never decides.
+- **Deterministic check:** type one of the 6 verified example claims (or its dataset id, e.g. `EN-03`) and the page runs Retriever → Verifier → Critic → Scoring Engine, then shows the verdict, confidence (firm verdicts only), the raw scores (S/R/M/ratio/D), evidence cards with verbatim quotes + source links, folded neutral evidence, and what is still unknown. Works with no key at all.
+- **Honest refusal:** a claim that is not in the verified example set gets **no verdict** — the page shows what live Wikipedia retrieval found and explains that a live verdict needs the assistant and your own LLM key (BYOK). Verdictly never guesses.
 - **Live Wikipedia retrieval demo:** search any topic against the real Wikipedia API (no key) — results only, no verdict.
 - **History + share card:** save checks to browser localStorage (undoable by deleting), copy a text result card.
-- **BYOK settings:** router base URL, model, and key stored in this browser only (localStorage, origin-scoped). The key is never put in a URL, manifest, network definition, prompt, or peer request, and never sent to a peer site. **In this phase no LLM call is made at all.**
-- **Public spec files:** `agent-manifest.json` (2 networks), `fact_check.network.json` (4 agents), `source_library.network.json` (peer network on the same site), `links.json` (peer link map).
-- **Minimal runtime stub** (`runtime.js`): loads + validates the manifest and networks before any model call, runs the agent loop locally with bounded steps, resolves peer calls through `links.json` with exact-name matching, requires consent for third-party origins (denied by default), and logs every step to the on-page runtime log. LLM calls fail closed with a clear setup error until phase 3.
+- **BYOK inference:** the assistant runs on an LLM of the visitor's choice. The visitor adds their provider key in the assistant's own settings panel (default router `https://api.otari.ai/api/v1`, default model `alibaba/qwen3.8-flash`). The key is stored in this browser only and is **never** put in a URL, a manifest, a network definition, a prompt, or a peer request, and never sent to a peer site. Without a key the assistant cannot answer; the deterministic check above still works.
+- **Your messages go to your provider:** when you chat with the assistant, your messages and this page's data go to the LLM provider you chose in the settings. To remove your setup: delete the key in the settings panel, then close the tab. Nothing is kept on any server.
+- **Peer network on this same site:** the `fact_check` network calls `source_library` (https://abditjikahuripan.github.io/verdictly/source_library) by its full network URL to list the verified example claims — a real peer call with a consent card for third-party origins (same-origin calls need none; other origins are denied by default under the closed peer policy). The key is never sent to a peer.
+- **Bridge (shared reads):** `bridge/bridge-actions.js` shares 5 read actions (`search_wikipedia`, `fetch_article`, `verify_quote`, `score_claim`, `list_examples`) with any caller origin (`*`) — each returns only facts the public page already shows. `save_check` (personal history) and `share_result` are never shared. No write is ever shared.
+- **Public spec files:** `agent-manifest.json` (2 networks), `fact_check.network.json` (4 agents), `source_library.network.json` (2 agents), `links.json` (peer link map), `agent-mcp.json`, `.well-known/nsdeploy.json` + `nsdeploy-agent.json`, `bridge/action-bridge.html` + `bridge/agent-manifest.json`. Sources: `fact_check.hocon`, `source_library.hocon`.
+- **No site tools for other sites:** Verdictly's `website_*` tools work only on this site. Another agent site can call this site's networks through the bridge reads above, but it cannot drive this page's actions or read the visitor's history.
+
+## Files
+
+```
+index.html / styles.css / main.js        page (claim check, live demo, history)
+app.js / scoring.js                      page logic + deterministic scoring engine (ES modules)
+site-actions.js                          8 page actions (get_site_state, search_wikipedia,
+                                         fetch_article, verify_quote, score_claim,
+                                         list_examples, save_check, share_result)
+site.js                                  assistant mount (greeting, consent card, dialogs)
+agent-manifest.json / links.json         manifest + peer link map
+fact_check.hocon / source_library.hocon  network sources (edit these, then rebuild)
+fact_check.network.json                  generated: 4 agents
+source_library.network.json              generated: 2 agents (peer network)
+agent-mcp.json / .well-known/            generated discovery files
+bridge/action-bridge.html                generated bridge frame
+bridge/agent-manifest.json               generated bridge manifest
+bridge/bridge-actions.js                 5 shared read actions
+runtime/                                 official agentify-website runtime (copied unchanged)
+data/claims_examples.json                6 seed claims with verified quotes
+tests/                                   scoring, e2e, agentified tests + manifest validator
+```
+
+## Validation (8 Dec 2026, all green)
+
+- `node --test tests/scoring.test.mjs tests/e2e.test.mjs tests/agentified.test.mjs` — **31/31 pass** (14 scoring, 6 e2e, 11 agentified). Each model call sends 6,784 chars of system prompt + 8,036 of tool definitions, under the 16,000 budget.
+- `node tests/validate_manifest.mjs` — **0 errors, 0 warnings**.
+- `node --check` on all 10 JS files — pass. All JSON files parse.
+- `build_network.mjs fact_check.hocon --manifest agent-manifest.json --check` — generated files up to date, no warnings. (One warning appeared only during the temporary `source_library` build — `allowed_peers` with no peer call in that network — and is gone in the final build; see PROGRESS.md.)
+- Static serve (`serve_site.mjs`) — **24/24 public files HTTP 200**, manifest served as `application/json`.
+- `check_partner.mjs http://127.0.0.1:8901/source_library` — **OK**: the peer network can be called from other sites.
+- Official spec repo re-checked 8 Dec 2026: HEAD still `7fe6586` (8 Dec 01:04 -0800); **no official submission validation script exists yet** — recheck before submitting.
 
 ## The scoring engine (deterministic v1)
 
@@ -43,20 +91,26 @@ Ported from the Veriklaim scoring v1 design (`../machine-age-bukti/ARCHITECTURE.
 - `M < 0.5` → Not enough evidence · `ratio ≥ 0.70, M ≥ 1.5, D ≥ 2` → Supported · `ratio ≤ 0.30, M ≥ 1.5, D ≥ 2` → Refuted · otherwise → Not enough evidence
 - Confidence 50–100 only for firm verdicts. Thresholds are pre-calibration defaults — they change only after labelled evaluation.
 
-**Verified by tests:** both worked examples from the architecture doc reproduce exactly (Great Wall: S=0.50, R=1.77, M=2.27, ratio=0.22 → Refuted, confidence 71), and the engine reproduces the dataset label for all 6 seed examples (20/20 tests pass).
+**Verified by tests:** both worked examples from the architecture doc reproduce exactly (Great Wall: S=0.50, R=1.77, M=2.27, ratio=0.22 → Refuted, confidence 71), and the engine reproduces the dataset label for all 6 seed examples.
 
 ## Seed examples
 
 `data/claims_examples.json` — 6 claims (3 EN + 3 ID; 2 Supported, 2 Refuted, 2 Insufficient evidence), each with 2 distinct-source evidence items. **Every quote was read verbatim from the live Wikipedia article on 2026-12-08** (Action API extracts / REST summary); quotes are exact substrings, max 280 chars. Nothing was invented or paraphrased. The full 60-claim labelled dataset lives in the separate Veriklaim (MACHINE AGE) preparation folder — this site only ships these 6 as seed examples.
 
+## Limits
+
+- Live verdicts for arbitrary claims need the assistant + the visitor's own LLM key (BYOK); without a key the assistant cannot answer and the page honestly refuses a verdict.
+- Evidence comes from Wikipedia only; claims with no findable Wikipedia source cannot be checked.
+- The bridge shares reads only — no other site can save to the visitor's history or change anything on this page.
+- No official submission validation script exists yet (recheck before submitting); the 7 interoperability checks in MVP 0.3 §6 were verified by the local tests above instead.
+- The free Otari credits for the first 100 registrants are exhausted — BYOK is the only inference path.
+
 ## What is NOT done yet
 
-- LLM assistant + official agentify-website runtime copy (phase 3, 19–24 Dec — includes `build_network.mjs` rebuild of the manifest/network files, `agent-mcp.json`, `.well-known/`, `bridge/`)
-- Live verdicts for arbitrary claims (needs the agent network + a visitor key)
-- GitHub Pages deploy + CORS header verification (planned 25–27 Dec)
+- Live verdicts for arbitrary claims (needs the agent network + a visitor key — the network is ready; the key is the visitor's)
 - Evaluation numbers on the 60-claim dataset (5–7 Jan)
 - Demo video <2 min with human narration (Abdi, 5–8 Jan) + screenshots
-- Final name check: **Verdictly** was chosen 8 Dec 2026 after search showed TruthLens, ClaimCheck, FactLens, and ClaimScope are all taken by other fact-check products; Verdictly is clean. Planned repo: `verdictly`.
+- Final name check: **Verdictly** was chosen 8 Dec 2026 after search showed TruthLens, ClaimCheck, FactLens, and ClaimScope are all taken by other fact-check products; Verdictly is clean.
 
 ## Separation from Veriklaim (MACHINE AGE)
 

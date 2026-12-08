@@ -27,13 +27,67 @@
 - Live Wikipedia calls from the *browser* (CORS with `origin=*`) are **not yet verified** — needs a real browser check (parent agent).
 
 ### What is NOT done / not verified
-- [ ] **Real-browser render + click-through** (page load, example chip → verdict card, live search, BYOK save/delete, history save/delete). Logic is tested in Node; the DOM wiring is not yet verified in a browser. Needs a parent-agent browser task.
-- [ ] Live Wikipedia fetch from the browser (CORS) — code uses `origin=*`; unverified in a browser.
-- [ ] Phase 3 agentify (19–24 Dec): copy official `agentify-website/runtime/`, write `.hocon` sources, rebuild with `build_network.mjs` (generates `agent-mcp.json`, `.well-known/`, `bridge/`), mount the assistant, read `references/network_design.md`, `site_actions.md`, `bundle_and_hosting.md`, `linking.md` + full HOCON reference first. The phase-2 manifest/network JSON files are **drafts** and will be replaced by the build output — do not hand-edit generated files.
-- [ ] GitHub Pages deploy + `Access-Control-Allow-Origin` header verification with curl (25–27 Dec). `python3 -m http.server` sends **no** CORS headers — do not use it as the deploy check.
-- [ ] GitHub repo `verdictly` (public) — parent agent via browser; needs Abdi's GitHub login (the draft-duel repo task hit a rejected saved login on 8 Dec — same care needed here).
+- [x] **Real-browser render + click-through** — CLOSED 8 Dec 2026 17:10–17:12 WIB (see section below).
+- [x] Phase 3 agentify — DONE 8 Dec 2026 (pulled forward from 19–24 Dec; see "Phase 3" section below).
+- [x] GitHub Pages deploy + `Access-Control-Allow-Origin` header verification — DONE 8 Dec 2026 (both sites serve `Access-Control-Allow-Origin: *`; Verdictly manifest `application/json`).
+- [x] GitHub repo `verdictly` (public) — created 8 Dec 2026, Pages live at https://abditjikahuripan.github.io/verdictly/.
 - [ ] Evaluation on the 60-claim dataset (5–7 Jan) — honest numbers in README; thresholds change only with data.
 - [ ] Demo video <2 min, human narration by Abdi (5–8 Jan, one session with the Cloud9 video) + screenshots.
 - [ ] Re-check the official spec repo before submit (validation script may have appeared; spec may have changed since 8 Dec).
 - [ ] Final licence decision at repo creation (MIT in scaffold vs Apache-2.0 suggested in BUILD_PLAN.md).
 - [ ] Otari free credits: **already gone** (4,245 registrants at registration; limit was the first 100). BYOK is the only inference path — do not promise Otari credits anywhere.
+
+## Real-browser verification — 2026-12-08 17:10–17:12 WIB (CLOSED)
+Live site https://abditjikahuripan.github.io/verdictly/ playtested end-to-end in cloud browser. Example chip EN-03 (Apollo 11) → verdict card "Supported — 81% confidence" with 2 Wikipedia evidence items, both "quote verified ✓". Live Wikipedia search "Borobudur" returned 5 real results. Save/delete history works; test entry deleted afterwards. No visual or functional bugs. By design: Assistant section disabled until phase 3 (19–24 Dec); live search is demo — no verdict.
+
+## Phase 3 — agentify: DONE 8 Dec 2026 (pulled forward from 19–24 Dec)
+
+### Official spec repo re-check (8 Dec 2026 evening)
+- Correct repo is `cognizant-ai-labs/agentic-web` (with an "s"); `cognizant-ai-lab/agentic-web` does not exist.
+- Latest commit `7fe6586` (2026-12-08 01:04 -0800 = 16:04 WIB), after the study snapshot `e56bedd`. Changes since `e56bedd`: runtime `engine.js`/`runner.js` (consent-limits PR #154, cycle-check subpath PR #159), `references/linking.md`, `SKILL.md` minus one line, new tests `consent-limits.test.mjs` + `cycle-check.test.mjs`, docs/directory additions.
+- The MVP spec file `docs/worldwide_agentic_web_mvp_spec.md` is UNCHANGED since `e56bedd` (518 lines — the study's "923 lines" figure was wrong; likewise "500 lines" for SKILL.md was wrong, current SKILL.md is 268 lines).
+- **No official submission validation script exists yet** — README still says "A validation script will be in this repo before the challenge deadline." Re-checked via `git ls-remote` on 8 Dec evening: HEAD still `7fe6586`. Recheck before submit.
+- References read in full this phase: `references/network_design.md`, `site_actions.md`, `bundle_and_hosting.md`, `linking.md`, `runtime/README.md` (protocol name is `nsdeploy`; runtime is nsdeploy at commit `53a787c` 2026-11-11 plus skill edits), templates `network.hocon`, `agent-manifest.json`, `links.json`, `site-actions.js`, `site.js`, `assistant-section.html`, `assistant.css`, `bridge/bridge-actions.js`, `bridge/action-bridge.html`, `bridge/write-window.js`, `templates/tests/agentified.test.mjs` (942 lines).
+
+### Key decisions
+- **Bridge reads use `callerOrigins: ["*"]`** for the 5 shared reads only (`search_wikipedia`, `fetch_article`, `verify_quote`, `score_claim`, `list_examples`): each returns only facts the public page already shows (Wikipedia articles, deterministic scores from public evidence, public example claims) — the skill's suggested `*` case. `save_check` (personal history) and `share_result` (clipboard) are NOT shared. Writes never use `*`. If the owner later prefers exact origins, change `EVERY_SITE` in `bridge/bridge-actions.js` and rebuild.
+- **Two-network build procedure** (the build script is single-network: `checkManifest` requires `manifest.networks[0]` to be the network being built, `agent_mcp.network` to equal it, and `linking.exports` to contain it): (1) build `fact_check` with the real manifest → writes `fact_check.network.json`, discovery files, `bridge/`; (2) build `source_library` with a temporary manifest copy `agent-manifest.source_library.json` (networks reordered `[source_library, fact_check]`, `agent_mcp.network/front_man=source_library`), then delete the temp manifest; (3) rebuild `fact_check` to restore discovery files + bridge to `fact_check`. A `--check` for `source_library` needs the temp manifest again — a build-tool limitation, not a site problem.
+- **Partner named by full network URL, never a link slot** (`verdictly_source_library` tool name, derived from the URL path). `links.json` has no link slots (empty per-network maps).
+- **No irreversible actions**: `save_check` is `write` (undoable by deleting the history entry), so `site.js` has `DIALOGS = {}` and `reviewDetails()` returns `{}`; the irreversible tests from the template were removed.
+- **Action schemas are slim by necessity**: the runtime rejects any argument key not listed in the schema, and every tool definition counts toward the 16,000-char per-model-call budget. `save_check`/`share_result` take only the result fields their page functions actually consume (`matched`, `claim`, `seed_id`, `lang`, `verdict`, `confidence`, `scores{S,R,M,distinct_sources}`); nullable `confidence` is omitted when null. Per-field descriptions inside schemas were dropped (field names + enums carry the meaning); action-level descriptions stay.
+- **Tests stub the same browser globals as e2e** (`localStorage`, `navigator`, `fetch` serving only the seed file) and set `globalThis.VerdictlyScoring` via `require('../scoring.js')` before importing `app.js` — scoring.js is UMD and loads as CommonJS under Node's module-syntax detection, so its side-effect import does NOT set the global in Node (in the browser it does, via `self`).
+
+### What changed
+- `runtime/` copied unchanged from the skill; old phase-2 stub `runtime.js` **deleted**.
+- `app.js` + `main.js` rewritten as ES modules (logic unchanged, except the unmatched-claim note now says a live check needs the assistant + the visitor's own key, and `shareResult` guards `navigator` existence).
+- `site-actions.js` rewritten from the template: 8 actions (`get_site_state`, `search_wikipedia`, `fetch_article`, `verify_quote`, `score_claim`, `list_examples`, `save_check`, `share_result`).
+- `bridge/bridge-actions.js` created: 5 shared reads, `callerOrigins: ["*"]`.
+- `fact_check.hocon` (4 agents) + `source_library.hocon` (2 agents) written from `templates/network.hocon`; template grounding/partner/cruse rules copied verbatim (only the TODO cannot-do line replaced, and `website_<read_action>` → `website_list_examples`).
+- `agent-manifest.json` rewritten from the template (2 networks, `llm_router` Otari, closed peer policy with `allowed_peers: ["https://abditjikahuripan.github.io"]`, `agent_mcp` → `fact_check`/`factcheck_front`, theme `#1d4ed8`); `links.json` rewritten (no link slots).
+- `index.html`: assistant placeholder + own BYOK settings + stub runtime-log sections replaced by the template mount (`#assistant-status`, `#agent-app` with header/chat/agents/settings slots); script tags are now `<script type="module" src="main.js">` + `site.js` only.
+- `styles.css`: `assistant.css` appended with the Verdictly palette; unused `.assistant-placeholder` / `.runtime-log` rules removed.
+- `site.js` written from the template (`GREETING` filled, `DIALOGS = {}`, no `App` import).
+- Tests: `tests/agentified.test.mjs` (11 tests, adapted from the template), `tests/validate_manifest.mjs` rewritten for the phase-3 manifest shape, `tests/e2e.test.mjs` loads `app.js` via dynamic `import` now. Test stubs copied verbatim into `tests/` (`stub_document.mjs`, `stub_element.mjs`, `stub_option.mjs`, `stub_dialog.mjs`, `scripted_model.mjs`).
+- `README.md` rewritten for phase 3 (run command, file list, assistant data note + delete-key steps, peer-network section, exact test commands + results, limits).
+
+### Bugs found + fixed during phase 3
+1. `index.html` mangled by two overlapping edits (duplicated "How it works" opening, footer lost) — rewrote the whole file cleanly from the known-good content.
+2. Runtime `checkSchema` rejects object schemas without `properties` — `save_check`/`share_result` result schemas were bare `{type: "object"}`; fixed by writing the full (then slimmed) result schema.
+3. `e2e.test.mjs` lost its `require('../scoring.js')` global assignment when switching to dynamic import — restored it (see the UMD note above).
+4. Runtime `validateData` rejects any key not in the schema — `score_claim` evidence items needed all seed fields (`lang`, `quote_location`, `quote_verified`, `verified_at`, `weight`), not just the 6 first written; fixed in page + bridge schemas.
+5. Per-call budget blown (25,403 chars vs 16,000) by the duplicated full result schema — fixed by slimming the result schema to consumed fields + dropping per-field descriptions (now 6,784 prompt + 8,036 tools = 14,820).
+6. `validate_manifest.mjs` looked for `name + ':'` in `site-actions.js`, but actions are declared as `name: "<name>"` strings — fixed to match the quoted name.
+
+### Verification results (8 Dec 2026, VM — all green)
+- `node --test tests/scoring.test.mjs tests/e2e.test.mjs tests/agentified.test.mjs` — **31/31 pass** (14 scoring + 6 e2e + 11 agentified; phase-2 baseline was 20/20, still passing).
+- `node tests/validate_manifest.mjs` — **0 errors, 0 warnings**.
+- `node --check` on all 10 JS files — pass. All JSON files parse.
+- `build_network.mjs fact_check.hocon --manifest agent-manifest.json --check` — generated files up to date, no warnings. Instruction sizes: factcheck_front 4,735; retriever 2,487; verifier 2,523; critic 2,558; source_library_front 3,458; list_examples 2,387 — all under the 5,000 budget.
+- Static serve (`serve_site.mjs`, port 8901) — **24/24 public files HTTP 200**, manifest `application/json`.
+- `check_partner.mjs http://127.0.0.1:8901/source_library` — **OK**: the peer network can be called from other sites.
+- One warning appeared only during the temporary `source_library` build ("allowed_peers lists https://abditjikahuripan.github.io, but no agent calls a network or MCP server there") — expected: that network calls no peer; the warning is gone in the final `fact_check` build.
+
+### Still to verify in a real browser (parent agent)
+- The assistant mount renders, the settings panel accepts a key, and a chat turn runs against a real provider (needs Abdi's own low-limit key — never in chat or public files).
+- The peer call `fact_check` → `source_library` works end-to-end in the browser (consent card behaviour for third-party origins cannot be tested in Node).
+- No live-browser re-check of the deterministic path was needed (unchanged logic, still 20/20 in Node + already playtested 17:10 WIB), but the final live site should be eyeballed once after deploy.

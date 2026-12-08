@@ -1,166 +1,308 @@
-/* Verdictly — registered site actions (website_* tools).
- *
- * Each action wraps one App.page operation. The runtime offers them to the
- * model as tools named website_<action>. Arguments are validated against the
- * JSON Schema before the handler runs; write/irreversible actions would
- * require a browser confirmation first (none of the current actions is
- * irreversible — save_check is undoable by deleting the history entry).
- * Business rules stay in app.js / scoring.js, never in instructions.
+// Registers Verdictly's operations with the agent runtime.
+// agent-manifest.json loads this module through "actions.module". Only the names in
+// "actions.agentTools" become model tools, called website_<name>.
+//
+// Each action wraps a function the page already uses, so the assistant and the manual
+// UI share one set of rules. The runtime validates arguments against inputSchema before
+// execute runs. "read" and "write" tools run without a dialog; only "irreversible"
+// actions ask the visitor first — this site has none (save_check is undoable by
+// deleting the history entry). Business rules stay in app.js / scoring.js, never in
+// agent instructions.
+// Import the page script by the same URL the page uses (no ?v= query), or the actions
+// get a second, separate copy of the page state.
+import { App } from "./app.js";
+
+/**
+ * Describes the site's operations as actions the agents can call.
  */
-(function (root) {
-  'use strict';
+class SiteActions {
+  /**
+   * Register every site action with the runtime.
+   *
+   * :param actions: The runtime registry facade with a register(definition) method.
+   */
+  static registerActions(actions) {
+    actions.register(SiteActions.getSiteStateAction());
+    actions.register(SiteActions.searchWikipediaAction());
+    actions.register(SiteActions.fetchArticleAction());
+    actions.register(SiteActions.verifyQuoteAction());
+    actions.register(SiteActions.scoreClaimAction());
+    actions.register(SiteActions.listExamplesAction());
+    actions.register(SiteActions.saveCheckAction());
+    actions.register(SiteActions.shareResultAction());
+  }
 
-  function needString(args, field) {
-    if (!args || typeof args[field] !== 'string' || args[field].trim() === '') {
-      return { ok: false, reason: 'missing or invalid argument: ' + field };
+  static getSiteStateAction() {
+    return {
+      name: "get_site_state",
+      description: "Read this page's current state: the latest check result (or none) and the visitor's saved check history. Call it before answering about a result or the history, and again in each turn that needs it: the visitor can also use the page. Changes nothing.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        properties: {},
+        additionalProperties: false,
+      },
+      execute: SiteActions.getSiteState,
+    };
+  }
+
+  static getSiteState() {
+    return App.page.getState();
+  }
+
+  static searchWikipediaAction() {
+    return {
+      name: "search_wikipedia",
+      description: "Search Wikipedia (English or Indonesian) for articles relevant to a claim or topic. Returns up to 5 results with title, URL and snippet. Call it first when you need evidence for a claim, before fetch_article. Live call to the public Wikipedia API; no key needed.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["query"],
+        properties: {
+          query: {
+            type: "string",
+            minLength: 1,
+            maxLength: 500,
+          },
+          lang: {
+            type: "string",
+            enum: ["en", "id"],
+            default: "en",
+          },
+        },
+      },
+      execute: SiteActions.searchWikipedia,
+    };
+  }
+
+  static async searchWikipedia(args) {
+    try {
+      const results = await App.page.searchWikipediaLive(args.query, args.lang || "en");
+      return { ok: true, results };
+    } catch (e) {
+      return { ok: false, reason: String((e && e.message) || e) };
     }
-    return null;
   }
 
-  var actions = {
-    search_wikipedia: {
-      description: 'Search Wikipedia (EN + ID) for articles relevant to a claim or topic.',
-      effect: 'read',
-      parameters: {
-        type: 'object',
+  static fetchArticleAction() {
+    return {
+      name: "fetch_article",
+      description: "Fetch an article's summary text from Wikipedia by title and language. Call it with a title from website_search_wikipedia. Returns title, URL and extract. Changes nothing.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["title"],
         properties: {
-          query: { type: 'string', description: 'Search query.' },
-          lang: { type: 'string', enum: ['en', 'id'], description: 'Wikipedia language.' }
+          title: {
+            type: "string",
+            minLength: 1,
+            maxLength: 200,
+          },
+          lang: {
+            type: "string",
+            enum: ["en", "id"],
+            default: "en",
+          },
         },
-        required: ['query']
       },
-      handler: function (args) {
-        var err = needString(args, 'query');
-        if (err) return Promise.resolve(err);
-        return root.VerdictlyApp.page.searchWikipediaLive(args.query, args.lang || 'en')
-          .then(function (results) { return { ok: true, results: results }; })
-          .catch(function (e) { return { ok: false, reason: String(e && e.message || e) }; });
-      }
-    },
+      execute: SiteActions.fetchArticle,
+    };
+  }
 
-    fetch_article: {
-      description: 'Fetch article text (summary extract) from Wikipedia.',
-      effect: 'read',
-      parameters: {
-        type: 'object',
-        properties: {
-          title: { type: 'string', description: 'Article title.' },
-          lang: { type: 'string', enum: ['en', 'id'], description: 'Wikipedia language.' }
-        },
-        required: ['title']
-      },
-      handler: function (args) {
-        var err = needString(args, 'title');
-        if (err) return Promise.resolve(err);
-        return root.VerdictlyApp.page.fetchArticleLive(args.title, args.lang || 'en')
-          .then(function (article) { return { ok: true, article: article }; })
-          .catch(function (e) { return { ok: false, reason: String(e && e.message || e) }; });
-      }
-    },
-
-    verify_quote: {
-      description: 'Check whether a quote appears verbatim (whitespace-normalised) in the article text. Failing quotes are discarded.',
-      effect: 'read',
-      parameters: {
-        type: 'object',
-        properties: {
-          quote: { type: 'string', description: 'Quote to verify (max 280 characters).' },
-          article_text: { type: 'string', description: 'Full article text to search in.' }
-        },
-        required: ['quote', 'article_text']
-      },
-      handler: function (args) {
-        var err = needString(args, 'quote') || needString(args, 'article_text');
-        if (err) return Promise.resolve(err);
-        if (args.quote.length > 280) return Promise.resolve({ ok: false, reason: 'quote longer than 280 characters' });
-        var norm = function (s) { return s.replace(/\s+/g, ' ').trim(); };
-        var found = norm(args.article_text).indexOf(norm(args.quote)) !== -1;
-        return Promise.resolve(found
-          ? { ok: true, verified: true }
-          : { ok: true, verified: false, reason: 'quote_not_found' });
-      }
-    },
-
-    score_claim: {
-      description: 'Compute the deterministic verdict from verified evidence items.',
-      effect: 'read',
-      parameters: {
-        type: 'object',
-        properties: {
-          evidence: { type: 'array', description: 'Verified evidence items (stance, source_tier, rank, url, quote).', items: { type: 'object' } }
-        },
-        required: ['evidence']
-      },
-      handler: function (args) {
-        if (!args || !Array.isArray(args.evidence)) return Promise.resolve({ ok: false, reason: 'evidence must be an array' });
-        var result = root.VerdictlyScoring.scoreEvidence(args.evidence);
-        return Promise.resolve({ ok: true, result: result });
-      }
-    },
-
-    save_check: {
-      description: 'Save a check result to the visitor\'s local history (browser localStorage). Undoable by deleting the entry.',
-      effect: 'write',
-      parameters: {
-        type: 'object',
-        properties: {
-          result: { type: 'object', description: 'The check result object to save.' }
-        },
-        required: ['result']
-      },
-      handler: function (args) {
-        return Promise.resolve(root.VerdictlyApp.page.saveCheck(args && args.result));
-      }
-    },
-
-    share_result: {
-      description: 'Generate a shareable text card of the verdict + top evidence.',
-      effect: 'read',
-      parameters: {
-        type: 'object',
-        properties: {
-          result: { type: 'object', description: 'The check result object to share.' }
-        },
-        required: ['result']
-      },
-      handler: function (args) {
-        return Promise.resolve(root.VerdictlyApp.page.shareResult(args && args.result));
-      }
+  static async fetchArticle(args) {
+    try {
+      const article = await App.page.fetchArticleLive(args.title, args.lang || "en");
+      return { ok: true, article };
+    } catch (e) {
+      return { ok: false, reason: String((e && e.message) || e) };
     }
-  };
-
-  /* Validate arguments against the declared JSON Schema (minimal subset:
-   * required fields + string types + enums). The runtime refuses to dispatch
-   * a call that fails validation (fail closed, MVP 0.3 §3.1). */
-  function validateArgs(action, args) {
-    var schema = action.parameters || {};
-    var a = args || {};
-    (schema.required || []).forEach(function (field) {
-      if (a[field] === undefined || a[field] === null || a[field] === '') {
-        throw new Error('missing required argument: ' + field);
-      }
-    });
-    Object.keys(schema.properties || {}).forEach(function (field) {
-      if (a[field] === undefined) return;
-      var prop = schema.properties[field];
-      if (prop.type === 'string' && typeof a[field] !== 'string') throw new Error('argument ' + field + ' must be a string');
-      if (prop.type === 'array' && !Array.isArray(a[field])) throw new Error('argument ' + field + ' must be an array');
-      if (prop.enum && prop.enum.indexOf(a[field]) === -1) throw new Error('argument ' + field + ' must be one of: ' + prop.enum.join(', '));
-    });
   }
 
-  function dispatch(name, args) {
-    var action = actions[name];
-    if (!action) return Promise.resolve({ ok: false, reason: 'unknown action: ' + name });
-    try { validateArgs(action, args); }
-    catch (e) { return Promise.resolve({ ok: false, reason: String(e.message) }); }
-    return Promise.resolve().then(function () { return action.handler(args || {}); });
+  static verifyQuoteAction() {
+    return {
+      name: "verify_quote",
+      description: "Check whether a quote appears verbatim (whitespace-normalised) in article text. Call it with the quote and the article text from website_fetch_article before using any quote as evidence. Returns verified true/false; a failed quote must be discarded, never used.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["quote", "article_text"],
+        properties: {
+          quote: {
+            type: "string",
+            minLength: 1,
+            maxLength: 280,
+          },
+          article_text: {
+            type: "string",
+            minLength: 1,
+            maxLength: 20000,
+          },
+        },
+      },
+      execute: SiteActions.verifyQuote,
+    };
   }
 
-  root.VerdictlySiteActions = {
-    actions: actions,
-    dispatch: dispatch,
-    validateArgs: validateArgs,
-    toolNames: Object.keys(actions).map(function (n) { return 'website_' + n; })
-  };
-})(typeof self !== 'undefined' ? self : this);
+  static verifyQuote(args) {
+    if (args.quote.length > 280) return { ok: false, reason: "quote longer than 280 characters" };
+    const norm = (s) => s.replace(/\s+/g, " ").trim();
+    const found = norm(args.article_text).indexOf(norm(args.quote)) !== -1;
+    return found
+      ? { ok: true, verified: true }
+      : { ok: true, verified: false, reason: "quote_not_found" };
+  }
+
+  static scoreClaimAction() {
+    return {
+      name: "score_claim",
+      description: "Compute the deterministic verdict from verified evidence items: weights, S/R/N/M, ratio, distinct sources D, thresholds, confidence. The engine decides the verdict — never the LLM. Call it only with evidence whose quotes passed website_verify_quote. Returns the verdict, scores and dropped items.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["evidence"],
+        properties: {
+          evidence: {
+            type: "array",
+            maxItems: 20,
+            items: {
+              type: "object",
+              additionalProperties: false,
+              properties: {
+                title: { type: "string" },
+                url: { type: "string" },
+                quote: { type: "string", maxLength: 280 },
+                stance: { type: "string", enum: ["supports", "refutes", "neutral"] },
+                source_tier: { type: "string", enum: ["wikipedia", "trusted_media", "other"] },
+                rank: { type: "integer", minimum: 0 },
+                lang: { type: "string", enum: ["en", "id"] },
+                quote_location: { type: "string" },
+                quote_verified: { type: "boolean" },
+                verified_at: { type: "string" },
+                weight: { type: "number" },
+              },
+            },
+          },
+        },
+      },
+      execute: SiteActions.scoreClaim,
+    };
+  }
+
+  static scoreClaim(args) {
+    if (!Array.isArray(args.evidence)) return { ok: false, reason: "evidence must be an array" };
+    const result = globalThis.VerdictlyScoring.scoreEvidence(args.evidence);
+    return { ok: true, result };
+  }
+
+  static listExamplesAction() {
+    return {
+      name: "list_examples",
+      description: "List the verified example claims this site can demonstrate, with id, language, claim text, dataset verdict and source URLs. Call it when the visitor asks what this site can check. Reads data/claims_examples.json; changes nothing.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          topic: {
+            type: "string",
+            maxLength: 50,
+          },
+        },
+      },
+      execute: SiteActions.listExamples,
+    };
+  }
+
+  static async listExamples(args) {
+    try {
+      const examples = await App.page.listExamples(args.topic);
+      return { ok: true, examples };
+    } catch (e) {
+      return { ok: false, reason: String((e && e.message) || e) };
+    }
+  }
+
+  // The check-result object, as returned by website_score_claim or
+  // website_get_site_state — slimmed to the fields these actions actually use.
+  // The runtime rejects any key not listed here, so the description tells the
+  // model to pass only these fields; the page already holds the full result.
+  // (saveCheck stores claim/seed_id/verdict/confidence; shareResult reads
+  // matched/verdict/confidence/claim/scores. Nothing else is consumed.)
+  // Nullable confidence must be OMITTED when null: this schema subset has no
+  // null type. Confidence is null for 'Insufficient evidence' results.
+  static checkResultSchema() {
+    return {
+      type: "object",
+      additionalProperties: false,
+      description: "The check result to save or share. Pass only the fields listed here; leave out evidence, meta, and the rest — the page already holds the full result. Omit confidence when it is null.",
+      properties: {
+        matched: { type: "boolean" },
+        claim: { type: "string" },
+        seed_id: { type: "string" },
+        lang: { type: "string", enum: ["en", "id"] },
+        verdict: { type: "string" },
+        confidence: { type: "number" },
+        scores: {
+          type: "object",
+          additionalProperties: false,
+          properties: {
+            S: { type: "number" },
+            R: { type: "number" },
+            M: { type: "number" },
+            distinct_sources: { type: "integer", minimum: 0 },
+          },
+        },
+      },
+    };
+  }
+
+  static saveCheckAction() {
+    return {
+      name: "save_check",
+      description: "Save a check result to the visitor's local history (browser localStorage). Call it only when the visitor asks. The visitor can undo it by deleting the entry on the page. Returns ok true/false; it refuses a result with no verified check.",
+      // "write" runs immediately. Use it only for changes the visitor can undo on the page.
+      effect: "write",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["result"],
+        properties: {
+          result: SiteActions.checkResultSchema(),
+        },
+      },
+      execute: SiteActions.saveCheck,
+    };
+  }
+
+  static saveCheck(args) {
+    return App.page.saveCheck(args && args.result);
+  }
+
+  static shareResultAction() {
+    return {
+      name: "share_result",
+      description: "Generate a shareable text card of a verdict with its top evidence. Call it only when the visitor asks to share. Returns the card text; the page copies it to the clipboard.",
+      effect: "read",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["result"],
+        properties: {
+          result: SiteActions.checkResultSchema(),
+        },
+      },
+      execute: SiteActions.shareResult,
+    };
+  }
+
+  static async shareResult(args) {
+    return App.page.shareResult(args && args.result);
+  }
+}
+
+// The runtime calls the module's registerActions export.
+export const registerActions = SiteActions.registerActions;

@@ -37,9 +37,14 @@ global.fetch = async (url) => {
   throw new Error('unexpected fetch in e2e test: ' + url);
 };
 
-// scoring.js in Node sets module.exports; app.js expects it on the global.
+// app.js is an ES module since phase 3 (it imports scoring.js for its side
+// effect, which sets globalThis.VerdictlyScoring; app.js sets
+// globalThis.VerdictlyApp). scoring.js is UMD: under Node's module-syntax
+// detection it loads as CommonJS (module.exports), so the global app.js reads
+// stays unset unless assigned here first. Load it with a dynamic import,
+// after the browser globals are faked above.
 globalThis.VerdictlyScoring = require('../scoring.js');
-require('../app.js');
+await import('../app.js');
 const page = globalThis.VerdictlyApp.page;
 
 test('e2e: every seed claim text produces its dataset verdict', async () => {

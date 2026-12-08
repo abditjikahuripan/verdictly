@@ -36,7 +36,7 @@
   <!-- Live retrieval demo (no verdict) -->
   <section class="card" aria-labelledby="live-heading">
     <h2 id="live-heading">Live Wikipedia retrieval (demo — no verdict)</h2>
-    <p class="muted">This calls the real Wikipedia API from your browser. It shows what retrieval finds — it does <em>not</em> produce a verdict. A live verdict for an arbitrary claim needs the agent network (phase 3).</p>
+    <p class="muted">This calls the real Wikipedia API from your browser. It shows what retrieval finds — it does <em>not</em> produce a verdict. A live verdict for an arbitrary claim needs the assistant below and your own LLM key (BYOK).</p>
     <div class="row">
       <input id="live-query" type="text" placeholder="Topic, e.g. Borobudur" aria-label="Live search topic">
       <select id="live-lang" aria-label="Wikipedia language">
@@ -55,37 +55,19 @@
     <p id="history-empty" class="muted">No checks saved yet. Save a result with the “Save this check” button.</p>
   </section>
 
-  <!-- Assistant (phase 3) -->
-  <section class="card" aria-labelledby="assistant-heading">
-    <h2 id="assistant-heading">Assistant</h2>
-    <div class="assistant-placeholder">
-      <p><strong>Coming in phase 3 (19–24 Dec).</strong> The assistant explains results in plain language with an LLM of your choice (BYOK). It never decides the verdict — the engine does.</p>
-      <p class="muted small">Until then, the deterministic check above is fully working without any key.</p>
-      <label for="assistant-input">Ask about a result (disabled until phase 3)</label>
-      <input id="assistant-input" type="text" disabled placeholder="Assistant arrives in phase 3…">
-      <button type="button" disabled>Send</button>
-    </div>
-  </section>
-
-  <!-- Settings / BYOK -->
-  <section class="card" aria-labelledby="settings-heading">
-    <h2 id="settings-heading">AI model settings (BYOK — Bring Your Own Key)</h2>
-    <p class="muted">Your key stays in <em>this browser only</em> (localStorage, origin-scoped). It is never put in a URL, a manifest, a network definition, a prompt, or a peer request, and it is never sent to any peer site. <strong>In this phase no LLM call is made at all</strong> — verdicts are fully deterministic and need no key.</p>
-    <div class="form-grid">
-      <label>Router base URL
-        <input id="byok-url" type="url" placeholder="https://api.otari.ai/api/v1" autocomplete="off">
-      </label>
-      <label>Model
-        <input id="byok-model" type="text" placeholder="alibaba/qwen3.8-flash" autocomplete="off">
-      </label>
-      <label>API key
-        <input id="byok-key" type="password" placeholder="Paste your key here (stored locally only)" autocomplete="off">
-      </label>
-    </div>
-    <div class="row">
-      <button id="byok-save" type="button">Save settings</button>
-      <button id="byok-clear" type="button" class="secondary">Delete saved key</button>
-      <span id="byok-status" class="muted" aria-live="polite"></span>
+  <!-- Assistant -->
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Verdictly</h2>
+    <p>Ask about a claim or a result. The assistant explains with an LLM of your choice (BYOK) — it never decides the verdict; the deterministic engine does.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
     </div>
   </section>
 
@@ -124,25 +106,16 @@
       <li>Never sends your key to a peer site, and never puts it in a public file.</li>
     </ul>
   </section>
-
-  <!-- Observable execution -->
-  <section class="card" aria-labelledby="runtime-heading">
-    <h2 id="runtime-heading">Runtime log <span class="muted small">(observable execution — every router choice, origin, agent/tool call, consent decision, and error)</span></h2>
-    <div id="runtime-log" class="runtime-log" aria-live="polite"></div>
-  </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>Verdictly — an open agentic website conforming to the Open Agentic Web MVP Profile 0.3 (draft manifest, phase 2). Seed examples are pre-verified quotes read verbatim from live Wikipedia on 2026-12-08; see <code>data/claims_examples.json</code>. Source: Wikipedia (CC BY-SA). No LLM key is bundled with this site.</p>
+    <p>Verdictly — an open agentic website conforming to the Open Agentic Web MVP Profile 0.3. Seed examples are pre-verified quotes read verbatim from live Wikipedia on 2026-12-08; see <code>data/claims_examples.json</code>. Source: Wikipedia (CC BY-SA). No LLM key is bundled with this site.</p>
     <p><a href="agent-manifest.json">agent-manifest.json</a> · <a href="fact_check.network.json">fact_check.network.json</a> · <a href="source_library.network.json">source_library.network.json</a> · <a href="links.json">links.json</a></p>
   </div>
 </footer>
 
-<script src="scoring.js"></script>
-<script src="app.js"></script>
-<script src="site-actions.js"></script>
-<script src="runtime.js"></script>
-<script src="main.js"></script>
+<script type="module" src="main.js"></script>
+<script type="module" src="site.js"></script>
 </body>
 </html>
