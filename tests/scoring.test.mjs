@@ -106,6 +106,31 @@ test('cap: more than 8 items keeps the 8 highest-weight', () => {
   assert.equal(r.dropped_items.length, 2);
 });
 
+/* verifyQuote (F5): one shared verifier — curly vs straight quotes,
+ * dashes, case and whitespace are folded the same everywhere (site
+ * actions, bridge actions, in-browser verifier, evaluation script). */
+test('verifyQuote: curly quotes verify against straight quotes (and vice versa)', () => {
+  const article = 'The cat sat on the mat. "Hello," she said.';
+  assert.equal(scoring.verifyQuote('“Hello,” she said', article).verified, true);
+  assert.equal(scoring.verifyQuote('"Hello," she said', 'The cat sat. “Hello,” she said.').verified, true);
+  assert.equal(scoring.verifyQuote('Plato’s works', 'PLATO’S WORKS are old.').verified, true);
+  assert.equal(scoring.verifyQuote("Plato's works", 'Plato’s works are old.').verified, true);
+});
+
+test('verifyQuote: dashes, case and whitespace are normalised; a missing quote fails', () => {
+  const article = 'Apollo 11 (July 16–24, 1969) was the flight that first landed humans.';
+  assert.equal(scoring.verifyQuote('Apollo 11 (July 16-24, 1969) was the flight', article).verified, true);
+  assert.equal(scoring.verifyQuote('  apollo   11 (july 16–24, 1969)  ', article).verified, true);
+  const missing = scoring.verifyQuote('The Moon is made of green cheese.', article);
+  assert.equal(missing.verified, false);
+  assert.equal(missing.reason, 'quote_not_found');
+  assert.equal(scoring.verifyQuote('', article).verified, false);
+});
+
+test('normalizeText: NFKC + quote/dash folding is the shared normalisation', () => {
+  assert.equal(scoring.normalizeText('“Hello” — world'), '"hello" - world');
+});
+
 /* Seed examples: the engine must reproduce the labelled dataset verdict
  * for every seed claim in data/claims_examples.json. */
 for (const seed of seeds.claims) {

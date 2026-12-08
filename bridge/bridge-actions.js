@@ -118,7 +118,7 @@ class BridgeActions {
   static verifyQuoteAction() {
     return {
       name: "verify_quote",
-      description: "Check whether a quote appears verbatim (whitespace-normalised) in article text. Call it with the quote and the article text from website_fetch_article before using any quote as evidence. Returns verified true/false; a failed quote must be discarded, never used.",
+      description: "Check whether a quote appears verbatim (punctuation-normalised: curly quotes/dashes, whitespace, case) in article text. Call it with the quote and the article text from website_fetch_article before using any quote as evidence. Returns verified true/false; a failed quote must be discarded, never used.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
@@ -137,9 +137,11 @@ class BridgeActions {
 
   static verifyQuote(args) {
     if (args.quote.length > 280) return { ok: false, reason: "quote longer than 280 characters" };
-    const norm = (s) => s.replace(/\s+/g, " ").trim();
-    const found = norm(args.article_text).indexOf(norm(args.quote)) !== -1;
-    return found
+    // One shared verifier (scoring.js): the same normalisation the page
+    // actions and the evaluation script use, so a quote verifies identically
+    // everywhere.
+    const v = globalThis.VerdictlyScoring.verifyQuote(args.quote, args.article_text);
+    return v.verified
       ? { ok: true, verified: true }
       : { ok: true, verified: false, reason: "quote_not_found" };
   }

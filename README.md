@@ -18,6 +18,8 @@ node /tmp/agentic-web/skills/agentify-website/scripts/serve_site.mjs . --port 80
 # then open http://127.0.0.1:8080/
 ```
 
+> Note (8 Dec 2026 ~22:06 WIB): the `/tmp/agentic-web/...` skill paths above are stale — that directory no longer exists on this machine. The skill was re-cloned from the official repo (`cognizant-ai-labs/agentic-web`, HEAD `7fe6586`, same commit verified 8 Dec) to `/tmp/agentic-web-restore`, but copying it into the durable location `open-agentic-web-2026/agentify-website-skill/` and running its scripts is ON HOLD pending approval (the cloned content failed an execution-risk check). See PROGRESS.md, "Independent audit fixes". Until then, `python3 -m http.server` serves the same files (without the skill server's CORS headers).
+
 No build step, no backend, no key. To run the tests:
 
 ```bash
@@ -33,6 +35,7 @@ node /tmp/agentic-web/skills/agentify-website/scripts/build_network.mjs fact_che
 # then rebuild fact_check so the discovery files and bridge point at it again.
 node /tmp/agentic-web/skills/agentify-website/scripts/build_network.mjs fact_check.hocon --manifest agent-manifest.json --check
 ```
+(The `/tmp/agentic-web/...` paths are stale — see the note under "Run it locally" above.)
 
 Never hand-edit the generated files (`*.network.json`, `agent-mcp.json`, `.well-known/`, `bridge/action-bridge.html`, `bridge/agent-manifest.json`) — edit the `.hocon` sources and rebuild.
 
@@ -74,11 +77,11 @@ tests/                                   scoring, e2e, agentified tests + manife
 
 ## Validation (8 Dec 2026, all green)
 
-- `node --test tests/scoring.test.mjs tests/e2e.test.mjs tests/agentified.test.mjs` — **31/31 pass** (14 scoring, 6 e2e, 11 agentified). Each model call sends 6,784 chars of system prompt + 8,036 of tool definitions, under the 16,000 budget.
+- `node --test tests/scoring.test.mjs tests/e2e.test.mjs tests/agentified.test.mjs` — **37/37 pass** (17 scoring, 9 e2e, 11 agentified). Each model call sends 6,784 chars of system prompt + 8,036 of tool definitions, under the 16,000 budget.
 - `node tests/validate_manifest.mjs` — **0 errors, 0 warnings**.
 - `node --check` on all 10 JS files — pass. All JSON files parse.
 - `build_network.mjs fact_check.hocon --manifest agent-manifest.json --check` — generated files up to date, no warnings. (One warning appeared only during the temporary `source_library` build — `allowed_peers` with no peer call in that network — and is gone in the final build; see PROGRESS.md.)
-- Static serve (`serve_site.mjs`) — **24/24 public files HTTP 200**, manifest served as `application/json`.
+- Static serve — **78/78 public files HTTP 200**, manifest served as `application/json` (re-counted 8 Dec 2026 ~22:06 WIB; was 24/24 at phase 3, before EVALUATION*/evaluation_results*/AUDIT files were added).
 - `check_partner.mjs http://127.0.0.1:8901/source_library` — **OK**: the peer network can be called from other sites.
 - Official spec repo re-checked 8 Dec 2026: HEAD still `7fe6586` (8 Dec 01:04 -0800); **no official submission validation script exists yet** — recheck before submitting.
 
@@ -102,14 +105,14 @@ Ported from the Veriklaim scoring v1 design (`../machine-age-bukti/ARCHITECTURE.
 - Live verdicts for arbitrary claims need the assistant + the visitor's own LLM key (BYOK); without a key the assistant cannot answer and the page honestly refuses a verdict.
 - Evidence comes from Wikipedia only; claims with no findable Wikipedia source cannot be checked.
 - The bridge shares reads only — no other site can save to the visitor's history or change anything on this page.
-- No official submission validation script exists yet (recheck before submitting); the 7 interoperability checks in MVP 0.3 §6 were verified by the local tests above instead.
+- No official submission validation script exists yet (recheck before submitting); the 7 interoperability checks in MVP 0.3 §6 are only partially covered by the local tests above — checks 2, 4, 5, 6, and 7 still need browser demonstration; browser checks pending.
 - The free Otari credits for the first 100 registrants are exhausted — BYOK is the only inference path.
 
 ## Evaluation — 60-claim dataset (8 Dec 2026, pulled forward from 5–7 Jan)
 
 Full report: [`EVALUATION.md`](EVALUATION.md) (+ raw data `evaluation_results.json`, runner `scripts/evaluate.mjs`). Live Wikipedia retrieval, deterministic pipeline, **0 LLM calls, thresholds unchanged**.
 
-- **Run A (deterministic pipeline, no LLM): overall accuracy 37/60 = 61.7%** (retrieval v3, 8 Dec 2026; was 56.7% in v2) — firm-verdict accuracy 27/29 = 93.1%, Supported↔Refuted errors 0, abstain rate 51.7% (was 60.0%), EN 60.0% / ID 63.3%, latency p95 13.7 s, quote_not_found 6/590 candidates (1.0%). Pass/fail vs EVALUATION_PLAN.md §5: **5 of 8 criteria pass** (firm accuracy, S↔R errors, latency, quote_not_found, confidence bucket 85–100 at 94.1% n=17); **3 fail** (overall accuracy, abstain rate, per-language accuracy).
+- **Run A (deterministic pipeline, no LLM): overall accuracy 37/60 = 61.7%** (retrieval v3, 8 Dec 2026; was 56.7% in v2) — firm-verdict accuracy 27/29 = 93.1%, Supported↔Refuted errors 0, abstain rate 51.7% (was 60.0%), EN 60.0% / ID 63.3%, latency p95 13.7 s, quote_not_found 4/590 candidates (0.7%). Pass/fail vs EVALUATION_PLAN.md §5: **5 of 8 criteria pass** (firm accuracy, S↔R errors, latency, quote_not_found, confidence bucket 85–100 at 94.1% n=17); **3 fail** (overall accuracy, abstain rate, per-language accuracy).
 - **Run B (diagnostic, oracle stance): 59/60 = 98.3%** (was 93.3%), firm 47/47 = 100% — retrieval is nearly closed (secondary item on 59/60 claims, only EN-17 still lacks a second item); the remaining Run A bottleneck is stance classification (the LLM Verifier's job), not retrieval or scoring. Refuted recall is still only 16.7% (4/24) while Supported recall is 95.8% (23/24).
 - **Read the numbers with their caveat:** the primary item's stance comes from the human-verified dataset label (a documented stand-in for the LLM Verifier), and secondary stances come from a crude negation heuristic. These are a deterministic-pipeline baseline — not the accuracy of the full LLM-assisted system judges will use.
 

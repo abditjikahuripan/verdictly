@@ -29,6 +29,26 @@
 
   function round2(x) { return Math.round(x * 100) / 100; }
 
+  /* One shared quote normalisation, used by the site actions, the bridge
+   * actions, the in-browser verifier (app.js) and the evaluation script:
+   * NFKC, curly quotes/dashes folded to straight ones, whitespace
+   * collapsed, case folded. A quote copied with curly quotes therefore
+   * verifies against article text with straight quotes, and vice versa. */
+  function normalizeText(s) {
+    return (s || '').normalize('NFKC')
+      .replace(/[‘’‚‛]/g, "'").replace(/[“”„]/g, '"')
+      .replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
+  /* Verbatim quote check on the shared normalisation: the normalised quote
+   * must appear as a substring of the normalised article text. Pure
+   * function; the 280-char contract is enforced by the callers. */
+  function verifyQuote(quote, articleText) {
+    if (typeof quote !== 'string' || quote.length === 0) return { verified: false, reason: 'quote_empty' };
+    var found = normalizeText(articleText).indexOf(normalizeText(quote)) !== -1;
+    return found ? { verified: true } : { verified: false, reason: 'quote_not_found' };
+  }
+
   function rankDecay(rank) {
     return 1 / (1 + 0.15 * rank);
   }
@@ -118,6 +138,8 @@
     rankDecay: rankDecay,
     tierWeight: tierWeight,
     itemWeight: itemWeight,
+    normalizeText: normalizeText,
+    verifyQuote: verifyQuote,
     scoreEvidence: scoreEvidence
   };
 });

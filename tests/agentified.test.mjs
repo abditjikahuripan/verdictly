@@ -683,6 +683,18 @@ class AgentifiedSiteTest {
     assert.equal(notVerified.status, "succeeded");
     assert.equal(notVerified.result.verified, false);
     assert.equal(notVerified.result.reason, "quote_not_found");
+    // verify_quote (site action AND bridge action) share one normalisation:
+    // a quote with curly quotes verifies against straight-quote text, and
+    // vice versa — the same check the evaluation script uses.
+    const curly = "“Hello,” she said";
+    const straightArticle = 'Intro. "Hello," she said. More text.';
+    const verifiedCurly = await dispatchToolCall(ctx, verifyEntry, { quote: curly, article_text: straightArticle }, null, []);
+    assert.equal(verifiedCurly.result.verified, true);
+    const bridgeShared = await AgentifiedSiteTest.bridgeActions();
+    const bridgeVerify = bridgeShared.get("verify_quote");
+    assert.equal(bridgeVerify.execute({ quote: curly, article_text: straightArticle }).verified, true);
+    assert.equal(bridgeVerify.execute({ quote: '"Hello," she said', article_text: "Intro. “Hello,” she said. More." }).verified, true);
+    assert.equal(bridgeVerify.execute({ quote: "The Moon is made of green cheese.", article_text: straightArticle }).verified, false);
     // list_examples: all 6 seed claims; the "history" topic filter keeps 3.
     const listEntry = await AgentifiedSiteTest.tool(loaded, ctx, "list_examples");
     const all = await dispatchToolCall(ctx, listEntry, {}, null, []);

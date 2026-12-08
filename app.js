@@ -103,6 +103,31 @@ function fetchArticleLive(title, lang) {
   });
 }
 
+/* Full article text (Action API extracts, REST summary as fallback).
+ * Used by the live verifier: seed quotes can live in a section beyond the
+ * lead (e.g. EN-02's Great Wall quote), so the summary alone cannot verify
+ * them. `origin=*` makes the Action API callable from the browser. */
+function fetchArticleFullLive(title, lang) {
+  const api = 'https://' + (lang === 'id' ? 'id' : 'en') + '.wikipedia.org/w/api.php';
+  const url = api + '?action=query&prop=extracts|info&explaintext=1&inprop=url&titles=' +
+    encodeURIComponent(title) + '&format=json&origin=*';
+  return fetch(url).then(function (r) {
+    if (!r.ok) throw new Error('Wikipedia article fetch failed (' + r.status + ')');
+    return r.json();
+  }).then(function (d) {
+    const pages = d.query && d.query.pages ? Object.values(d.query.pages) : [];
+    const p = pages[0];
+    if (p && !p.missing && p.extract && p.extract.trim().length > 0) {
+      return { title: p.title, url: p.canonicalurl || '', text: p.extract, via: 'action-extracts' };
+    }
+    throw new Error('Wikipedia article has no extract text');
+  }).catch(function () {
+    return fetchArticleLive(title, lang).then(function (s) {
+      return { title: s.title, url: s.url, text: s.extract, via: 'rest-summary' };
+    });
+  });
+}
+
 /* ---- Deterministic check pipeline (no LLM) ---- */
 function checkClaim(text, progress) {
   progress = progress || function () {};
@@ -136,61 +161,92 @@ function checkClaim(text, progress) {
     progress('retriever', 'Matched verified example ' + seed.id + ' — ' + seed.evidence.length + ' evidence items.');
     const evidence = seed.evidence.slice();
 
-    progress('verifier', 'Verifying quotes verbatim against their sources…');
-    const verified = [];
-    const dropped = [];
-    evidence.forEach(function (ev) {
-      // Seed quotes were read verbatim from live Wikipedia on 2026-12-08
-      // (see data/claims_examples.json). The in-browser check enforces the
-      // contract: a quote must be flagged verified and within 280 chars.
-      if (ev.quote_verified === true && typeof ev.quote === 'string' && ev.quote.length > 0 && ev.quote.length <= 280) {
-        verified.push(ev);
-      } else {
-        dropped.push({ title: ev.title, reason: 'quote_not_found' });
+    progress('verifier', 'Verifying quotes verbatim against live Wikipedia…');
+    // LIVE verification, not the static flag: each seed quote is fetched
+    // from its article as it stands now and checked as a substring with
+    // the shared verifier (scoring.js). A quote that is no longer verbatim
+    // is dropped as quote_not_found. A fetch that fails (offline) falls
+    // back to the quote as pre-verified on 2026-12-08 — the seed file's
+    // flag is true for that date (re-verified by the independent audit) —
+    // and the result says so honestly instead of claiming a live check.
+    const checks = evidence.map(function (ev) {
+      if (typeof ev.quote !== 'string' || ev.quote.length === 0) {
+        return Promise.resolve({ ev: ev, status: 'dropped', reason: 'quote_empty' });
       }
+      if (ev.quote.length > 280) {
+        return Promise.resolve({ ev: ev, status: 'dropped', reason: 'quote_too_long' });
+      }
+      return fetchArticleFullLive(ev.title, ev.lang || seedLang).then(function (art) {
+        const v = root.VerdictlyScoring.verifyQuote(ev.quote, art.text);
+        return v.verified
+          ? { ev: ev, status: 'live' }
+          : { ev: ev, status: 'dropped', reason: 'quote_not_found' };
+      }).catch(function () {
+        return ev.quote_verified === true
+          ? { ev: ev, status: 'pre-verified' }
+          : { ev: ev, status: 'dropped', reason: 'source_unreachable' };
+      });
     });
+    return Promise.all(checks).then(function (checked) {
+      const verified = [];
+      const dropped = [];
+      checked.forEach(function (c) {
+        if (c.status === 'dropped') {
+          dropped.push({ title: c.ev.title, reason: c.reason });
+        } else {
+          verified.push(Object.assign({}, c.ev, { verification: c.status }));
+        }
+      });
+      const liveCount = checked.filter(function (c) { return c.status === 'live'; }).length;
 
-    progress('critic', 'Challenging the emerging verdict with opposing evidence…');
-    const hasOpposing = verified.some(function (ev) {
-      return (seed.dataset_verdict === 'Supported' && ev.stance === 'refutes') ||
-             (seed.dataset_verdict === 'Refuted' && ev.stance === 'supports');
+      progress('critic', 'Challenging the emerging verdict with opposing evidence…');
+      const hasOpposing = verified.some(function (ev) {
+        return (seed.dataset_verdict === 'Supported' && ev.stance === 'refutes') ||
+               (seed.dataset_verdict === 'Refuted' && ev.stance === 'supports');
+      });
+      const criticNote = hasOpposing
+        ? 'Critic found opposing evidence — the verdict below accounts for both sides.'
+        : 'Critic found no opposing evidence in the verified set.';
+
+      progress('scoring', 'Scoring with the deterministic engine (no LLM)…');
+      const scored = root.VerdictlyScoring.scoreEvidence(verified);
+      scored.dropped_items = scored.dropped_items.concat(dropped);
+
+      const result = {
+        claim: seed.claim,
+        seed_id: seed.id,
+        lang: seedLang,
+        matched: true,
+        dataset_verdict: seed.dataset_verdict,
+        verdict: scored.verdict,
+        verdict_id: scored.verdict_id,
+        confidence: scored.confidence,
+        contested: scored.contested,
+        scores: scored.scores,
+        evidence: scored.evidence,
+        neutral_evidence: scored.neutral_evidence,
+        dropped_items: scored.dropped_items,
+        gaps: seed.gaps || [],
+        critic_note: criticNote,
+        summary: null, // LLM-written summary arrives with the assistant; the verdict never depends on it.
+        meta: { engine: 'deterministic v1 (pre-calibration)', llm_calls: 0,
+          verified_at: liveCount === verified.length ? new Date().toISOString().slice(0, 10) : '2026-12-08',
+          verification: verified.length === 0 ? 'none — all items dropped'
+            : liveCount === verified.length ? 'live'
+            : 'pre-verified 2026-12-08 (live check unavailable for ' + (verified.length - liveCount) + ' item(s))' }
+      };
+      currentResult = result;
+      return result;
     });
-    const criticNote = hasOpposing
-      ? 'Critic found opposing evidence — the verdict below accounts for both sides.'
-      : 'Critic found no opposing evidence in the verified set.';
-
-    progress('scoring', 'Scoring with the deterministic engine (no LLM)…');
-    const scored = root.VerdictlyScoring.scoreEvidence(verified);
-    scored.dropped_items = scored.dropped_items.concat(dropped);
-
-    const result = {
-      claim: seed.claim,
-      seed_id: seed.id,
-      lang: seedLang,
-      matched: true,
-      dataset_verdict: seed.dataset_verdict,
-      verdict: scored.verdict,
-      verdict_id: scored.verdict_id,
-      confidence: scored.confidence,
-      contested: scored.contested,
-      scores: scored.scores,
-      evidence: scored.evidence,
-      neutral_evidence: scored.neutral_evidence,
-      dropped_items: scored.dropped_items,
-      gaps: seed.gaps || [],
-      critic_note: criticNote,
-      summary: null, // LLM-written summary arrives with the assistant; the verdict never depends on it.
-      meta: { engine: 'deterministic v1 (pre-calibration)', llm_calls: 0, verified_at: '2026-12-08' }
-    };
-    currentResult = result;
-    return result;
   });
 }
 
 /* ---- History (local only) + share card ---- */
 function getHistory() {
-  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); }
-  catch (e) { return []; }
+  try {
+    const parsed = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) { return []; }
 }
 
 function saveCheck(result) {
@@ -257,6 +313,7 @@ export const page = {
   checkClaim: checkClaim,
   searchWikipediaLive: searchWikipediaLive,
   fetchArticleLive: fetchArticleLive,
+  fetchArticleFullLive: fetchArticleFullLive,
   saveCheck: saveCheck,
   deleteHistoryEntry: deleteHistoryEntry,
   shareResult: shareResult,

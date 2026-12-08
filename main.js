@@ -86,6 +86,9 @@ import { App } from "./app.js";
       ' · distinct sources D=' + result.scores.distinct_sources +
       ' · example ' + result.seed_id + ' · dataset label: ' + result.dataset_verdict);
     box.appendChild(scores);
+    if (result.meta && result.meta.verification && result.meta.verification !== 'live') {
+      box.appendChild(el('p', 'muted small', 'Verification: ' + result.meta.verification + '.'));
+    }
     if (result.contested) box.appendChild(el('p', 'notice', '⚠ Contested — both sides have substantial evidence. Read both sides below.'));
     if (result.critic_note) box.appendChild(el('p', 'muted', result.critic_note));
 
@@ -95,7 +98,13 @@ import { App } from "./app.js";
       if (ev.stance === 'neutral') return; // neutral items live in the folded section
       const li = el('li', 'evidence-card stance-' + ev.stance);
       const title = el('strong', '', (ev.stance === 'supports' ? 'Supports' : 'Refutes') + ' — ' + ev.title + ' ');
-      const meta = el('span', 'muted small', '(Wikipedia · weight ' + ev.weight + ' · rank ' + ev.rank + ' · quote verified ✓)');
+      // The label says HOW the quote was verified: live against the article
+      // as it stands now, or pre-verified on 2026-12-08 when the live check
+      // was unavailable (see app.js verifier).
+      const verifiedLabel = ev.verification === 'live' ? 'quote verified live ✓'
+        : ev.verification === 'pre-verified' ? 'quote pre-verified 2026-12-08'
+        : 'quote verified ✓';
+      const meta = el('span', 'muted small', '(Wikipedia · weight ' + ev.weight + ' · rank ' + ev.rank + ' · ' + verifiedLabel + ')');
       li.appendChild(title);
       li.appendChild(meta);
       li.appendChild(el('blockquote', '', '“' + ev.quote + '”'));

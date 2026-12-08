@@ -28,7 +28,9 @@ The full Verdictly pipeline needs an LLM for the Retriever/Verifier/Critic stanc
 | Accuracy EN / ID | 60.0% (18/30) / 63.3% (19/30) |
 | Latency per claim (mean / p50 / p95 / max) | 10.0s / 10.1s / 13.7s / 14.0s |
 | Retrieval coverage | 54/60 primary quotes verified live · 59/60 claims got a usable 2nd item · 0 claims with 0 items · 2 with 1 item |
-| Items dropped for quote_not_found | 6 of 590 candidates (1.0%) |
+| Items dropped for quote_not_found | 4 of 590 candidates (0.7%) |
+
+Latency percentiles use the index `floor(p·n)` convention on the sorted per-claim latencies (p50 = index 30 of 60, p95 = index 57 of 60).
 
 ### Confusion matrix — Run A (overall)
 
@@ -94,7 +96,7 @@ The plan's criteria were written for the 100-claim v2 dataset with the full LLM 
 | 4. Abstain rate 10–30% | 51.7% | ❌ FAIL |
 | 5. Per-language accuracy ≥ 65% (EN and ID) | EN 60.0% · ID 63.3% | ❌ FAIL |
 | 6. Latency p95 ≤ 30 s | 13.7 s | ✅ PASS |
-| 7. Items dropped for quote_not_found ≤ 20% of candidates | 6 of 590 (1.0%) | ✅ PASS |
+| 7. Items dropped for quote_not_found ≤ 20% of candidates | 4 of 590 (0.7%) | ✅ PASS |
 | 8. Confidence bucket 85–100 accuracy ≥ 80% | 94.1% (n=17) | ✅ PASS |
 
 ## Baseline comparison — Run A v2 (frozen 2026-12-08) vs this run

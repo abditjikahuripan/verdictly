@@ -75,11 +75,10 @@ async function fetchJson(url, tries = 2) {
 }
 
 /* ---------- text helpers ---------- */
-function normalize(s) {
-  return (s || '').normalize('NFKC')
-    .replace(/[‘’‚‛]/g, "'").replace(/[“”„]/g, '"')
-    .replace(/[–—]/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
-}
+/* Shared normalisation lives in scoring.js (normalizeText) — the same
+ * function the site and bridge verify_quote actions use, so a quote
+ * verifies identically in the evaluation and in the browser. */
+const normalize = scoring.normalizeText;
 
 /* The decisive quote is the first quoted fragment AFTER the colon that
  * follows "Decisive quote (...)" / "Decisive check (...)" in the note.
@@ -622,7 +621,10 @@ async function main() {
   // + every secondary candidate (kept items + dropped attempts). Primary
   // drops (quote_not_found etc.) are already inside the 60.
   const totalCandidates = results.length + keptSecondary + droppedSecondary;
-  const qnfDropped = results.reduce((a, r) => a + r.dropped_items.filter((d) => d.reason === 'quote_not_found' || d.reason === 'no_verifiable_quote').length, 0);
+  // Pure quote_not_found only: notes with no quotable fragment are a
+  // different, dataset-side reason (no_verifiable_quote) and are not
+  // counted here.
+  const qnfDropped = results.reduce((a, r) => a + r.dropped_items.filter((d) => d.reason === 'quote_not_found').length, 0);
 
   const out = {
     evaluated_at: new Date().toISOString(),
@@ -697,6 +699,8 @@ async function main() {
   md.push('| Latency per claim (mean / p50 / p95 / max) | ' + (mA.latency.mean_ms / 1000).toFixed(1) + 's / ' + (mA.latency.p50_ms / 1000).toFixed(1) + 's / ' + (mA.latency.p95_ms / 1000).toFixed(1) + 's / ' + (mA.latency.max_ms / 1000).toFixed(1) + 's |');
   md.push('| Retrieval coverage | ' + primaryVerified + '/60 primary quotes verified live · ' + secondaryUsable + '/60 claims got a usable 2nd item · ' + mA.zero_items + ' claims with 0 items · ' + mA.one_item + ' with 1 item |');
   md.push('| Items dropped for quote_not_found | ' + qnfDropped + ' of ' + totalCandidates + ' candidates (' + pct1(totalCandidates ? qnfDropped / totalCandidates : 0) + ') |');
+  md.push('');
+  md.push('Latency percentiles use the index `floor(p·n)` convention on the sorted per-claim latencies (p50 = index 30 of 60, p95 = index 57 of 60).');
   md.push('');
   md.push('### Confusion matrix — Run A (overall)');
   md.push('');
