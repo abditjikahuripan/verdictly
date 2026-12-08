@@ -105,10 +105,17 @@ Ported from the Veriklaim scoring v1 design (`../machine-age-bukti/ARCHITECTURE.
 - No official submission validation script exists yet (recheck before submitting); the 7 interoperability checks in MVP 0.3 §6 were verified by the local tests above instead.
 - The free Otari credits for the first 100 registrants are exhausted — BYOK is the only inference path.
 
+## Evaluation — 60-claim dataset (8 Dec 2026, pulled forward from 5–7 Jan)
+
+Full report: [`EVALUATION.md`](EVALUATION.md) (+ raw data `evaluation_results.json`, runner `scripts/evaluate.mjs`). Live Wikipedia retrieval, deterministic pipeline, **0 LLM calls, thresholds unchanged**.
+
+- **Run A (deterministic pipeline, no LLM): overall accuracy 32/60 = 53.3%** — firm-verdict accuracy 24/29 = 82.8%, Supported↔Refuted errors 1 (1.7%), abstain rate 51.7%, EN 53.3% / ID 53.3%, latency p95 7.9 s, quote_not_found 6/395 candidates (1.5%). Pass/fail vs EVALUATION_PLAN.md §5: **5 of 8 criteria pass** (firm accuracy, S↔R errors, latency, quote_not_found, confidence bucket 85–100 at 100% n=19); **3 fail** (overall accuracy, abstain rate, per-language accuracy).
+- **Run B (diagnostic, oracle stance): 56/60 = 93.3%**, firm 44/44 = 100% — the bottleneck is stance classification (the LLM Verifier's job), not retrieval or scoring: with perfect stance the same retrieved evidence scores 93.3%. The dominant Run A error is the secondary-item stance heuristic defaulting to "supports" (24 of 28 errors), which is why Refuted recall is only 4.2% (1/24) while Supported recall is 95.8% (23/24).
+- **Read the numbers with their caveat:** the primary item's stance comes from the human-verified dataset label (a documented stand-in for the LLM Verifier), and secondary stances come from a crude negation heuristic. These are a deterministic-pipeline baseline — not the accuracy of the full LLM-assisted system judges will use.
+
 ## What is NOT done yet
 
 - Live verdicts for arbitrary claims (needs the agent network + a visitor key — the network is ready; the key is the visitor's)
-- Evaluation numbers on the 60-claim dataset (5–7 Jan)
 - Demo video <2 min with human narration (Abdi, 5–8 Jan) + screenshots
 - Final name check: **Verdictly** was chosen 8 Dec 2026 after search showed TruthLens, ClaimCheck, FactLens, and ClaimScope are all taken by other fact-check products; Verdictly is clean.
 

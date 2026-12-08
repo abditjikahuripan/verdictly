@@ -31,7 +31,7 @@
 - [x] Phase 3 agentify — DONE 8 Dec 2026 (pulled forward from 19–24 Dec; see "Phase 3" section below).
 - [x] GitHub Pages deploy + `Access-Control-Allow-Origin` header verification — DONE 8 Dec 2026 (both sites serve `Access-Control-Allow-Origin: *`; Verdictly manifest `application/json`).
 - [x] GitHub repo `verdictly` (public) — created 8 Dec 2026, Pages live at https://abditjikahuripan.github.io/verdictly/.
-- [ ] Evaluation on the 60-claim dataset (5–7 Jan) — honest numbers in README; thresholds change only with data.
+- [x] Evaluation on the 60-claim dataset (5–7 Jan) — DONE 8 Dec 2026 (pulled forward; see "Evaluation" section below). Honest numbers in `EVALUATION.md`; thresholds unchanged.
 - [ ] Demo video <2 min, human narration by Abdi (5–8 Jan, one session with the Cloud9 video) + screenshots.
 - [ ] Re-check the official spec repo before submit (validation script may have appeared; spec may have changed since 8 Dec).
 - [ ] Final licence decision at repo creation (MIT in scaffold vs Apache-2.0 suggested in BUILD_PLAN.md).
@@ -86,6 +86,21 @@ Live site https://abditjikahuripan.github.io/verdictly/ playtested end-to-end in
 - Static serve (`serve_site.mjs`, port 8901) — **24/24 public files HTTP 200**, manifest `application/json`.
 - `check_partner.mjs http://127.0.0.1:8901/source_library` — **OK**: the peer network can be called from other sites.
 - One warning appeared only during the temporary `source_library` build ("allowed_peers lists https://abditjikahuripan.github.io, but no agent calls a network or MCP server there") — expected: that network calls no peer; the warning is gone in the final `fact_check` build.
+
+## Evaluation — 60-claim dataset: DONE 8 Dec 2026 (pulled forward from 5–7 Jan)
+
+Full report: `EVALUATION.md` (+ `evaluation_results.json`, runner `scripts/evaluate.mjs`). Live Wikipedia retrieval, deterministic pipeline, 0 LLM calls, thresholds UNCHANGED.
+
+**Run A (deterministic pipeline, no LLM): 32/60 = 53.3%** — firm accuracy 24/29 = 82.8%, S↔R errors 1 (1.7%), abstain 51.7%, EN 53.3% / ID 53.3%, p95 latency 7.9 s, quote_not_found 6/395 (1.5%). Criteria vs EVALUATION_PLAN.md §5: 5/8 PASS (firm accuracy, S↔R errors, latency, quote_not_found, bucket 85–100 at 100% n=19); 3 FAIL (overall accuracy, abstain rate, per-language accuracy).
+
+**Run B (diagnostic, oracle stance): 56/60 = 93.3%**, firm 44/44 = 100% — bottleneck is stance (the LLM Verifier's job), not retrieval/scoring.
+
+**Key finding — asymmetric failure:** Supported recall 95.8% (23/24) but Refuted recall 4.2% (1/24). The secondary-item stance heuristic defaults to "supports" when no negation marker is found, so refuting second sources are almost never recognised; 24 of 28 Run A errors are stance_heuristic, 4 are single_source D=1 (EN-06, ID-09, EN-17, EN-21 — also the only 4 Run B errors, i.e. pure retrieval gaps). Primary quotes verified live 54/60 (4 quote_not_found: ID-02, ID-10, EN-16, EN-28; 2 no quotable fragment: ID-28, ID-29).
+
+**Bugs found + fixed during the run (script only, not the site):**
+1. Quote extraction picked the LONGEST quoted fragment — for EN-13 it spanned a quote boundary (apostrophe in "Plato's" terminated the regex) and pulled in unquoted note text. Fixed: first fragment after the colon following "Decisive quote (...)", with an apostrophe-aware pattern.
+2. Sentence splitter's 280-char cap (a seed-file quote convention) dropped long lead sentences (e.g. History of the Great Wall of China). Fixed: cap 600 chars for retrieval sentences.
+3. Secondary retrieval used one query (article title) and a supports-by-default heuristic — off-topic articles (Great Green Wall, Atlantis film) counted as supporting. Fixed: two queries (title + claim text), candidates ranked by keyword overlap, and a sentence that only repeats the topic (no claim keyword beyond the title words) is neutral, not supports. Deliberately NOT tuned further per-error (that would be fitting the heuristic to the dataset).
 
 ### Still to verify in a real browser (parent agent)
 - The assistant mount renders, the settings panel accepts a key, and a chat turn runs against a real provider (needs Abdi's own low-limit key — never in chat or public files).
