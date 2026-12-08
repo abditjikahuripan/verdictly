@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdictly — Evidence-first fact-checking</title>
+<meta name="description" content="Verdictly is an evidence-first fact-checking open agentic website. A deterministic engine — not an LLM — decides the verdict from verified Wikipedia evidence.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1>Verdictly</h1>
+    <p class="tagline">Evidence first. The engine decides — the LLM only explains.</p>
+    <p class="sub">Type a claim (English or Indonesian). The agent network retrieves evidence from Wikipedia, verifies every quote verbatim, and a <strong>deterministic scoring engine</strong> decides the verdict: <strong>Supported</strong>, <strong>Refuted</strong>, or <strong>Not enough evidence</strong>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Claim check -->
+  <section class="card" id="check-section" aria-labelledby="check-heading">
+    <h2 id="check-heading">Check a claim</h2>
+    <label for="claim-input">Claim</label>
+    <textarea id="claim-input" rows="3" placeholder="e.g. Apollo 11 landed the first humans on the Moon on 20 July 1969."></textarea>
+    <div class="row">
+      <button id="check-btn" type="button">Check claim</button>
+      <button id="clear-btn" type="button" class="secondary">Clear</button>
+      <span id="lang-hint" class="muted" aria-live="polite"></span>
+    </div>
+    <p class="muted small">Try a verified example:</p>
+    <div id="example-chips" class="chips"></div>
+    <ol id="pipeline" class="pipeline" aria-live="polite"></ol>
+    <div id="result" class="result" aria-live="polite"></div>
+  </section>
+
+  <!-- Live retrieval demo (no verdict) -->
+  <section class="card" aria-labelledby="live-heading">
+    <h2 id="live-heading">Live Wikipedia retrieval (demo — no verdict)</h2>
+    <p class="muted">This calls the real Wikipedia API from your browser. It shows what retrieval finds — it does <em>not</em> produce a verdict. A live verdict for an arbitrary claim needs the agent network (phase 3).</p>
+    <div class="row">
+      <input id="live-query" type="text" placeholder="Topic, e.g. Borobudur" aria-label="Live search topic">
+      <select id="live-lang" aria-label="Wikipedia language">
+        <option value="en">English</option>
+        <option value="id">Indonesian</option>
+      </select>
+      <button id="live-btn" type="button" class="secondary">Search live</button>
+    </div>
+    <div id="live-results" class="live-results"></div>
+  </section>
+
+  <!-- History -->
+  <section class="card" aria-labelledby="history-heading">
+    <h2 id="history-heading">Your check history <span class="muted small">(stored only in this browser)</span></h2>
+    <ul id="history-list" class="history"></ul>
+    <p id="history-empty" class="muted">No checks saved yet. Save a result with the “Save this check” button.</p>
+  </section>
+
+  <!-- Assistant (phase 3) -->
+  <section class="card" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Assistant</h2>
+    <div class="assistant-placeholder">
+      <p><strong>Coming in phase 3 (19–24 Dec).</strong> The assistant explains results in plain language with an LLM of your choice (BYOK). It never decides the verdict — the engine does.</p>
+      <p class="muted small">Until then, the deterministic check above is fully working without any key.</p>
+      <label for="assistant-input">Ask about a result (disabled until phase 3)</label>
+      <input id="assistant-input" type="text" disabled placeholder="Assistant arrives in phase 3…">
+      <button type="button" disabled>Send</button>
+    </div>
+  </section>
+
+  <!-- Settings / BYOK -->
+  <section class="card" aria-labelledby="settings-heading">
+    <h2 id="settings-heading">AI model settings (BYOK — Bring Your Own Key)</h2>
+    <p class="muted">Your key stays in <em>this browser only</em> (localStorage, origin-scoped). It is never put in a URL, a manifest, a network definition, a prompt, or a peer request, and it is never sent to any peer site. <strong>In this phase no LLM call is made at all</strong> — verdicts are fully deterministic and need no key.</p>
+    <div class="form-grid">
+      <label>Router base URL
+        <input id="byok-url" type="url" placeholder="https://api.otari.ai/api/v1" autocomplete="off">
+      </label>
+      <label>Model
+        <input id="byok-model" type="text" placeholder="alibaba/qwen3.8-flash" autocomplete="off">
+      </label>
+      <label>API key
+        <input id="byok-key" type="password" placeholder="Paste your key here (stored locally only)" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <button id="byok-save" type="button">Save settings</button>
+      <button id="byok-clear" type="button" class="secondary">Delete saved key</button>
+      <span id="byok-status" class="muted" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="card" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works — and what it never does</h2>
+    <div class="how-grid">
+      <div>
+        <h3>The agents</h3>
+        <ol>
+          <li><strong>Retriever</strong> — searches Wikipedia (EN + ID) and fetches article text.</li>
+          <li><strong>Verifier</strong> — judges each item's stance and checks its quote verbatim. Failing quotes are discarded.</li>
+          <li><strong>Critic</strong> — hunts for opposing evidence. It may only add evidence, never change the rules.</li>
+          <li><strong>Scoring engine</strong> — deterministic. No LLM. It decides.</li>
+        </ol>
+        <p class="muted small">A second network, <code>source_library</code>, lives on this same site and is called as a peer — it lists the verified example claims.</p>
+      </div>
+      <div>
+        <h3>The scoring formula</h3>
+        <p><code>weight = tier × 1/(1 + 0.15 × rank)</code> — Wikipedia tier 1.0, trusted media 0.8, other 0.5.</p>
+        <p><code>S</code> = supporting weight, <code>R</code> = refuting weight, <code>M = S + R</code>, <code>ratio = S / M</code>, <code>D</code> = distinct sources.</p>
+        <ul>
+          <li><code>M &lt; 0.5</code> → Not enough evidence</li>
+          <li><code>ratio ≥ 0.70, M ≥ 1.5, D ≥ 2</code> → Supported</li>
+          <li><code>ratio ≤ 0.30, M ≥ 1.5, D ≥ 2</code> → Refuted</li>
+          <li>Otherwise → Not enough evidence</li>
+        </ul>
+        <p class="muted small">Confidence (50–100) is shown only for firm verdicts. Thresholds are pre-calibration defaults — they change only after labelled evaluation.</p>
+      </div>
+    </div>
+    <h3>What Verdictly never does</h3>
+    <ul>
+      <li>Never lets the LLM decide a verdict.</li>
+      <li>Never invents a quote, a price, a date, or a status.</li>
+      <li>Never guesses when the evidence is thin — it says “Not enough evidence”.</li>
+      <li>Never sends your key to a peer site, and never puts it in a public file.</li>
+    </ul>
+  </section>
+
+  <!-- Observable execution -->
+  <section class="card" aria-labelledby="runtime-heading">
+    <h2 id="runtime-heading">Runtime log <span class="muted small">(observable execution — every router choice, origin, agent/tool call, consent decision, and error)</span></h2>
+    <div id="runtime-log" class="runtime-log" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Verdictly — an open agentic website conforming to the Open Agentic Web MVP Profile 0.3 (draft manifest, phase 2). Seed examples are pre-verified quotes read verbatim from live Wikipedia on 2026-12-08; see <code>data/claims_examples.json</code>. Source: Wikipedia (CC BY-SA). No LLM key is bundled with this site.</p>
+    <p><a href="agent-manifest.json">agent-manifest.json</a> · <a href="fact_check.network.json">fact_check.network.json</a> · <a href="source_library.network.json">source_library.network.json</a> · <a href="links.json">links.json</a></p>
+  </div>
+</footer>
+
+<script src="scoring.js"></script>
+<script src="app.js"></script>
+<script src="site-actions.js"></script>
+<script src="runtime.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
